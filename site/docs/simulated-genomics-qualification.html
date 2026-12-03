@@ -1,0 +1,760 @@
+<!doctype html><html lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>simulated-genomics-qualification – GeneSuite</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  vertical-align: middle;
+}
+</style>
+
+
+
+
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+
+
+
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b1fe137b0bd05fc9eb8c1a3acc54f640.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../website/styles.css">
+<link rel="stylesheet" href="../website/documentation.css"></head><body class="docs-layout" data-gsuite-layout="1"><header class="dp-header"><div class="dp-header-inner"><a class="dp-brand" href="../index.html"><svg viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 1C4 15 22 19 22 33M22 1C22 15 4 19 4 33M6 7H20M8 12H18M8 22H18M6 27H20"/></svg>GeneSuite</a><nav class="dp-topnav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../standalone.html">Standalone application</a><a href="../r-packages.html">R packages</a><a href="../documentation.html" aria-current="page">Documentation</a><a href="../ai-assistant.html">AI assistant &amp; Help</a></nav><div class="dp-search"><label class="dp-sr" for="dp-search">Search documentation</label><input id="dp-search" type="search" placeholder="Search documentation…" autocomplete="off" data-search-index="../search.json" data-site-root="../"><div class="dp-search-results" aria-live="polite" hidden></div></div></div></header><div id="quarto-content" class="dp-layout"><aside class="dp-side"><details class="dp-browse" open><summary>Browse documentation</summary><a class="dp-side-home" href="../documentation.html">Documentation overview</a><details class="dp-group"><summary>Standalone application</summary><a href="../standalone.html">Start here</a><a href="standalone-installation.html">Access and installation</a><a href="standalone.html">First analysis</a><a href="evaluation-models.html">Choose a model</a><a href="standalone-models.html">Inputs and model recipes</a><a href="standalone-results.html">Results and diagnostics</a><a href="model-yaml-proposal.html">YAML reference</a></details><details class="dp-group"><summary>R packages</summary><a href="../r-packages.html">Start here</a><a href="../downloads.html">Install packages</a><a href="package-tutorials/gbase.html">Data and LD (gbase)</a><a href="package-tutorials/glma.html">Association (glma)</a><a href="package-tutorials/gbayes.html">Bayesian regression (gbayes)</a><a href="package-tutorials/gcorr.html">Genetic correlation (gcorr)</a><a href="package-tutorials/gmap.html">Fine-mapping (gmap)</a><a href="package-tutorials/gscore.html">Scoring (gscore)</a><a href="package-tutorials/gsea.html">Genes and pathways (gsea)</a></details><details class="dp-group"><summary>Learn through examples</summary><a href="../tutorials.html">All tutorials</a><a href="package-tutorials/overview.html">Shared tutorial dataset</a><a href="glma-workflow.html">Association analysis</a><a href="summary-statistic-workflow.html">Summary-statistic analysis</a></details><details class="dp-group"><summary>Understand the methods</summary><a href="teaching/mixed-model-user-reference.html">Theory overview</a><a href="teaching/mixed-model-foundations.html">Mixed-model refresher</a><a href="teaching/prediction-and-uncertainty.html">Prediction and uncertainty</a><a href="teaching/variance-component-inference.html">Variance estimation</a><a href="teaching/genomic-models.html">Genomic models</a><a href="teaching/references.html">Bibliography</a></details><details class="dp-group" open><summary>Check the evidence</summary><a href="../qualifications.html">Validation overview</a><a href="../benchmarks.html">Benchmarks</a><a href="standalone-validation.html">Standalone validation</a><a href="status.html">Current limits</a></details><details class="dp-group"><summary>Technical reference</summary><a href="../reference.html">Reference overview</a><a href="../guides.html">Method and preparation guides</a><a href="model-catalog.html">Model catalogue</a><a href="methods.html#capability-overview">R capabilities</a><a href="architecture.html">Architecture</a><a href="README.html">Complete index</a></details><details class="dp-group"><summary>AI assistant &amp; Help</summary><a href="../ai-assistant.html">The GeneSuite vision</a><a href="analysis-with-an-assistant.html">Analysis with an assistant</a><a href="model-development-with-an-assistant.html">Development with an assistant</a></details><div class="dp-side-footer"><a href="../help.html">Help and requests</a></div></details></aside><main class="content dp-main" id="quarto-document-content"><div class="dp-crumbs"><a href="../documentation.html">Documentation</a> / Check the evidence</div><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../qualifications.html">Software validation</a></li><li class="breadcrumb-item"><a href="simulated-genomics-qualification.html">Earlier connected evidence</a></li></ol></nav></header>
+
+
+
+
+<section id="earlier-connected-genomic-evidence-and-bayesian-parameter-learning" class="level1">
+<h1>Earlier connected genomic evidence and Bayesian parameter learning</h1>
+<p>This records the earlier connected genomic simulation and separate Bayesian parameter-learning qualifications. The <a href="../qualifications.html">shared genomic simulation</a> has a newer fixed set of ten draws and separate pages for each library. Results from these runs are not pooled with the newer set. Development history, failed runs and exploratory diagnostics are deliberately excluded.</p>
+<section id="scope" class="level2">
+<h2 class="anchored" data-anchor-id="scope">Scope</h2>
+<p>The workflow connects <strong>glma, gcorr, gbayes, gscore, gmap and gsea</strong> through the gsuite R interfaces. One detailed dataset provides figures and worked results. Ten independently simulated datasets repeat the same fixed design for a small descriptive qualification.</p>
+<p>The qualification asks whether the modules can share prepared genomic data, summary statistics and LD resources; whether requested analyses complete; and whether their outputs behave sensibly relative to known simulation truth. A separate five-repetition design qualifies the supported BayesC and BayesR reference-LD recipe. The results are descriptive checks rather than a ranking of competing methods.</p>
+</section>
+<section id="simulation-design" class="level2">
+<h2 class="anchored" data-anchor-id="simulation-design">Simulation design</h2>
+<ul>
+<li>10,000 unrelated simulated individuals and 50,000 biallelic markers.</li>
+<li>500 independent 100-marker regions with within-region correlation ranging from 0.2 to 0.8.</li>
+<li>Three continuous traits with target heritabilities 0.30, 0.40 and 0.35.</li>
+<li>Effects enriched in the first 80 regions.</li>
+<li>Region 1 contains a shared causal variant for two traits; region 2 contains distinct causal variants.</li>
+<li>Three disjoint GWAS samples of 3,000 individuals and 1,000 held-out individuals for prediction.</li>
+<li>A pooled LD reference constructed from the 9,000 GWAS individuals. It retains every pair within each simulated region with <span class="math inline">\(r^2=0\)</span> and no cross-region LD.</li>
+</ul>
+<p>Population truth is calculated from the simulated effects and the known population LD, rather than from the observed reference matrix.</p>
+</section>
+<section id="qualification-outcome" class="level2">
+<h2 class="anchored" data-anchor-id="qualification-outcome">Qualification outcome</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Exercised capability</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>glma</td>
+<td>Three 50,000-marker linear GWAS scans</td>
+<td>All marker fits completed; 150 selected marker/trait comparisons across the ten repetitions agreed with R OLS within <span class="math inline">\(10^{-9}\)</span></td>
+</tr>
+<tr class="even">
+<td>gcorr</td>
+<td>LDSC, GNOVA, SumHer, annotation-aware LDSC, HESS, SUPERGNOVA and LAVA</td>
+<td>Point estimates completed; truth comparisons, unavailable uncertainty and out-of-range correlations remain visible</td>
+</tr>
+<tr class="odd">
+<td>gbayes</td>
+<td>BayesC and BayesR using sparse reference LD</td>
+<td>The supported parameter-learning recipe passed all heritability, effect-recovery, prediction and chain-diagnostic criteria across five simulations</td>
+</tr>
+<tr class="even">
+<td>gscore</td>
+<td>Ridge, BayesC and BayesR scoring</td>
+<td>Held-out scoring completed; truth-effect scoring agreed with simulated genetic values within numerical tolerance</td>
+</tr>
+<tr class="odd">
+<td>gmap</td>
+<td>Regional multi-effect mapping and ABF colocalisation</td>
+<td>The deliberately simple shared and distinct causal signals were recovered in all repetitions</td>
+</tr>
+<tr class="even">
+<td>gstat and gsea</td>
+<td>Gene statistics, ORA, preranked GSEA, competitive regression, bounded MAGMA and Bayesian pathway analysis</td>
+<td>All requested gene and pathway statistics completed through the documented saddlepoint gene-tail route</td>
+</tr>
+</tbody>
+</table>
+<p>All ten planned repetitions completed. Seeds were fixed in advance and no failed simulation was replaced. Native operation-local thread counts were one.</p>
+</section>
+<section id="bayesian-linear-regression-qualification" class="level2">
+<h2 class="anchored" data-anchor-id="bayesian-linear-regression-qualification">Bayesian linear-regression qualification</h2>
+<section id="supported-reference-ld-recipe" class="level3">
+<h3 class="anchored" data-anchor-id="supported-reference-ld-recipe">Supported reference-LD recipe</h3>
+<p>Use the scalar BayesC and BayesR reference-LD workflow as follows:</p>
+<ol type="1">
+<li>Standardize the continuous phenotype and dosage scale, align summary statistics to the LD reference, and retain the allele labels.</li>
+<li>Use a matched reference population. The qualification uses 3,000 GWAS individuals and an independent reference of 9,000 individuals.</li>
+<li>Construct sparse LD with a 1,000-marker window and <span class="math inline">\(r^2=0.001\)</span>.</li>
+<li>Use <code>residual_policy = "reference_ld"</code> and <code>residual_adjustment = 0.9</code>.</li>
+<li>Set priors to the intended architecture. Here the expected nonzero proportion is 0.02. BayesR uses variance multipliers <span class="math inline">\((0,0.01,0.1,1)\)</span> and active-component proportions <span class="math inline">\((0.012,0.006,0.002)\)</span>. Mixture weights use an explicit Dirichlet strength of 5,000.</li>
+<li>Run four chains. Use 500 burn-in sweeps, followed by 700 retained sweeps for BayesC or 5,000 for BayesR. Require maximum R-hat at most 1.05 and minimum bulk ESS at least 100 for the reported scalar parameters.</li>
+</ol>
+<p>The sampler learns residual variance, marker-effect variance and mixture probabilities. It returns posterior marker effects, PIPs, parameter traces and joint-draw reference heritability. Posterior-mean effects can be passed to <code>gscore()</code> without changing marker order or allele orientation.</p>
+</section>
+<section id="qualification-design-and-outcome" class="level3">
+<h3 class="anchored" data-anchor-id="qualification-design-and-outcome">Qualification design and outcome</h3>
+<p>Five fixed simulations use 3,000 study individuals, 2,000 markers, 40 causal markers and target heritability 0.30. BayesC is evaluated under a homogeneous normal-effect architecture. BayesR is evaluated under its matching three-component variance mixture. Each simulation receives a separately generated reference panel from the same genotype population. No failed draw was replaced.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Result across five simulations</th>
+<th style="text-align: right;">BayesC</th>
+<th style="text-align: right;">BayesR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mean reference truth</td>
+<td style="text-align: right;">0.294</td>
+<td style="text-align: right;">0.312</td>
+</tr>
+<tr class="even">
+<td>Mean posterior heritability</td>
+<td style="text-align: right;">0.305</td>
+<td style="text-align: right;">0.297</td>
+</tr>
+<tr class="odd">
+<td>Heritability bias</td>
+<td style="text-align: right;">+0.011</td>
+<td style="text-align: right;">-0.015</td>
+</tr>
+<tr class="even">
+<td>Heritability RMSE</td>
+<td style="text-align: right;">0.023</td>
+<td style="text-align: right;">0.021</td>
+</tr>
+<tr class="odd">
+<td>Conditional intervals containing truth</td>
+<td style="text-align: right;">5/5</td>
+<td style="text-align: right;">5/5</td>
+</tr>
+<tr class="even">
+<td>Mean marker-effect correlation with truth</td>
+<td style="text-align: right;">0.927</td>
+<td style="text-align: right;">0.943</td>
+</tr>
+<tr class="odd">
+<td>Mean genetic-score correlation with truth</td>
+<td style="text-align: right;">0.941</td>
+<td style="text-align: right;">0.951</td>
+</tr>
+<tr class="even">
+<td>Mean prediction calibration slope</td>
+<td style="text-align: right;">0.950</td>
+<td style="text-align: right;">0.992</td>
+</tr>
+<tr class="odd">
+<td>Maximum R-hat</td>
+<td style="text-align: right;">1.004</td>
+<td style="text-align: right;">1.005</td>
+</tr>
+<tr class="even">
+<td>Minimum bulk ESS</td>
+<td style="text-align: right;">1,240</td>
+<td style="text-align: right;">1,182</td>
+</tr>
+</tbody>
+</table>
+<p>The predeclared criteria required absolute heritability bias at most 0.05, RMSE at most 0.075, at least four of five intervals containing truth, mean effect correlation at least 0.80, mean score correlation at least 0.90, maximum R-hat at most 1.05 and minimum bulk ESS at least 100. Both methods passed every criterion.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../website/assets/simulated-genomics/gbayes-reference-ld-qualification.png" class="img-fluid figure-img"></p>
+<figcaption>BayesC and BayesR reference-heritability recovery, marker-effect recovery and genetic-score recovery across five simulations. Open circles in the left panel are the reference truth for each simulation.</figcaption>
+</figure>
+</div>
+<p><a href="../website/assets/simulated-genomics/gbayes-reference-ld-summary.csv">Download the method summary</a> or the <a href="../website/assets/simulated-genomics/gbayes-reference-ld-replicates.csv">five-repetition results</a>.</p>
+<p>Small fixed-seed native checks also show that the BayesC and BayesR transitions agree with the corresponding installed sblr calculations to numerical precision. With complete same-sample LD, posterior mean effects correlate 0.9975 for BayesC and 0.9994 for BayesR with individual-level sblr effects. These checks connect the supported R workflow to its native implementation.</p>
+</section>
+<section id="advanced-bayesian-transitions" class="level3">
+<h3 class="anchored" data-anchor-id="advanced-bayesian-transitions">Advanced Bayesian transitions</h3>
+<p>A second fixed five-repetition qualification covers four advanced transitions under their intended data contracts. Block residual learning uses two disjoint summary-likelihood blocks with separate response normalizations. BayesS uses 600 markers, 300 nonzero effects and a known MAF exponent. The multivariate design uses three continuous traits measured on the same 1,800 individuals, complete shared LD, and the observed response cross-product required to learn sampling covariance. The relocation design uses 20 strongly correlated marker pairs.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Result across five simulations</th>
+<th style="text-align: right;">Truth or comparator</th>
+<th style="text-align: right;">Posterior result</th>
+<th style="text-align: right;">Mean absolute error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Block residual variance</td>
+<td style="text-align: right;">0.683</td>
+<td style="text-align: right;">0.681</td>
+<td style="text-align: right;">0.0023</td>
+</tr>
+<tr class="even">
+<td>BayesS MAF exponent</td>
+<td style="text-align: right;">-0.500</td>
+<td style="text-align: right;">-0.395</td>
+<td style="text-align: right;">0.2182</td>
+</tr>
+<tr class="odd">
+<td>Latent effect-covariance entries</td>
+<td style="text-align: right;">0.00192</td>
+<td style="text-align: right;">0.00202</td>
+<td style="text-align: right;">0.00023</td>
+</tr>
+<tr class="even">
+<td>Sampling-covariance entries</td>
+<td style="text-align: right;">0.440</td>
+<td style="text-align: right;">0.439</td>
+<td style="text-align: right;">0.0159</td>
+</tr>
+<tr class="odd">
+<td>Genetic-score correlation with and without LD relocation</td>
+<td style="text-align: right;">0.98417</td>
+<td style="text-align: right;">0.98406</td>
+<td style="text-align: right;">0.00012</td>
+</tr>
+</tbody>
+</table>
+<p>All predeclared criteria passed. Accepted LD relocation fractions ranged from 0.321 to 0.538, while genetic-score correlation remained stable. This supports using the move to traverse equivalent strong-LD representations; it does not claim that the data can distinguish causal markers from nearly identical proxies. The BayesS result supports learning a broad MAF–variance trend in this informative design, not precise estimation of small MAF effects in every dataset.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../website/assets/simulated-genomics/gbayes-extensions-qualification.png" class="img-fluid figure-img"></p>
+<figcaption>Recovery of block residual scales, the BayesS exponent, latent effect covariance and sampling covariance across five simulations.</figcaption>
+</figure>
+</div>
+<p><a href="../website/assets/simulated-genomics/gbayes-extensions-summary.csv">Download the method summary</a> or the <a href="../website/assets/simulated-genomics/gbayes-extensions-replicates.csv">five-repetition results</a>.</p>
+<p>Exact continuation is checked separately because it is a computational identity, not a simulation-performance question. Saving after one segment and restoring the native state reproduces the final state, random-number generator and trace tail of an uninterrupted scalar or multivariate chain.</p>
+</section>
+</section>
+<section id="other-numerical-findings" class="level2">
+<h2 class="anchored" data-anchor-id="other-numerical-findings">Other numerical findings</h2>
+<p>Across the ten repetitions:</p>
+<ul>
+<li>Mean trait heritabilities were 0.300, 0.398 and 0.349.</li>
+<li>Annotation-aware LDSC means were 0.310, 0.439 and 0.394. Baseline LDSC, GNOVA and SumHer generally underestimated heritability in this deliberately nonuniform architecture.</li>
+<li>All 40 component credible sets contained the simulated causal marker in the two simple mapping regions.</li>
+<li>HESS supplied standard errors for 189 of 600 regional covariance estimates; SUPERGNOVA supplied 600 of 600; the exercised LAVA route supplies none.</li>
+<li>Six annotation-category genetic correlations were undefined because an estimated component heritability was nonpositive.</li>
+<li>The documented saddlepoint gene-tail route returned all 30,000 requested p-values; 11 calculations used the recorded moment-matching fallback.</li>
+</ul>
+<p>Unavailable values and out-of-range genetic correlations are retained in the public tables. They are not clipped, silently replaced or removed.</p>
+</section>
+<section id="qualification-limits" class="level2">
+<h2 class="anchored" data-anchor-id="qualification-limits">Qualification limits</h2>
+<p>This evidence covers one continuous-trait simulation design with a predefined LD structure, architecture and sample split. Ten repetitions provide a useful descriptive check, but not precise power, false-positive, coverage or method ranking statements.</p>
+<p>The connected qualification does not cover binary traits, population structure, multi-ancestry analysis, realistic LD-reference mismatch, alternative LD windows or <span class="math inline">\(r^2\)</span> thresholds, MR/SEM/GGM, Bayesian annotation learning beyond the BayesS specialization, arbitrary sampling overlap, LOCO association, every interface option, or complete package/platform qualification. Literature attribution and pedigree/greml/gsolve qualification are maintained separately.</p>
+</section>
+<section id="recorded-results" class="level2">
+<h2 class="anchored" data-anchor-id="recorded-results">Recorded results</h2>
+<p>The public <a href="simulated-genomics-workflow.html">workflow</a> presents the retained figures and principal results without executing analyses during website rendering. The published compact tables preserve the aggregate truth comparisons, availability summaries, BayesC/BayesR reference-LD results and extension checks. Current supported calls are documented by the package guides and their focused deterministic tests.</p>
+<p>The complete package check was not part of this workflow qualification.</p>
+
+
+</section>
+</section>
+
+<div class="dp-page-footer"><a href="../documentation.html">Explore the documentation</a><a href="../ai-assistant.html">Work with the AI assistant</a></div></main><aside class="dp-toc" aria-label="On this page"><strong>On this page</strong><a href="#scope">Scope</a><a href="#simulation-design">Simulation design</a><a href="#qualification-outcome">Qualification outcome</a><a href="#bayesian-linear-regression-qualification">Bayesian linear-regression qualification</a><a href="#other-numerical-findings">Other numerical findings</a><a href="#qualification-limits">Qualification limits</a><a href="#recorded-results">Recorded results</a></aside></div><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/psoerensen\.github\.io\/gtools\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined;
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              }
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            }
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script src="../website/documentation.js" defer></script></body></html>

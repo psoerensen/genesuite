@@ -1,0 +1,733 @@
+<!doctype html><html lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>summary-statistic-analysis – GeneSuite</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+
+
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+
+
+
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b1fe137b0bd05fc9eb8c1a3acc54f640.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../website/styles.css">
+<link rel="stylesheet" href="../website/documentation.css"></head><body class="docs-layout" data-gsuite-layout="1"><header class="dp-header"><div class="dp-header-inner"><a class="dp-brand" href="../index.html"><svg viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 1C4 15 22 19 22 33M22 1C22 15 4 19 4 33M6 7H20M8 12H18M8 22H18M6 27H20"/></svg>GeneSuite</a><nav class="dp-topnav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../standalone.html">Standalone application</a><a href="../r-packages.html">R packages</a><a href="../documentation.html" aria-current="page">Documentation</a><a href="../ai-assistant.html">AI assistant &amp; Help</a></nav><div class="dp-search"><label class="dp-sr" for="dp-search">Search documentation</label><input id="dp-search" type="search" placeholder="Search documentation…" autocomplete="off" data-search-index="../search.json" data-site-root="../"><div class="dp-search-results" aria-live="polite" hidden></div></div></div></header><div id="quarto-content" class="dp-layout"><aside class="dp-side"><details class="dp-browse" open><summary>Browse documentation</summary><a class="dp-side-home" href="../documentation.html">Documentation overview</a><details class="dp-group"><summary>Standalone application</summary><a href="../standalone.html">Start here</a><a href="standalone-installation.html">Access and installation</a><a href="standalone.html">First analysis</a><a href="evaluation-models.html">Choose a model</a><a href="standalone-models.html">Inputs and model recipes</a><a href="standalone-results.html">Results and diagnostics</a><a href="model-yaml-proposal.html">YAML reference</a></details><details class="dp-group"><summary>R packages</summary><a href="../r-packages.html">Start here</a><a href="../downloads.html">Install packages</a><a href="package-tutorials/gbase.html">Data and LD (gbase)</a><a href="package-tutorials/glma.html">Association (glma)</a><a href="package-tutorials/gbayes.html">Bayesian regression (gbayes)</a><a href="package-tutorials/gcorr.html">Genetic correlation (gcorr)</a><a href="package-tutorials/gmap.html">Fine-mapping (gmap)</a><a href="package-tutorials/gscore.html">Scoring (gscore)</a><a href="package-tutorials/gsea.html">Genes and pathways (gsea)</a></details><details class="dp-group"><summary>Learn through examples</summary><a href="../tutorials.html">All tutorials</a><a href="package-tutorials/overview.html">Shared tutorial dataset</a><a href="glma-workflow.html">Association analysis</a><a href="summary-statistic-workflow.html">Summary-statistic analysis</a></details><details class="dp-group"><summary>Understand the methods</summary><a href="teaching/mixed-model-user-reference.html">Theory overview</a><a href="teaching/mixed-model-foundations.html">Mixed-model refresher</a><a href="teaching/prediction-and-uncertainty.html">Prediction and uncertainty</a><a href="teaching/variance-component-inference.html">Variance estimation</a><a href="teaching/genomic-models.html">Genomic models</a><a href="teaching/references.html">Bibliography</a></details><details class="dp-group"><summary>Check the evidence</summary><a href="../qualifications.html">Validation overview</a><a href="../benchmarks.html">Benchmarks</a><a href="standalone-validation.html">Standalone validation</a><a href="status.html">Current limits</a></details><details class="dp-group" open><summary>Technical reference</summary><a href="../reference.html">Reference overview</a><a href="../guides.html">Method and preparation guides</a><a href="model-catalog.html">Model catalogue</a><a href="methods.html#capability-overview">R capabilities</a><a href="architecture.html">Architecture</a><a href="README.html">Complete index</a></details><details class="dp-group"><summary>AI assistant &amp; Help</summary><a href="../ai-assistant.html">The GeneSuite vision</a><a href="analysis-with-an-assistant.html">Analysis with an assistant</a><a href="model-development-with-an-assistant.html">Development with an assistant</a></details><div class="dp-side-footer"><a href="../help.html">Help and requests</a></div></details></aside><main class="content dp-main" id="quarto-document-content"><div class="dp-crumbs"><a href="../documentation.html">Documentation</a> / Technical reference</div><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../guides.html">Guides</a></li><li class="breadcrumb-item"><a href="summary-statistic-analysis.html">Heritability and genetic correlation</a></li></ol></nav></header>
+
+
+
+
+<section id="genetic-correlation-from-summary-statistics" class="level1">
+<h1>Genetic correlation from summary statistics</h1>
+<p>Genetic-correlation analysis uses the <code>gcorr</code> R package.</p>
+<section id="marginal-summary-statistic-snp-heritability" class="level2">
+<h2 class="anchored" data-anchor-id="marginal-summary-statistic-snp-heritability">Marginal summary-statistic SNP heritability</h2>
+<p><code>gcorr::gcorr_sum_rhe()</code> accepts one quantitative trait’s marginal linear GWAS statistics and an equal-marker genotype trace. The data producer supplies the squared-kernel trace for the target sample and an analysis ID that binds the sample, fixed design and genotype normalization. Project every genotype column off the common fixed effects and scale it to squared norm <code>n</code> before forming <code>K = X X' / m</code>. A single trace can be reused across traits on that sample and design.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>trace <span class="ot">&lt;-</span> gcorr<span class="sc">::</span><span class="fu">gcorr_sum_rhe_trace</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  marker_ids, target_n, trace_kk, <span class="at">analysis_id =</span> <span class="st">"cohort1-intercept-v1"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> gcorr<span class="sc">::</span><span class="fu">gcorr_sum_rhe</span>(</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  marginal_gwas, trace, <span class="st">"cohort1-intercept-v1"</span>, <span class="at">phenotype_ss =</span> projected_y_ss</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>fit<span class="sc">$</span>h2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The fit requires the exact marker set and common sample size. The default uses the ordinary marginal OLS Wald ratio <code>b / seb</code> and the projected phenotype sum of squares to recover the score quadratic. For slopes already expressed on the standardized projected genotype, use <code>statistic = "standardized_beta"</code>. Supply <code>residual_df</code> for a design with additional covariates and the realized <code>trace_k</code> and <code>trace_p</code> when sharing a stochastic moment matrix. The returned variance components are unconstrained point estimates.</p>
+<p>For the published large-sample Wald equation, use <code>method = "published"</code> with intercept-only statistics and omit <code>phenotype_ss</code>. Giving <code>reference_n</code> to the trace constructor explicitly requests approximate reference-to-target transport for the intercept-only case. Reference relatedness and ancestry affect trace compatibility. The analysis ID and marker labels are producer assertions. LOCO, mixed-model, logistic, and adjusted Wald statistics fall outside this interface. See <code>help("gcorr_sum_rhe", package = "gcorr")</code> for the trace equations and input contract.</p>
+</section>
+<section id="input-boundary" class="level2">
+<h2 class="anchored" data-anchor-id="input-boundary">Input boundary</h2>
+<p>Genome-wide score workflows also accept gact’s list of named <code>z</code> and <code>n</code> matrices, or direct <code>ldsc(z=..., n=..., ldscores=...)</code> input. Matrix summaries must already share allele orientation. Marker names are matched once to their common LD-score reference in reference order; sample sizes are unchanged. No allele metadata or BED loading is needed for this route.</p>
+<p>Checked and regional inputs use an ordinary data frame with the qgg column names <code>rsids</code>, <code>chr</code>, <code>pos</code>, <code>ea</code>, <code>nea</code>, <code>stat</code>, and <code>n</code>. Here <code>stat</code> is the signed Z statistic. Use <code>gbase::checkStat()</code> when a Glist reference is available and alignment or QC is required. Marker order, coordinates and allele orientation must agree on retained markers. For the SumHer Glist workflow, checked frames may have different marker sets and row orders: <code>gcorr()</code> intersects them with the score reference automatically. Other focused interfaces retain their explicit alignment contracts. The genome-wide fitters do not flip or rescale traits; named matrix workflows and the default SumHer workflow retain common reference markers. The BED HESS preparation described below explicitly matches regional markers and swaps alleles to the reference; it does not infer strand complements. The high-level <code>ldsc()</code> workflow obtains LD scores, annotation scores and reference metadata from a Glist; the focused interfaces also accept those quantities explicitly. A single data frame uses the label <code>"trait"</code>; pass a uniquely named list for multiple traits.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gbase)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gcorr)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>markers <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"rs"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>one <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">rsids =</span> markers, <span class="at">chr =</span> <span class="st">"1"</span>, <span class="at">pos =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">ea =</span> <span class="st">"A"</span>, <span class="at">nea =</span> <span class="st">"G"</span>, <span class="at">stat =</span> <span class="fu">rep</span>(<span class="dv">2</span>, <span class="dv">20</span>), <span class="at">n =</span> <span class="dv">10000</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="genome-wide-methods" class="level2">
+<h2 class="anchored" data-anchor-id="genome-wide-methods">Genome-wide methods</h2>
+<p>With a Glist containing stored LD scores and the output of <code>gact::getMarkerStat()</code>, the ordinary workflows are:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">gcorr</span>(Glist, stat, <span class="at">method =</span> <span class="st">"ldsc"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">gcorr</span>(Glist, stat, <span class="at">method =</span> <span class="st">"gnova"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>Glist <span class="ot">&lt;-</span> <span class="fu">gprep</span>(Glist, <span class="at">task =</span> <span class="st">"ldscores"</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">gcorr</span>(Glist, stat, <span class="at">method =</span> <span class="st">"sumher"</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>fit<span class="sc">$</span>h2</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>fit<span class="sc">$</span>rg</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Stored scores from gact can also be supplied directly.</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">ldsc</span>(<span class="at">z =</span> stat<span class="sc">$</span>z, <span class="at">n =</span> stat<span class="sc">$</span>n, <span class="at">ldscores =</span> ldscores, <span class="at">what =</span> <span class="st">"rg"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The Glist workflow defaults to free LDSC intercepts and an inclusive squared-Z cutoff of 80. GNOVA estimates its overlap intercept using LDSC unless supplied through <code>overlap_intercepts</code>; that preliminary fit adds to workflow time. SumHer uses <code>Glist$ldscore_models</code> and selects D when available. One trait returns h2; multiple traits return h2 for each trait and rg for every pair. Standard errors are in <code>fit$h2_se</code> and <code>fit$rg_se</code>. The default uses the same marginal estimator for every trait and independent paired fits for correlations; it does not impose a joint multivariate likelihood or covariance constraint. Its default jackknife uses min(200, retained markers) consecutive blocks. See the <a href="sumher-style-workflow.html">direct SumHer workflow</a> for controls and qualification limits. The previous estimator and illustrative equal-marker baseline remain available with <code>sumher_fitter = "standard"</code>. LDSC and GNOVA create delete blocks when omitted. Matrix inputs use 200 balanced contiguous blocks in LD-score order; checked frames retain chromosome-aware blocks. GNOVA requires constant N per trait. Direct <code>ldsc()</code> retains its previous filtering and intercept defaults.</p>
+<p>The recommended LDSC interface uses the same <code>stat</code> contract as <code>glma::vegas()</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>ordinary <span class="ot">&lt;-</span> <span class="fu">ldsc</span>(<span class="at">stat =</span> one, <span class="at">Glist =</span> Glist, <span class="at">what =</span> <span class="st">"h2"</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>multiple <span class="ot">&lt;-</span> <span class="fu">ldsc</span>(</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">stat =</span> <span class="fu">list</span>(<span class="at">height =</span> height_stat, <span class="at">bmi =</span> bmi_stat),</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Glist =</span> Glist,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">what =</span> <span class="st">"rg"</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>partitioned <span class="ot">&lt;-</span> <span class="fu">ldsc</span>(<span class="at">stat =</span> one, <span class="at">Glist =</span> Glist,</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">sets =</span> <span class="fu">list</span>(<span class="at">coding =</span> coding_markers, <span class="at">regulatory =</span> regulatory_markers),</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">residual =</span> <span class="cn">TRUE</span>, <span class="at">what =</span> <span class="st">"h2"</span>)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>grouped <span class="ot">&lt;-</span> <span class="fu">ldsc</span>(<span class="at">stat =</span> one, <span class="at">Glist =</span> Glist,</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">sets =</span> <span class="fu">list</span>(<span class="at">region1 =</span> region1_markers, <span class="at">region2 =</span> region2_markers),</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">set_model =</span> <span class="st">"grouped"</span>, <span class="at">residual =</span> <span class="cn">TRUE</span>, <span class="at">what =</span> <span class="st">"h2"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Marker sets are named marker-ID vectors and may overlap. The default <code>set_model = "stratified"</code> uses standard annotation-specific LD scores and accounts for LD crossing set boundaries. <code>set_model = "grouped"</code> instead fits the qgg-style grouped construction by masking the stored ordinary LD-score vector with focal-marker membership; it avoids a sparse-LD scan and is most appropriate when cross-boundary LD is limited. Glist supplies the ordinary and annotation-specific LD scores and reference sample size. Deterministic contiguous delete blocks are generated when <code>blocks</code> is omitted. The result records the selected set model, retains the full fit, and adds convenient <code>h2</code> and <code>rg</code> components.</p>
+<p>Set names are matched once to integer marker positions and reused. Disjoint grouped sets keep one integer membership and one LD score per marker throughout fitting, rather than a dense matrix with one column per set. The explicit partitioned interface also accepts <code>gcorr_set_scores(marker_ids, ldscores, sets)</code> for disjoint sets covering all markers. These indices follow the supplied statistic/reference order; physical BED indices remain a separate Glist mapping. Overlapping and stratified annotation scores retain the existing matrix input.</p>
+<p>LDSC, partitioned LDSC, GNOVA and SumHer check marker alignment in R, then pass numeric statistics and LD scores with integer jackknife block membership to native code. Constant sample sizes use one value per trait. Marker names stay in R; filtering returns retained row indices. Nested results retain estimates, uncertainty and fit summaries without per-marker IDs, weights or fitted means.</p>
+<p>The explicit focused functions are:</p>
+<ul>
+<li><code>gcorr_ldsc()</code> and <code>gcorr_ldsc_partitioned()</code>;</li>
+<li><code>gcorr_gnova()</code> for ordinary or binary-annotation GNOVA;</li>
+<li><code>gcorr_sumher()</code> for architecture components and optional categories.</li>
+</ul>
+<p>The package-owned <code>gcorr(..., method=)</code> dispatcher retains the focused interfaces alongside the Glist workflow.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>scores <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="at">length.out =</span> <span class="dv">20</span>), markers)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>blocks <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">rep</span>(<span class="fu">paste0</span>(<span class="st">"b"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>), <span class="at">each =</span> <span class="dv">4</span>), markers)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>explicit <span class="ot">&lt;-</span> <span class="fu">gcorr_ldsc</span>(one, scores, blocks, <span class="at">marker_count =</span> <span class="dv">50000</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>gnova <span class="ot">&lt;-</span> <span class="fu">gcorr</span>(one, <span class="at">blocks =</span> blocks, <span class="at">ld_scores =</span> scores, <span class="at">method =</span> <span class="st">"gnova"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Partitioned LDSC requires annotation LD scores, weighting LD scores and annotation sums. Annotated GNOVA additionally requires the matching binary annotation matrix and reference-panel sample size. SumHer requires uncorrected architecture LD scores, component weight sums and separate tagging values. These quantities are not inferred from one another.</p>
+</section>
+<section id="regional-methods" class="level2">
+<h2 class="anchored" data-anchor-id="regional-methods">Regional methods</h2>
+<p>With independent LD-region sets already saved by <code>gbase::gprep(task="eigen", sets=sets)</code>, HESS uses the same Glist/stat interface for one or two traits:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">gcorr</span>(Glist, stat, <span class="at">method=</span><span class="st">"hess"</span>, <span class="at">nthreads=</span><span class="dv">4</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>fit<span class="sc">$</span>estimates</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The stored region definitions and reference samples are reused. Named Z/N matrices must already be oriented to Glist’s a1 alleles; checked frames retain coordinate and allele validation. Missing statistic markers are omitted from stored regions and empty regions are dropped, with counts and names recorded in <code>fit$projection$reference_selection</code>. Spectra alone cannot project Z, so HESS recomputes the required vectors per region, projects both traits together, then discards the vectors. The result keeps compact moments in <code>fit$projection</code>. The overlap inputs <code>shared_sample_size</code> and <code>phenotypic_correlation</code> both default to zero; override them for overlapping samples. Fits retain the existing joint correction, spectral and uncertainty defaults.</p>
+<p>Alternatively, prepare allele-labelled frames and explicit independent LD-region sets. For example, the EUR boundaries can define the sets once:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>ids <span class="ot">&lt;-</span> <span class="fu">intersect</span>(<span class="fu">rownames</span>(stat<span class="sc">$</span>z), <span class="fu">rownames</span>(stat<span class="sc">$</span>n))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>ids <span class="ot">&lt;-</span> <span class="fu">intersect</span>(ids, <span class="fu">unlist</span>(Glist<span class="sc">$</span>rsids, <span class="at">use.names =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>stat_hess <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">lapply</span>(<span class="fu">c</span>(<span class="st">"GWAS1"</span>, <span class="st">"GWAS2"</span>), <span class="cf">function</span>(id)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  gact<span class="sc">::</span><span class="fu">getMarkerStat</span>(<span class="at">GAlist=</span>GAlist, <span class="at">studyID=</span>id, <span class="at">rsids=</span>ids)), <span class="fu">c</span>(<span class="st">"GWAS1"</span>, <span class="st">"GWAS2"</span>))</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>boundaries <span class="ot">&lt;-</span> <span class="fu">read.table</span>(</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"https://psoerensen.github.io/gact/Document/data/EUR-fourier-ac125e47.bed"</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">header =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>boundaries<span class="sc">$</span>chr <span class="ot">&lt;-</span> <span class="fu">sub</span>(<span class="st">"chr"</span>, <span class="st">""</span>, boundaries<span class="sc">$</span>chr, <span class="at">fixed =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>markers <span class="ot">&lt;-</span> stat_hess[[<span class="dv">1</span>]]</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>membership <span class="ot">&lt;-</span> <span class="fu">integer</span>(<span class="fu">nrow</span>(markers))</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (chr <span class="cf">in</span> <span class="fu">unique</span>(boundaries<span class="sc">$</span>chr)) {</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  rows <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">as.character</span>(markers<span class="sc">$</span>chr) <span class="sc">==</span> chr)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  regions_in_chr <span class="ot">&lt;-</span> <span class="fu">which</span>(boundaries<span class="sc">$</span>chr <span class="sc">==</span> chr)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>  intervals <span class="ot">&lt;-</span> boundaries[regions_in_chr, ]</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  at <span class="ot">&lt;-</span> <span class="fu">findInterval</span>(markers<span class="sc">$</span>pos[rows], intervals<span class="sc">$</span>start)</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  covered <span class="ot">&lt;-</span> at <span class="sc">&gt;</span> <span class="dv">0</span>L</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>  covered[covered] <span class="ot">&lt;-</span> markers<span class="sc">$</span>pos[rows[covered]] <span class="sc">&lt;</span> intervals<span class="sc">$</span>stop[at[covered]]</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  membership[rows[covered]] <span class="ot">&lt;-</span> regions_in_chr[at[covered]]</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>regions <span class="ot">&lt;-</span> <span class="fu">split</span>(markers<span class="sc">$</span>rsids[membership <span class="sc">&gt;</span> <span class="dv">0</span>L], membership[membership <span class="sc">&gt;</span> <span class="dv">0</span>L])</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(regions, <span class="st">"EUR_LD_region_marker_sets.rds"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The boundaries use start-inclusive, stop-exclusive coordinates, matching the CAD/T2D example. Omit regions containing no retained reference markers. These sets jointly define the modeled universe; do not use whole chromosomes as individual dense HESS regions.</p>
+<p>For joint HESS with limited disk space, prepare compact moments directly from the existing BED reference:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>projection <span class="ot">&lt;-</span> <span class="fu">gcorr_prepare_hess</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">CAD=</span>cad_stat, <span class="at">T2D=</span>t2d_stat), Glist, <span class="at">regions=</span>ld_regions, <span class="at">nthreads=</span><span class="dv">4</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>cad <span class="ot">&lt;-</span> <span class="fu">gcorr_fit_hess</span>(projection, <span class="st">"CAD"</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>pair <span class="ot">&lt;-</span> <span class="fu">gcorr_fit_hess</span>(projection, <span class="fu">c</span>(<span class="st">"CAD"</span>,<span class="st">"T2D"</span>),</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">shared_sample_size=</span>n_shared, <span class="at">phenotypic_correlation=</span>r_phenotype)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(projection, <span class="st">"regional-hess-projections.rds"</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>pair<span class="sc">$</span>diagnostics<span class="sc">$</span>conditioning</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>pair<span class="sc">$</span>diagnostics<span class="sc">$</span>inference<span class="sc">$</span>traits</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>pair<span class="sc">$</span>diagnostics<span class="sc">$</span>inference<span class="sc">$</span>negative_regions</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>gcorr_prepare_hess()</code> matches region names to physical BED indices once. Descriptor validation retains one component’s full BIM metadata at a time; the numerical reader uses the validated integer sample and marker rows without rebuilding chromosome-wide metadata or marker-name maps. Preparation-only buffers are released before numerical decoding. It computes centered, unit-norm genotypes, decomposes the smaller marker- or sample-space Gram and projects all supplied traits through the same retained components. Large genotype, Gram and eigenvector buffers are discarded after each region. The serializable object retains integer physical BED indices, marker counts, ranks, spectra, trait sample sizes and quadratic/cross moments. Its spectral controls are fixed; prepare again to change truncation or summary statistics. The subsequent native fit receives only regional counts, ranks and moments and reuses the existing joint correction and conditional uncertainty formulas. Schema-1 RDS projections with marker names remain readable; new schema-2 projections store integer membership.</p>
+<p>The compact preparation defaults to <code>maximum_components="auto"</code>: a common per-region cap of <code>min(50, floor(min(N)/(2*number_of_regions)))</code>. Its conservative total-rank bound is at most half the smallest supplied sample size, so the heritability correction denominator is at least 0.5. The policy uses sample sizes and region counts before examining trait projections. If even one component per region exceeds this budget, automatic preparation stops before reading the reference. Numeric caps, including zero for all eligible components, remain explicit overrides. Their conservative bound warns before preparation if it exceeds the half-sample budget; fits additionally warn on actual rank fractions above 0.5 and retain the native singularity guard. Older schema-1 projections remain readable and keep their original ranks. The policy and actual conditioning are recorded separately. A smaller rank can lose signal: this safeguard does not establish unbiased estimates or statistical calibration. The independent prepared-LD fitters retain their existing numeric defaults.</p>
+<p>Genomic-control adjustments are explicit fit-time inputs. For example, after establishing the factor applied to a study:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>cad <span class="ot">&lt;-</span> <span class="fu">gcorr_fit_hess</span>(projection, <span class="st">"CAD"</span>,</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">genomic_control=</span><span class="fu">c</span>(<span class="at">CAD=</span>applied_gc_factor),</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">genomic_control_provenance=</span><span class="fu">c</span>(<span class="at">CAD=</span><span class="st">"Study methods: source of applied factor"</span>))</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>cad<span class="sc">$</span>input_scaling</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The factor multiplies Z-squared; a two-trait fit requires both named factors and scales its cross moment by their geometric mean. Every nonunit adjustment requires named provenance, either a documented source or an explicitly labelled sensitivity assumption. Each fit starts from unchanged projection moments, so repeated fitting cannot accumulate adjustments and needs no new eigensystem. The default factor is one. No correction is inferred from an LDSC intercept, and supplied sample sizes are unchanged. This follows the explicit-factor approach in the <a href="https://huwenboshi.github.io/hess/local_hsqg/">HESS guidance</a>; an assumed factor is not a validated correction.</p>
+<p>Regions must be disjoint and collectively define the modeled genetic universe. Each region must contain markers from one chromosome. One constant positive sample size per trait is required. Preparation matches the supplied regional markers and explicitly swaps alleles to BIM allele-1 dosage when necessary; strand complements and sample-size transformations are not inferred. Two-trait fits require a shared-sample count and phenotypic correlation, which are different from a cross-LDSC intercept. Binary-trait liability conversion is not performed. Negative estimates remain visible, with reasons for missing uncertainty.</p>
+<p><code>diagnostics$conditioning</code> reports total rank, rank/N, correction denominators and amplification. <code>diagnostics$inference</code> reports negative regional h2 by trait, total h2 outside [0,1], indefinite regional genetic matrices, invalid total residual matrices and missing-SE counts.</p>
+<p>Compact fits default to <code>uncertainty="hess"</code>. This uses the pinned original HESS software variance systems for heritability and covariance, including their full regional LD rank rather than the retained projection rank. The diagonal-plus-rank-one systems are solved in linear storage and arithmetic. Genome-wide correlation uses the original delete-one-region jackknife, centered on the full-sample ratio of summed regional contributions. It does not refit the coupled equations after deletion. Invalid delete-region ratios remain missing and invalidate the SE; none is replaced with zero. An rg outside [-1,1] retains a descriptive jackknife SE but has no Wald Z/P. <code>diagnostics$genome_rg_jackknife</code> records the replicates and their validity.</p>
+<p>Point estimates retain the documented row-rank moment equations. The original software instead uses a column-rank convention, so unequal ranks can cause small point differences. Original variance parity is assessed at identical point inputs. This convention does not supply a joint sampling covariance or regional rg SEs. Select <code>uncertainty="moment"</code> for the previous signed conditional fourth-moment covariance and regional delta SEs, or <code>"strict"</code> for its admissibility checks. Prepared-LD fitters retain their strict default. The h2 test uses the directional upper tail, including for negative estimates. These SEs remain approximate: changing their calculation does not restore discarded signal or establish the scale of genomic-control-adjusted statistics.</p>
+<p><code>memory_limit_bytes</code> bounds a conservative estimate of numerical workspace for one region; reference metadata, summary inputs, R and allocator overhead are additional. The default smaller-Gram dimension limit is 2048. This route needs neither stored sparse LD nor a disk cache of eigenvectors. It retains separate reader-setup and per-region decode/product/eigen/projection clocks.</p>
+<p><code>gcorr_prepare_regions()</code> reads named marker regions directly from Glist sparse LD through one native reader. It validates each complete eigensystem once; the resulting session-bound preparation is accepted by:</p>
+<ul>
+<li><code>gcorr_hess()</code> and <code>gcorr_rho_hess()</code>;</li>
+<li><code>gcorr_supergnova()</code>;</li>
+<li><code>gcorr_lava()</code>, <code>gcorr_lava_partial()</code> and <code>gcorr_lava_regression()</code>;</li>
+<li><code>gcorr_hdll()</code>.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>regions <span class="ot">&lt;-</span> <span class="fu">gcorr_prepare_regions</span>(Glist,</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">regions =</span> <span class="fu">list</span>(<span class="at">locus =</span> markers[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]))</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>regional <span class="ot">&lt;-</span> <span class="fu">gcorr_hess</span>(one, regions, <span class="at">maximum_components =</span> <span class="dv">0</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">minimum_eigenvalue =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Named signed-LD matrices plus their reference sample sizes remain supported when a Glist is not available.</p>
+<p>The summary data frame must contain every regional marker. LAVA sampling correlations, binary-trait metadata and simulation seeds are explicit. SUPERGNOVA exposes covariance rather than correlation. HDL-L accepts exactly two continuous traits per fit. Joint HESS/rho-HESS requires disjoint prepared regions and reports its correction explicitly.</p>
+</section>
+<section id="capability-table" class="level2">
+<h2 class="anchored" data-anchor-id="capability-table">Capability table</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Family</th>
+<th>Focused entry point</th>
+<th>Essential explicit inputs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Convenient LDSC workflow</td>
+<td><code>ldsc()</code></td>
+<td>checked <code>stat</code>; Glist or named ordinary LD scores; optional named marker sets using stratified or grouped scores</td>
+</tr>
+<tr class="even">
+<td>Ordinary LDSC</td>
+<td><code>gcorr_ldsc()</code></td>
+<td>named LD scores, delete blocks, marker universe</td>
+</tr>
+<tr class="odd">
+<td>Partitioned LDSC</td>
+<td><code>gcorr_ldsc_partitioned()</code></td>
+<td>annotation/weight scores, sums, blocks, reference metadata</td>
+</tr>
+<tr class="even">
+<td>GNOVA</td>
+<td><code>gcorr_gnova()</code></td>
+<td>ordinary scores or binary annotation inputs; pair overlap intercepts</td>
+</tr>
+<tr class="odd">
+<td>SumHer</td>
+<td><code>gcorr_sumher()</code></td>
+<td>architecture scores and sums, tagging, blocks</td>
+</tr>
+<tr class="even">
+<td>Marginal summary RHE</td>
+<td><code>gcorr_sum_rhe()</code></td>
+<td>marginal OLS summaries, compatible genotype trace, phenotype sum of squares for the moment solve</td>
+</tr>
+<tr class="odd">
+<td>HESS/rho-HESS</td>
+<td><code>gcorr(Glist, stat, method="hess")</code>; <code>gcorr_hess()</code>, <code>gcorr_rho_hess()</code>; <code>gcorr_prepare_hess()</code> plus <code>gcorr_fit_hess()</code></td>
+<td>prepared regional LD or compact BED projections; compact fits default to no sample overlap</td>
+</tr>
+<tr class="even">
+<td>SUPERGNOVA</td>
+<td><code>gcorr_supergnova()</code></td>
+<td>two traits, regional LD, overlap intercept and variance</td>
+</tr>
+<tr class="odd">
+<td>LAVA</td>
+<td><code>gcorr_lava*()</code></td>
+<td>regional LD, sampling correlation, optional seeded inference</td>
+</tr>
+<tr class="even">
+<td>HDL-L</td>
+<td><code>gcorr_hdll()</code></td>
+<td>two traits, regional LD and shared sample count</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="result-and-uncertainty-conventions" class="level2">
+<h2 class="anchored" data-anchor-id="result-and-uncertainty-conventions">Result and uncertainty conventions</h2>
+<p>Focused fits return labelled estimate tables, method-specific matrices and diagnostics, explicit assumptions and native software versions. Missing uncertainty remains missing; it is never replaced by zero. Joint annotation or architecture modelling uses the retained full block-jackknife covariance. Grouped SEM/GGM and contrasts are described in <a href="covariance-models.html">covariance models</a>.</p>
+
+
+</section>
+</section>
+
+<div class="dp-page-footer"><a href="../documentation.html">Explore the documentation</a><a href="../ai-assistant.html">Work with the AI assistant</a></div></main><aside class="dp-toc" aria-label="On this page"><strong>On this page</strong><a href="#marginal-summary-statistic-snp-heritability">Marginal summary-statistic SNP heritability</a><a href="#input-boundary">Input boundary</a><a href="#genome-wide-methods">Genome-wide methods</a><a href="#regional-methods">Regional methods</a><a href="#capability-table">Capability table</a><a href="#result-and-uncertainty-conventions">Result and uncertainty conventions</a></aside></div><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/psoerensen\.github\.io\/gtools\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined;
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              }
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            }
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script src="../website/documentation.js" defer></script></body></html>

@@ -1,0 +1,738 @@
+<!doctype html><html lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3. Variance-component estimation and inference – GeneSuite</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+
+
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+
+
+
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-b1fe137b0bd05fc9eb8c1a3acc54f640.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../website/styles.css">
+<link rel="stylesheet" href="../../website/documentation.css"></head><body class="docs-layout" data-gsuite-layout="1"><header class="dp-header"><div class="dp-header-inner"><a class="dp-brand" href="../../index.html"><svg viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 1C4 15 22 19 22 33M22 1C22 15 4 19 4 33M6 7H20M8 12H18M8 22H18M6 27H20"/></svg>GeneSuite</a><nav class="dp-topnav" aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../../standalone.html">Standalone application</a><a href="../../r-packages.html">R packages</a><a href="../../documentation.html" aria-current="page">Documentation</a><a href="../../ai-assistant.html">AI assistant &amp; Help</a></nav><div class="dp-search"><label class="dp-sr" for="dp-search">Search documentation</label><input id="dp-search" type="search" placeholder="Search documentation…" autocomplete="off" data-search-index="../../search.json" data-site-root="../../"><div class="dp-search-results" aria-live="polite" hidden></div></div></div></header><div id="quarto-content" class="dp-layout"><aside class="dp-side"><details class="dp-browse" open><summary>Browse documentation</summary><a class="dp-side-home" href="../../documentation.html">Documentation overview</a><details class="dp-group"><summary>Standalone application</summary><a href="../../standalone.html">Start here</a><a href="../standalone-installation.html">Access and installation</a><a href="../standalone.html">First analysis</a><a href="../evaluation-models.html">Choose a model</a><a href="../standalone-models.html">Inputs and model recipes</a><a href="../standalone-results.html">Results and diagnostics</a><a href="../model-yaml-proposal.html">YAML reference</a></details><details class="dp-group"><summary>R packages</summary><a href="../../r-packages.html">Start here</a><a href="../../downloads.html">Install packages</a><a href="../package-tutorials/gbase.html">Data and LD (gbase)</a><a href="../package-tutorials/glma.html">Association (glma)</a><a href="../package-tutorials/gbayes.html">Bayesian regression (gbayes)</a><a href="../package-tutorials/gcorr.html">Genetic correlation (gcorr)</a><a href="../package-tutorials/gmap.html">Fine-mapping (gmap)</a><a href="../package-tutorials/gscore.html">Scoring (gscore)</a><a href="../package-tutorials/gsea.html">Genes and pathways (gsea)</a></details><details class="dp-group"><summary>Learn through examples</summary><a href="../../tutorials.html">All tutorials</a><a href="../package-tutorials/overview.html">Shared tutorial dataset</a><a href="../glma-workflow.html">Association analysis</a><a href="../summary-statistic-workflow.html">Summary-statistic analysis</a></details><details class="dp-group" open><summary>Understand the methods</summary><a href="mixed-model-user-reference.html">Theory overview</a><a href="mixed-model-foundations.html">Mixed-model refresher</a><a href="prediction-and-uncertainty.html">Prediction and uncertainty</a><a href="variance-component-inference.html" aria-current="page">Variance estimation</a><a href="genomic-models.html">Genomic models</a><a href="references.html">Bibliography</a></details><details class="dp-group"><summary>Check the evidence</summary><a href="../../qualifications.html">Validation overview</a><a href="../../benchmarks.html">Benchmarks</a><a href="../standalone-validation.html">Standalone validation</a><a href="../status.html">Current limits</a></details><details class="dp-group"><summary>Technical reference</summary><a href="../../reference.html">Reference overview</a><a href="../../guides.html">Method and preparation guides</a><a href="../model-catalog.html">Model catalogue</a><a href="../methods.html#capability-overview">R capabilities</a><a href="../architecture.html">Architecture</a><a href="../README.html">Complete index</a></details><details class="dp-group"><summary>AI assistant &amp; Help</summary><a href="../../ai-assistant.html">The GeneSuite vision</a><a href="../analysis-with-an-assistant.html">Analysis with an assistant</a><a href="../model-development-with-an-assistant.html">Development with an assistant</a></details><div class="dp-side-footer"><a href="../../help.html">Help and requests</a></div></details></aside><main class="content dp-main" id="quarto-document-content"><div class="dp-crumbs"><a href="../../documentation.html">Documentation</a> / Understand the methods</div>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="mixed-model-user-reference.html">Theory notes</a></li><li class="breadcrumb-item"><a href="variance-component-inference.html">3. Variance estimation</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">3. Variance-component estimation and inference</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+
+
+
+  </div>
+
+
+
+</header>
+
+
+<p><a href="mixed-model-user-reference.html">Advanced notes: contents</a> · <a href="abbreviations.html">Abbreviations</a></p>
+<section id="variance-component-estimation-and-likelihood-geometry" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="variance-component-estimation-and-likelihood-geometry"><span class="header-section-number">1</span> Variance-component estimation and likelihood geometry</h2>
+<p>Restricted likelihood originates with <span class="citation" data-cites="patterson1971">Patterson and Thompson (<a href="#ref-patterson1971" role="doc-biblioref">1971</a>)</span>. The derivative-based computations below connect to average-information estimation <span class="citation" data-cites="gilmour1995 johnson1995">(<a href="#ref-gilmour1995" role="doc-biblioref">Gilmour et al., 1995</a>; <a href="#ref-johnson1995" role="doc-biblioref">Johnson and Thompson, 1995</a>)</span>.</p>
+<p>For <span class="math inline">\(V(\theta)\)</span> positive definite and a fixed full-rank <span class="math inline">\(X\)</span>, the restricted maximum likelihood (REML) objective is, up to a constant independent of <span class="math inline">\(\theta\)</span>,</p>
+<p><span class="math display">\[
+\ell_R=-\tfrac12\{\log|V|+\log|X^\top V^{-1}X|+y^\top Py\}.
+\]</span></p>
+<p>Its score for parameter <span class="math inline">\(\theta_i\)</span> is</p>
+<p><span class="math display">\[
+s_i=\tfrac12\{y^\top PV_iPy-\operatorname{tr}(PV_i)\},
+\]</span></p>
+<p>and the expected information is</p>
+<p><span class="math display">\[
+\mathcal I_{ij}=\tfrac12\operatorname{tr}(PV_iPV_j).
+\]</span></p>
+<p>These expressions connect identification to computation: indistinguishable projected derivative directions produce singular information. A converged optimizer at one point on a flat ridge does not identify a unique covariance decomposition.</p>
+<p>Positive-definite trait covariances can be parameterized as <span class="math inline">\(\Sigma=LL^\top\)</span> with positive diagonal elements of <span class="math inline">\(L\)</span>, often represented on a log scale. Scores and information must be transformed to the chosen parameter scale. Boundary estimates, such as a zero component variance, require separate interpretation: ordinary interior normal approximations and simple chi-square likelihood-ratio references need not apply.</p>
+<p>Likelihood comparisons also require matching observed responses and normalization. The next section explains the restriction on comparing fixed-effect specifications using REML.</p>
+</section>
+<section id="ml-reml-and-bayesian-analysis-answer-related-questions" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="ml-reml-and-bayesian-analysis-answer-related-questions"><span class="header-section-number">2</span> ML, REML and Bayesian analysis answer related questions</h2>
+<p>For a unified quantitative-genetics treatment of these inferential approaches, see <span class="citation" data-cites="sorensen2002">Sorensen and Gianola (<a href="#ref-sorensen2002" role="doc-biblioref">2002</a>)</span>.</p>
+<p>Maximum likelihood (ML) maximizes the marginal likelihood with respect to both mean and covariance parameters. REML bases covariance estimation on information remaining after accounting for the fixed-effect space. For the same observed responses, ML can compare nested fixed-effect specifications under suitable regularity conditions. REML objectives from different fixed-effect spaces are not ordinary likelihoods for comparing those spaces.</p>
+<p>Neither approach guarantees unbiased component estimates in every finite sample, especially with selection, weak identification or boundary solutions. The appropriate objective depends on the inferential question and sampling assumptions, rather than on which optimizer happens to be available.</p>
+<p>Bayesian analysis specifies priors on covariance parameters and combines these with the likelihood. Posterior means, modes and credible intervals generally differ from REML estimates and their standard errors. Priors can regularize weakly identified decompositions, but prior-driven identification must be reported as such.</p>
+</section>
+<section id="iteration-derivatives-and-constraints" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="iteration-derivatives-and-constraints"><span class="header-section-number">3</span> Iteration, derivatives and constraints</h2>
+<p>A covariance-estimation iteration commonly requires evaluating predictions, quadratic forms, log determinants and trace contractions. Computing a best linear unbiased prediction (BLUP) once is therefore substantially less work than fitting covariance parameters. Repeated trial steps can reuse some structural information while changing numerical factors or covariance operators.</p>
+<p>For covariance models linear in the current parameters, the average-information matrix has the familiar form</p>
+<p><span class="math display">\[
+\mathcal A_{ij}=\tfrac12y^\top PV_iPV_jPy.
+\]</span></p>
+<p>For nonlinear parameterizations the appropriate derivatives and curvature terms must be handled consistently; a formula on the variance scale cannot simply be reused unchanged on a log-Cholesky scale. The original algorithm is described by <span class="citation" data-cites="gilmour1995">Gilmour et al. (<a href="#ref-gilmour1995" role="doc-biblioref">1995</a>)</span>.</p>
+<p>Step control must keep the covariance admissible. A factorization failure at an inadmissible trial point is not evidence that the initial scientific model is impossible. Conversely, silently adding a ridge to rescue a trial changes the fitted objective unless that modification is explicitly part of the model.</p>
+</section>
+<section id="what-constitutes-a-credible-fitted-covariance-model" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="what-constitutes-a-credible-fitted-covariance-model"><span class="header-section-number">4</span> What constitutes a credible fitted covariance model?</h2>
+<p>Boundary likelihood theory can differ from ordinary interior asymptotics; <span class="citation" data-cites="self1987">Self and Liang (<a href="#ref-self1987" role="doc-biblioref">1987</a>)</span> gives the general nonstandard framework. Its mixture distributions must not be applied without checking the conditions of the particular model.</p>
+<p>Inspect the objective, parameter-scale score, active constraints and sensitivity to defensible starting values. Small changes in the objective with large changes in component allocation suggest weak identification. A small optimizer step alone is not a convergence certificate; a boundary solution may require one-sided optimality conditions, such as the Karush–Kuhn–Tucker (KKT) conditions, rather than interior zero-score conditions.</p>
+<p>For component variances and correlations, report the parameterization, boundary estimates and method used for uncertainty. Wald intervals near zero variances or correlations near their limits can be misleading. Profile likelihood, bootstrap and posterior summaries are alternatives with distinct assumptions; none is automatically supplied by having an accepted coefficient solve.</p>
+</section>
+<section id="contemporary-estimation-routes-at-large-scale" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="contemporary-estimation-routes-at-large-scale"><span class="header-section-number">5</span> Contemporary estimation routes at large scale</h2>
+<p>Modern variance-component estimation includes both established likelihood algorithms implemented at larger scale and alternatives with different estimating criteria. The following is a selected overview of published work relevant to genetic evaluation, checked against the literature in November 2026. Publication year alone does not determine which method is appropriate.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Route</th>
+<th>What is estimated or approximated?</th>
+<th>Evidence and qualification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sparse direct average-information REML (AI-REML)</td>
+<td>Restricted likelihood using structured factors, selected inverse entries or selected solves</td>
+<td>Established foundation for complex animal models; fill and repeated solves can dominate cost <span class="citation" data-cites="gilmour1995 johnson1995">(<a href="#ref-gilmour1995" role="doc-biblioref">Gilmour et al., 1995</a>; <a href="#ref-johnson1995" role="doc-biblioref">Johnson and Thompson, 1995</a>)</span></td>
+</tr>
+<tr class="even">
+<td>Expectation-maximization REML (EM-REML) and hybrid optimization</td>
+<td>The same likelihood through different update rules</td>
+<td>Useful for initialization or difficult steps; feasibility and convergence depend on the model and parameterization</td>
+</tr>
+<tr class="odd">
+<td>Stochastic genomic REML, including BOLT-REML</td>
+<td>Likelihood derivatives or related calculations using random probes and iterative solves</td>
+<td>An established large-data direction; biobank evidence does not establish performance for every pedigree or multitrait model <span class="citation" data-cites="loh2015">(<a href="#ref-loh2015" role="doc-biblioref">Loh et al., 2015</a>)</span></td>
+</tr>
+<tr class="even">
+<td>Stochastic Lanczos REML</td>
+<td>Iterative approximation and reuse of spectral information for genomic likelihood calculations</td>
+<td>Particularly useful when covariance structure permits shifted-system reuse; not every multicomponent model has that structure <span class="citation" data-cites="lanczos2019">(<a href="#ref-lanczos2019" role="doc-biblioref">Border and Becker, 2019</a>)</span></td>
+</tr>
+<tr class="odd">
+<td>Monte Carlo single-step genomic REML (MC-ss-GREML)</td>
+<td>Trace-related quantities from simulated effects and repeated joint pedigree/genomic solves</td>
+<td>A 2025 extension tested on complex cattle models and a large pedigree/genomic application <span class="citation" data-cites="bermann2025">(<a href="#ref-bermann2025" role="doc-biblioref">Bermann et al., 2025</a>)</span></td>
+</tr>
+<tr class="even">
+<td>Multi-component randomized Haseman–Elston regression (RHE-mc)</td>
+<td>Moment equations for multiple covariance components</td>
+<td>A scalable alternative criterion, not an algorithm for maximizing REML <span class="citation" data-cites="pazokitoroudi2020">(<a href="#ref-pazokitoroudi2020" role="doc-biblioref">Pazokitoroudi et al., 2020</a>)</span></td>
+</tr>
+<tr class="odd">
+<td>Genomic method R and genetic parameters via predictivity (GPP)</td>
+<td>Parameters inferred from partial/whole-data prediction relationships or predictivity formulas</td>
+<td>Recent genomic applications in 2024 and 2026; sampling, selection history, uncertainty and target time slice require assessment <span class="citation" data-cites="hollifield2024 gowane2026">(<a href="#ref-gowane2026" role="doc-biblioref">Gowane et al., 2026b</a>; <a href="#ref-hollifield2024" role="doc-biblioref">Hollifield et al., 2024</a>)</span></td>
+</tr>
+<tr class="even">
+<td>Bayesian covariance inference</td>
+<td>A posterior distribution under specified priors</td>
+<td>Sampling and deterministic posterior approximations require their own convergence and calibration checks <span class="citation" data-cites="sorensen2002">(<a href="#ref-sorensen2002" role="doc-biblioref">Sorensen and Gianola, 2002</a>)</span></td>
+</tr>
+</tbody>
+</table>
+<section id="which-advances-preserve-the-inferential-target" class="level3" data-number="5.1">
+<h3 data-number="5.1" class="anchored" data-anchor-id="which-advances-preserve-the-inferential-target"><span class="header-section-number">5.1</span> Which advances preserve the inferential target?</h3>
+<p>Replacing an exact trace by an unbiased stochastic estimate can preserve the underlying restricted-likelihood target while introducing finite-run error. Probe count, solve tolerance and optimization accuracy then determine how closely that target is approached. Replacing a genomic relationship by a low-rank or algorithm for proven and young (APY) approximation instead changes the covariance supplied to that likelihood unless equivalence is established. These are different sources of approximation; see <a href="large-scale-computation.html">large-scale computation</a>.</p>
+<p>BOLT-REML and stochastic Lanczos methods illustrate developments from large human-genetic datasets. The 2025 MC-ss-GREML work is directly concerned with joint pedigree and genomic animal models. Its simulation-and-solve construction makes the trace computation feasible without claiming that prediction alone completes covariance estimation <span class="citation" data-cites="bermann2025">(<a href="#ref-bermann2025" role="doc-biblioref">Bermann et al., 2025</a>)</span>.</p>
+<p>Moment-based methods can be especially attractive when fitting many genomic components, but changing the estimating criterion can change finite-sample behaviour, efficiency and uncertainty calculations. A negative unconstrained moment estimate is not a valid variance to insert silently into a prediction model; constrained fitting or a declared inferential treatment is required. Likewise, genotype-based population partitions do not automatically identify all components in a selected, heterogeneous animal population.</p>
+<p>Method R uses prediction relationships between partial and complete data to assess a variance setting; GPP uses predictivity and accuracy relationships. Neither should be described simply as faster optimization of the same REML objective. Distinguish a historical-base variance from a realised parameter in a selected cohort. The 2026 GPP paper has a published correction to two figure axis labels; use the corrected article <span class="citation" data-cites="gowane2026correction">(<a href="#ref-gowane2026correction" role="doc-biblioref">Gowane et al., 2026a</a>)</span>.</p>
+</section>
+<section id="what-evidence-is-needed-for-an-estimation-claim" class="level3" data-number="5.2">
+<h3 data-number="5.2" class="anchored" data-anchor-id="what-evidence-is-needed-for-an-estimation-claim"><span class="header-section-number">5.2</span> What evidence is needed for an estimation claim?</h3>
+<p>Separate uncertainty from finite biological sampling, random numerical probes, inexact inner solves and incomplete outer optimization. A coefficient residual checks a solve at the current covariance parameters; it does not establish that the covariance score is sufficiently small or that a posterior approximation is calibrated. Reusing random probes across trial parameters can stabilize comparisons but does not remove their sampling variability.</p>
+<p>Report the fitted criterion, admissibility constraints, optimizer stopping rule, probe and solve accounting, and the uncertainty method. Validate parameter recovery and interval behaviour under relevant selection and missingness patterns, then assess representative large models. Reducing the dataset or removing genomic information can change the statistical problem even when the remaining optimization is exact. The <a href="qualification-framework.html">qualification framework</a> sets out the corresponding evidence layers.</p>
+</section>
+<section id="new-information-changes-the-parameters-to-be-estimated" class="level3" data-number="5.3">
+<h3 data-number="5.3" class="anchored" data-anchor-id="new-information-changes-the-parameters-to-be-estimated"><span class="header-section-number">5.3</span> New information changes the parameters to be estimated</h3>
+<p>Functional annotations can replace one common marker variance by several feature variances or a variance function. Phenomics can replace a small trait covariance by genetic and environmental factor structures or covariance functions over time. The restricted-likelihood score remains applicable to a specified Gaussian model, but its derivative operators and parameter space change. Faster traces alone do not identify additional components.</p>
+<p>For <span class="math inline">\(K_a=W D(\alpha)W^\top\)</span>, the annotation derivatives are weighted marker cross-products; <a href="genomic-feature-priors.html#from-an-annotation-to-a-fitted-covariance-model">Chapter 14</a> derives them. For latent-factor or trajectory models, scale and rotation constraints and derivatives of loadings or basis-coefficient covariances enter the estimation problem <span class="citation" data-cites="thompson2003 meyer1998">(<a href="#ref-meyer1998" role="doc-biblioref">Meyer, 1998</a>; <a href="#ref-thompson2003" role="doc-biblioref">Thompson et al., 2003</a>)</span>. Full Bayesian inference can pool weakly informed parameters and integrate their uncertainty, while a penalized or empirical fit needs its corresponding inferential interpretation.</p>
+<p>Distinguish fixed external features from features learned using the same phenotypes, and external covariance information from prior assumptions. A preprocessing step that already shrinks predictions cannot simply be treated as equally precise raw observations in another estimation stage. See <a href="large-scale-phenomics.html#estimating-a-high-dimensional-covariance-rather-than-compressing-a-matrix">phenomics</a> for joint and staged alternatives and the information each requires.</p>
+</section>
+</section>
+<section id="heritability-depends-on-the-target-population-and-scale" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="heritability-depends-on-the-target-population-and-scale"><span class="header-section-number">6</span> Heritability depends on the target population and scale</h2>
+<p>For a single-trait additive model with unit-diagonal relationship in the reference population and independent residual variance, <span class="math inline">\(h^2=\sigma_a^2/(\sigma_a^2+\sigma_e^2)\)</span>. If other environmental components belong to the phenotype, they also enter the relevant denominator. Inbreeding, heterogeneous residuals and reaction norms can make the appropriate prior or phenotypic variance depend on the individual or environment.</p>
+<p>Thus a variance ratio computed from a single coefficient is not a universal heritability. State which variance is averaged, which population is referenced, and whether the reported quantity is on an observed or latent scale.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Implementation in gsuite">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Implementation in gsuite
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Implemented estimation includes sparse-direct REML and specified matrix-free stochastic routes in the <a href="../model-catalog.html#model-by-numerical-execution">model catalog</a>, plus <a href="../packed-single-step-reml.html">packed single-step EM-REML</a>. The <a href="../gsolve-greml.html">solver guide</a> explains the distinction between solving at supplied covariances and estimating them. Packed REML currently uses whole unstructured blocks and excludes several combinations available for prediction, including factor-analytic covariances, serial residuals and genetic bases. The other published estimation methods reviewed here are not all separate gsuite interfaces.</p>
+</div>
+</div>
+<p><a href="genomic-models.html">Next: relationship and genomic models</a>.</p>
+<p>For recent large-scale and predictivity-based estimation developments, see <a href="current-developments.html">Chapter 13</a>.</p>
+</section>
+<section id="references" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="references"><span class="header-section-number">7</span> References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-bermann2025" class="csl-entry" role="listitem">
+Bermann, M., Legarra, A., Aguilar, I., Alvarez-Munera, A., Misztal, I., and Lourenco, D. (2025). Estimation of (co)variance components for very large datasets and complex single-step genomic models. <em>Genetics Selection Evolution</em>, 57(1). https://doi.org/<a href="https://doi.org/10.1186/s12711-025-01006-9">10.1186/s12711-025-01006-9</a>.
+</div>
+<div id="ref-lanczos2019" class="csl-entry" role="listitem">
+Border, R., and Becker, S. (2019). Stochastic Lanczos estimation of genomic variance components for linear mixed-effects models. <em>BMC Bioinformatics</em>, 20(1), 411. https://doi.org/<a href="https://doi.org/10.1186/s12859-019-2978-z">10.1186/s12859-019-2978-z</a>.
+</div>
+<div id="ref-gilmour1995" class="csl-entry" role="listitem">
+Gilmour, A. R., Thompson, R., and Cullis, B. R. (1995). Average Information REML: An Efficient Algorithm for Variance Parameter Estimation in Linear Mixed Models. <em>Biometrics</em>, 51(4), 1440–1450. https://doi.org/<a href="https://doi.org/10.2307/2533274">10.2307/2533274</a>.
+</div>
+<div id="ref-gowane2026correction" class="csl-entry" role="listitem">
+Gowane, G., Hidalgo, J., Hollifield, M. K., Misztal, I., and Lourenco, D. (2026a). Correction: Genetic parameters via predictivity in large populations under strong genomic selection. <em>Genetics Selection Evolution</em>, 58(1), 71. https://doi.org/<a href="https://doi.org/10.1186/s12711-026-01089-y">10.1186/s12711-026-01089-y</a>.
+</div>
+<div id="ref-gowane2026" class="csl-entry" role="listitem">
+Gowane, G., Hidalgo, J., Hollifield, M. K., Misztal, I., and Lourenco, D. (2026b). Genetic parameters via predictivity in large populations under strong genomic selection. <em>Genetics Selection Evolution</em>, 58(1). https://doi.org/<a href="https://doi.org/10.1186/s12711-026-01054-9">10.1186/s12711-026-01054-9</a>.
+</div>
+<div id="ref-hollifield2024" class="csl-entry" role="listitem">
+Hollifield, M. K., Lourenco, D., and Misztal, I. (2024). Estimation of heritability with genomic information by method R. <em>Journal of Animal Breeding and Genetics</em>, 141(5), 550–558. https://doi.org/<a href="https://doi.org/10.1111/jbg.12863">10.1111/jbg.12863</a>.
+</div>
+<div id="ref-johnson1995" class="csl-entry" role="listitem">
+Johnson, D. L., and Thompson, R. (1995). Restricted Maximum Likelihood Estimation of Variance Components for Univariate Animal Models Using Sparse Matrix Techniques and Average Information. <em>Journal of Dairy Science</em>, 78(2), 449–456. https://doi.org/<a href="https://doi.org/10.3168/jds.S0022-0302(95)76654-1">10.3168/jds.S0022-0302(95)76654-1</a>.
+</div>
+<div id="ref-loh2015" class="csl-entry" role="listitem">
+Loh, P.-R., Bhatia, G., Gusev, A., Finucane, H. K., Bulik-Sullivan, B. K., Pollack, S. J., Schizophrenia Working Group of the Psychiatric Genomics Consortium, Candia, T. R. de, Lee, S. H., Wray, N. R., Kendler, K. S., O’Donovan, M. C., Neale, B. M., Patterson, N., and Price, A. L. (2015). Contrasting genetic architectures of schizophrenia and other complex diseases using fast variance-components analysis. <em>Nature Genetics</em>, 47(12), 1385–1392. https://doi.org/<a href="https://doi.org/10.1038/ng.3431">10.1038/ng.3431</a>.
+</div>
+<div id="ref-meyer1998" class="csl-entry" role="listitem">
+Meyer, K. (1998). Estimating covariance functions for longitudinal data using a random regression model. <em>Genetics Selection Evolution</em>, 30(3). https://doi.org/<a href="https://doi.org/10.1186/1297-9686-30-3-221">10.1186/1297-9686-30-3-221</a>.
+</div>
+<div id="ref-patterson1971" class="csl-entry" role="listitem">
+Patterson, H. D., and Thompson, R. (1971). Recovery of inter-block information when block sizes are unequal. <em>Biometrika</em>, 58(3), 545–554. https://doi.org/<a href="https://doi.org/10.1093/biomet/58.3.545">10.1093/biomet/58.3.545</a>.
+</div>
+<div id="ref-pazokitoroudi2020" class="csl-entry" role="listitem">
+Pazokitoroudi, A., Wu, Y., Burch, K. S., Hou, K., Zhou, A., Pasaniuc, B., and Sankararaman, S. (2020). Efficient variance components analysis across millions of genomes. <em>Nature Communications</em>, 11(1), 4020. https://doi.org/<a href="https://doi.org/10.1038/s41467-020-17576-9">10.1038/s41467-020-17576-9</a>.
+</div>
+<div id="ref-self1987" class="csl-entry" role="listitem">
+Self, S. G., and Liang, K.-Y. (1987). Asymptotic Properties of Maximum Likelihood Estimators and Likelihood Ratio Tests under Nonstandard Conditions. <em>Journal of the American Statistical Association</em>, 82(398), 605–610. https://doi.org/<a href="https://doi.org/10.1080/01621459.1987.10478472">10.1080/01621459.1987.10478472</a>.
+</div>
+<div id="ref-sorensen2002" class="csl-entry" role="listitem">
+Sorensen, D., and Gianola, D. (2002). <em>Likelihood, Bayesian, and MCMC Methods in Quantitative Genetics</em>. Springer New York. https://doi.org/<a href="https://doi.org/10.1007/b98952">10.1007/b98952</a>.
+</div>
+<div id="ref-thompson2003" class="csl-entry" role="listitem">
+Thompson, R., Cullis, B., Smith, A., and Gilmour, A. (2003). A Sparse Implementation of the Average Information Algorithm for Factor Analytic and Reduced Rank Variance Models. <em>Australian &amp; New Zealand Journal of Statistics</em>, 45(4), 445–459. https://doi.org/<a href="https://doi.org/10.1111/1467-842X.00297">10.1111/1467-842X.00297</a>.
+</div>
+</div>
+
+
+</section>
+
+<div class="dp-page-footer"><a href="../../documentation.html">Explore the documentation</a><a href="../../ai-assistant.html">Work with the AI assistant</a></div></main><aside class="dp-toc" aria-label="On this page"><strong>On this page</strong><a href="#variance-component-estimation-and-likelihood-geometry">1 Variance-component estimation and likelihood geometry</a><a href="#ml-reml-and-bayesian-analysis-answer-related-questions">2 ML, REML and Bayesian analysis answer related questions</a><a href="#iteration-derivatives-and-constraints">3 Iteration, derivatives and constraints</a><a href="#what-constitutes-a-credible-fitted-covariance-model">4 What constitutes a credible fitted covariance model?</a><a href="#contemporary-estimation-routes-at-large-scale">5 Contemporary estimation routes at large scale</a><a href="#heritability-depends-on-the-target-population-and-scale">6 Heritability depends on the target population and scale</a><a href="#references">7 References</a></aside></div><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/psoerensen\.github\.io\/gtools\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined;
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              }
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            }
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script src="../../website/documentation.js" defer></script></body></html>

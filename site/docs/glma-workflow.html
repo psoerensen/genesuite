@@ -1,0 +1,774 @@
+<!doctype html><html lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Run quantitative, conditional, binary, LOCO and marker-set analyses on a small simulated genotype panel.">
+
+<title>Association analysis with glma – GeneSuite</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+
+
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+
+
+
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b1fe137b0bd05fc9eb8c1a3acc54f640.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../website/styles.css">
+<link rel="stylesheet" href="../website/documentation.css"></head><body class="docs-layout" data-gsuite-layout="1"><header class="dp-header"><div class="dp-header-inner"><a class="dp-brand" href="../index.html"><svg viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 1C4 15 22 19 22 33M22 1C22 15 4 19 4 33M6 7H20M8 12H18M8 22H18M6 27H20"/></svg>GeneSuite</a><nav class="dp-topnav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../standalone.html">Standalone application</a><a href="../r-packages.html">R packages</a><a href="../documentation.html" aria-current="page">Documentation</a><a href="../ai-assistant.html">AI assistant &amp; Help</a></nav><div class="dp-search"><label class="dp-sr" for="dp-search">Search documentation</label><input id="dp-search" type="search" placeholder="Search documentation…" autocomplete="off" data-search-index="../search.json" data-site-root="../"><div class="dp-search-results" aria-live="polite" hidden></div></div></div></header><div id="quarto-content" class="dp-layout"><aside class="dp-side"><details class="dp-browse" open><summary>Browse documentation</summary><a class="dp-side-home" href="../documentation.html">Documentation overview</a><details class="dp-group"><summary>Standalone application</summary><a href="../standalone.html">Start here</a><a href="standalone-installation.html">Access and installation</a><a href="standalone.html">First analysis</a><a href="evaluation-models.html">Choose a model</a><a href="standalone-models.html">Inputs and model recipes</a><a href="standalone-results.html">Results and diagnostics</a><a href="model-yaml-proposal.html">YAML reference</a></details><details class="dp-group"><summary>R packages</summary><a href="../r-packages.html">Start here</a><a href="../downloads.html">Install packages</a><a href="package-tutorials/gbase.html">Data and LD (gbase)</a><a href="package-tutorials/glma.html">Association (glma)</a><a href="package-tutorials/gbayes.html">Bayesian regression (gbayes)</a><a href="package-tutorials/gcorr.html">Genetic correlation (gcorr)</a><a href="package-tutorials/gmap.html">Fine-mapping (gmap)</a><a href="package-tutorials/gscore.html">Scoring (gscore)</a><a href="package-tutorials/gsea.html">Genes and pathways (gsea)</a></details><details class="dp-group" open><summary>Learn through examples</summary><a href="../tutorials.html">All tutorials</a><a href="package-tutorials/overview.html">Shared tutorial dataset</a><a href="glma-workflow.html" aria-current="page">Association analysis</a><a href="summary-statistic-workflow.html">Summary-statistic analysis</a></details><details class="dp-group"><summary>Understand the methods</summary><a href="teaching/mixed-model-user-reference.html">Theory overview</a><a href="teaching/mixed-model-foundations.html">Mixed-model refresher</a><a href="teaching/prediction-and-uncertainty.html">Prediction and uncertainty</a><a href="teaching/variance-component-inference.html">Variance estimation</a><a href="teaching/genomic-models.html">Genomic models</a><a href="teaching/references.html">Bibliography</a></details><details class="dp-group"><summary>Check the evidence</summary><a href="../qualifications.html">Validation overview</a><a href="../benchmarks.html">Benchmarks</a><a href="standalone-validation.html">Standalone validation</a><a href="status.html">Current limits</a></details><details class="dp-group"><summary>Technical reference</summary><a href="../reference.html">Reference overview</a><a href="../guides.html">Method and preparation guides</a><a href="model-catalog.html">Model catalogue</a><a href="methods.html#capability-overview">R capabilities</a><a href="architecture.html">Architecture</a><a href="README.html">Complete index</a></details><details class="dp-group"><summary>AI assistant &amp; Help</summary><a href="../ai-assistant.html">The GeneSuite vision</a><a href="analysis-with-an-assistant.html">Analysis with an assistant</a><a href="model-development-with-an-assistant.html">Development with an assistant</a></details><div class="dp-side-footer"><a href="../help.html">Help and requests</a></div></details></aside><main class="content dp-main" id="quarto-document-content"><div class="dp-crumbs"><a href="../documentation.html">Documentation</a> / Learn through examples</div>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials.html">Tutorials</a></li><li class="breadcrumb-item"><a href="glma-workflow.html">Association analysis</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Association analysis with glma</h1>
+</div>
+
+<div>
+  <div class="description">
+    Run quantitative, conditional, binary, LOCO and marker-set analyses on a small simulated genotype panel.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+
+
+
+  </div>
+
+
+
+</header>
+
+
+<p>This tutorial uses the artificial PLINK panel distributed with gsuite: 96 individuals, 48 markers and six chromosome-local regions. <code>gsim</code> creates two continuous traits from declared marker effects. The small example is intended to explain the interface and results; it is not a power, calibration or performance study.</p>
+<section id="prepare-the-genotype-panel" class="level2">
+<h2 class="anchored" data-anchor-id="prepare-the-genotype-panel">Prepare the genotype panel</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gbase)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(glma)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gsim)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>example_dir <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata"</span>, <span class="st">"summary-statistic"</span>, <span class="at">package =</span> <span class="st">"gsuite"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>bed <span class="ot">&lt;-</span> <span class="fu">file.path</span>(example_dir, <span class="st">"reference.bed"</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>Glist <span class="ot">&lt;-</span> <span class="fu">gprep</span>(<span class="at">bedfiles =</span> bed)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(Glist<span class="sc">$</span>ids)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">lengths</span>(Glist<span class="sc">$</span>rsids))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Glist fixes the selected people, markers, alleles and source-file order used by every individual-level analysis below.</p>
+</section>
+<section id="simulate-two-quantitative-traits" class="level2">
+<h2 class="anchored" data-anchor-id="simulate-two-quantitative-traits">Simulate two quantitative traits</h2>
+<p>Declare a few nonzero effects, then let <code>gsim</code> generate phenotypes from the existing genotype panel.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>markers <span class="ot">&lt;-</span> <span class="fu">unlist</span>(Glist<span class="sc">$</span>rsids, <span class="at">use.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>traits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"trait_A"</span>, <span class="st">"trait_B"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>effects <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>, <span class="fu">length</span>(markers), <span class="fu">length</span>(traits),</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">dimnames =</span> <span class="fu">list</span>(markers, traits))</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>effects[<span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">11</span>, <span class="dv">27</span>, <span class="dv">35</span>), <span class="st">"trait_A"</span>] <span class="ot">&lt;-</span> <span class="fu">c</span>(.<span class="dv">45</span>, <span class="sc">-</span>.<span class="dv">30</span>, .<span class="dv">35</span>, .<span class="dv">25</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>effects[<span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">19</span>, <span class="dv">27</span>, <span class="dv">43</span>), <span class="st">"trait_B"</span>] <span class="ot">&lt;-</span> <span class="fu">c</span>(.<span class="dv">30</span>, .<span class="dv">40</span>, <span class="sc">-</span>.<span class="dv">25</span>, .<span class="dv">35</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>simulation <span class="ot">&lt;-</span> <span class="fu">gsim</span>(</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">Glist =</span> Glist,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">nt =</span> <span class="dv">2</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">architecture =</span> <span class="st">"fixed"</span>,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">beta =</span> effects,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">h2 =</span> <span class="fu">c</span>(.<span class="dv">45</span>, .<span class="dv">35</span>),</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">vg =</span> <span class="fu">c</span>(.<span class="dv">45</span>, .<span class="dv">35</span>),</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">re =</span> .<span class="dv">15</span>,</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">standardize_W =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">scale_effects =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">seed =</span> <span class="dv">20260929</span>,</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">compute_sumstats =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">chunk_size =</span> <span class="dv">16</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">20260930</span>)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>covariates <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(<span class="fu">length</span>(Glist<span class="sc">$</span>ids)), <span class="at">ncol =</span> <span class="dv">1</span>,</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  <span class="at">dimnames =</span> <span class="fu">list</span>(Glist<span class="sc">$</span>ids, <span class="st">"batch"</span>))</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>phenotypes <span class="ot">&lt;-</span> simulation<span class="sc">$</span>Y <span class="sc">+</span> .<span class="dv">25</span> <span class="sc">*</span> covariates[, <span class="dv">1</span>]</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(phenotypes) <span class="ot">&lt;-</span> Glist<span class="sc">$</span>ids</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(phenotypes) <span class="ot">&lt;-</span> traits</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Named phenotype rows and covariate rows are aligned to the selected Glist individuals. An intercept is added by <code>glma</code>; do not include one in <code>covariates</code>.</p>
+</section>
+<section id="scan-one-or-several-quantitative-traits" class="level2">
+<h2 class="anchored" data-anchor-id="scan-one-or-several-quantitative-traits">Scan one or several quantitative traits</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>linear <span class="ot">&lt;-</span> <span class="fu">glma_linear</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">phenotype =</span> phenotypes,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Glist =</span> Glist,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">covariates =</span> covariates,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">block_size =</span> <span class="dv">16</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>linear</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The phenotype matrix produces one <code>glma_fit</code> per named trait while BED reading and genotype decoding are shared:</p>
+<pre class="text"><code>&lt;glma_multi_fit&gt; 2 quantitative traits: trait_A, trait_B</code></pre>
+<p>The principal result is an ordinary data frame:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>association_A <span class="ot">&lt;-</span> linear<span class="sc">$</span>trait_A<span class="sc">$</span>associations</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(association_A[<span class="fu">c</span>(<span class="st">"marker"</span>, <span class="st">"chromosome"</span>, <span class="st">"a1"</span>, <span class="st">"a2"</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"beta"</span>, <span class="st">"se"</span>, <span class="st">"statistic"</span>, <span class="st">"p"</span>, <span class="st">"status"</span>)])</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>successful_A <span class="ot">&lt;-</span> <span class="fu">subset</span>(association_A, status <span class="sc">==</span> <span class="st">"ok"</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>successful_A[<span class="fu">order</span>(successful_A<span class="sc">$</span>p), ][<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For a linear scan, <code>beta</code> is the allele-1 dosage effect, <code>se</code> its standard error, and <code>statistic</code> the t statistic. Every selected marker remains in the table. A marker that cannot be tested has a non-<code>ok</code> status and unavailable estimates rather than being silently removed.</p>
+</section>
+<section id="condition-on-selected-markers" class="level2">
+<h2 class="anchored" data-anchor-id="condition-on-selected-markers">Condition on selected markers</h2>
+<p><code>condition_on</code> uses 1-based positions in selected Glist marker order. The specified genotypes enter the fixed-effect design together.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>conditional <span class="ot">&lt;-</span> <span class="fu">glma_linear</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">phenotype =</span> phenotypes[, <span class="st">"trait_A"</span>],</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Glist =</span> Glist,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">covariates =</span> covariates,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">condition_on =</span> <span class="dv">3</span>L,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">block_size =</span> <span class="dv">16</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>conditional<span class="sc">$</span>method</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>conditional<span class="sc">$</span>diagnostics</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(conditional<span class="sc">$</span>associations)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This answers whether each tested marker contributes after adjustment for the conditioning marker. It is not a multi-marker omnibus test.</p>
+</section>
+<section id="analyse-a-binary-trait" class="level2">
+<h2 class="anchored" data-anchor-id="analyse-a-binary-trait">Analyse a binary trait</h2>
+<p>Create a reproducible binary outcome from the first simulated genetic value and the same covariate.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>probability <span class="ot">&lt;-</span> <span class="fu">plogis</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="sc">-</span>.<span class="dv">4</span> <span class="sc">+</span> <span class="fu">as.numeric</span>(<span class="fu">scale</span>(simulation<span class="sc">$</span>G[, <span class="dv">1</span>])) <span class="sc">+</span> .<span class="dv">25</span> <span class="sc">*</span> covariates[, <span class="dv">1</span>]</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>binary <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="fu">length</span>(probability), <span class="dv">1</span>, probability)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(binary) <span class="ot">&lt;-</span> Glist<span class="sc">$</span>ids</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>logistic <span class="ot">&lt;-</span> <span class="fu">glma_logistic</span>(binary, Glist, covariates, <span class="at">block_size =</span> <span class="dv">16</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>logistic</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(logistic<span class="sc">$</span>associations[<span class="fu">c</span>(<span class="st">"marker"</span>, <span class="st">"case_n"</span>, <span class="st">"control_n"</span>,</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"beta"</span>, <span class="st">"se"</span>, <span class="st">"statistic"</span>, <span class="st">"p"</span>, <span class="st">"status"</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here <code>beta</code> is an allele-1 log-odds effect and <code>statistic</code> is a Wald z statistic. Separation, sparse outcomes and convergence failures are reported in <code>status</code>. This route is ordinary logistic regression, not binary mixed-model association.</p>
+</section>
+<section id="account-for-a-genomic-background-with-loco" class="level2">
+<h2 class="anchored" data-anchor-id="account-for-a-genomic-background-with-loco">Account for a genomic background with LOCO</h2>
+<p>Both methods use the joint full-panel engine. The infinitesimal method fixes one Gaussian/ridge prior with equal variance on empirically standardized genotypes; it does not compare elastic or mixture priors. The standalone interface has retired the previous chromosome-specific variance-ratio search. Its <code>chunk_ridge</code>, <code>observation_pcg</code> and <code>marker_coordinates</code> algorithms and variance-search controls are no longer accepted. Use the joint product backends and controls shown here.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>infinitesimal <span class="ot">&lt;-</span> <span class="fu">glma_infinitesimal_loco</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  phenotypes[, <span class="st">"trait_A"</span>],</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  Glist,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  covariates,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">algorithm =</span> <span class="st">"decoded_full"</span>,</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">block_size =</span> <span class="dv">16</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">controls =</span> <span class="fu">list</span>(<span class="at">scaling_factor =</span> <span class="dv">1</span>)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>infinitesimal</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>infinitesimal<span class="sc">$</span>fit[<span class="fu">c</span>(<span class="st">"genetic_variance"</span>, <span class="st">"residual_variance"</span>)]</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>infinitesimal<span class="sc">$</span>fit<span class="sc">$</span>loco</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>infinitesimal<span class="sc">$</span>diagnostics</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The explicit scaling factor keeps this small teaching example deterministic. For a real dataset, omit it to use the native cross-chromosome structure check and ridge-reference calibration when required. Streamed storage supports the decoded backends; packed backends require prepared storage. Threads are local to each operation.</p>
+<p>The variance procedure is explicit:</p>
+<ol type="1">
+<li>Project the phenotype and genotypes on the fixed covariates. Blocked RHE supplies the starting heritability, bounded to [.01, .99]. Strong-marker adjustment affects this initialization only; the final fit retains the original phenotype and all requested markers. Gaussian/ridge-only fitting fixes marker power at -1, giving equal prior weights on empirically standardized markers.</li>
+<li>Fit a shared three-point heritability grid at half, three-quarters and the starting estimate; at the lower boundary use .01, .03 and .05. Each grid point fits the full phenotype and Gaussian Monte Carlo probes: ten through 40,000 samples, three above that. The grid and the held-out Gaussian fit share genotype scans. Stabilization requires at least four sweeps and changes no greater than .005 in both heritability and normalized validation MSE. The held-out fit supplies this stopping diagnostic; it does not select among priors for the Gaussian method.</li>
+<li>Linearly interpolate a bracketed zero of the Monte Carlo equation. If the grid does not bracket a zero, retain the initial estimate and report <code>heritability_grid_used_initial = TRUE</code>. Interpolate the phenotype/residual inner product at the accepted heritability <code>h</code>, then set <code>ve = crossprod(y_residual, r(h)) / (N - p)</code> and <code>vg = h * ve / (1 - h)</code>, where <code>p</code> is the fixed-design rank including the intercept. This is an approximate stochastic variance estimator.</li>
+<li>Hold that global <code>vg</code>/<code>ve</code> pair fixed for the global and chromosome-excluded Gaussian refits. Each retained marker has prior variance <code>vg / m_active</code> on the standardized scale. Reuse projected chunk Grams and full-response grid effects for warm starts. <code>fit$loco</code> reports the shared variance pair, active marker count and fitting sweeps for each chromosome.</li>
+</ol>
+<p>The association scan tests each marker against its chromosome-excluded residual, after fixed-covariate projection, and returns effects, standard errors, chi-square statistics and p-values. These are scaled residual-offset test estimates; exact mixed-model GLS effects are not asserted. The estimator differs from the retired per-chromosome variance search, so old statistical and timing records do not establish equivalence. Broad mixed-model null-tail qualification remains open.</p>
+<p>Diagnostics identify <code>fitting_engine = "joint_full_panel_ridge"</code>, <code>variance_estimator = "blocked_rhe_mc_grid"</code>, <code>variance_shared_across_chromosomes = TRUE</code>, the marker power, candidate count, heritability and fitting/scan phases.</p>
+<p>The alternative prior-selected background chooses among native prediction priors and returns marker effects after the selected global and LOCO refits:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>prior_selected <span class="ot">&lt;-</span> <span class="fu">glma_prior_selected_loco</span>(</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  phenotypes[, <span class="st">"trait_A"</span>],</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  Glist,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  covariates,</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">algorithm =</span> <span class="st">"decoded_full"</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">block_size =</span> <span class="dv">16</span>,</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">controls =</span> <span class="fu">list</span>(</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">scaling_factor =</span> <span class="dv">1</span>,</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">validation_fraction =</span> .<span class="dv">2</span>,</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">split_seed =</span> <span class="dv">20260932</span>,</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">maximum_sweeps =</span> <span class="dv">200</span>L</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>prior_selected<span class="sc">$</span>fit</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>prior_selected<span class="sc">$</span>diagnostics</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(prior_selected<span class="sc">$</span>associations)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The explicit <code>scaling_factor = 1</code> keeps this tiny example deterministic and bypasses automatic structure calibration. It is not a general recommendation for real datasets.</p>
+</section>
+<section id="fit-several-genetic-background-components" class="level2">
+<h2 class="anchored" data-anchor-id="fit-several-genetic-background-components">Fit several genetic background components</h2>
+<p><code>sets</code> defines disjoint named lists of marker IDs for either LOCO method. Unassigned fitted markers form an automatic <code>background</code> group. This is one joint background model and one association scan; it is distinct from aggregating association evidence over marker sets with VEGAS. The first implementation requires prepared genotypes and supports at most 32 components, including background. Unknown markers, overlaps, empty sets and sets without any retained background marker are rejected.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>component_sets <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">group_A =</span> markers[<span class="fu">seq_len</span>(<span class="dv">16</span>)])</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>component_fit <span class="ot">&lt;-</span> <span class="fu">glma</span>(phenotypes[, <span class="st">"trait_A"</span>], Glist,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">covariates =</span> covariates, <span class="at">sets =</span> component_sets,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"infinitesimal_loco"</span>, <span class="at">block_size =</span> <span class="dv">16</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">controls =</span> <span class="fu">list</span>(<span class="at">scaling_factor =</span> <span class="dv">1</span>))</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>component_fit<span class="sc">$</span>fit<span class="sc">$</span>components</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>component_fit<span class="sc">$</span>fit<span class="sc">$</span>loco_components</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Same groups; one ridge/elastic family selected across all groups.</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>component_prior <span class="ot">&lt;-</span> <span class="fu">glma</span>(phenotypes[, <span class="st">"trait_A"</span>], Glist,</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">covariates =</span> covariates, <span class="at">sets =</span> component_sets,</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"prior_selected_loco"</span>, <span class="at">block_size =</span> <span class="dv">16</span>,</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">controls =</span> <span class="fu">list</span>(<span class="at">scaling_factor =</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For group c, <code>K_c = Z_c Z_c'/m_c</code>, where <code>Z_c</code> contains empirically standardized marker columns and <code>m_c</code> is its global fitted marker count. The genomic covariance is the sum of <code>vg_c * K_c</code>, plus residual variance times the identity. greml’s existing full-moment multi-component RHE estimates the genetic variance profile and residual component jointly, including cross-component moments. Rank-deficient or ill-conditioned moment systems fail explicitly. Raw RHE estimates and adjusted initial values are retained. A positive ridge floor of <code>1e-8</code> times the projected phenotype mean square approximates boundary components and is reported; this is not an exact zero-component estimate.</p>
+<p>The shared scalar Monte Carlo grid refines the total genetic scale while keeping the RHE proportions fixed. Both grouped methods fix marker power at -1. Prior-selected LOCO chooses one family across groups with distinct group scales; it does not select a separate family for each set. This approximate procedure is not a multidimensional REML or Monte Carlo variance optimization.</p>
+<p>LOCO removes the tested chromosome from every group while retaining global kernel normalizations and variance parameters. It does not redistribute removed prior variance among retained markers. A group wholly on that chromosome has zero active contribution. <code>fit$components</code> gives global marker counts and variance estimates; <code>fit$loco_components</code> gives active counts, global normalization counts, fixed variances and active prior variance sums. For grouped fits, <code>fit$loco$genetic_variance</code> is their retained prior variance sum. Diagnostics name <code>component_rhe_profile_mc_grid</code> and report the ridge floor, RHE moment condition estimate and fixed variance-profile policy. Existing no-set calls retain their previous estimator and normalization. The earlier one-component timings do not measure this extension.</p>
+</section>
+<section id="aggregate-marker-evidence-with-vegas" class="level2">
+<h2 class="anchored" data-anchor-id="aggregate-marker-evidence-with-vegas">Aggregate marker evidence with VEGAS</h2>
+<p>VEGAS uses checked summary statistics and sparse LD from the same Glist. Prepare the LD resource once and derive aligned effect/standard-error summaries from the linear scan.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>ld_prefix <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="st">"glma-tutorial-ld-"</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>LD_Glist <span class="ot">&lt;-</span> <span class="fu">gprep</span>(</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Glist =</span> Glist,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">task =</span> <span class="st">"sparseld"</span>,</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">out_prefix =</span> ld_prefix,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">max_distance_bp =</span> <span class="dv">0</span>,</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">max_distance_variants =</span> <span class="dv">8</span>,</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">r2 =</span> <span class="dv">0</span>,</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">block_size =</span> <span class="dv">16</span>,</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">nthreads =</span> <span class="dv">1</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>statistics <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">rsids =</span> association_A<span class="sc">$</span>marker,</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">ea =</span> association_A<span class="sc">$</span>a1,</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">nea =</span> association_A<span class="sc">$</span>a2,</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">b =</span> association_A<span class="sc">$</span>beta,</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">seb =</span> association_A<span class="sc">$</span>se</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>sets <span class="ot">&lt;-</span> <span class="fu">split</span>(markers, <span class="fu">rep</span>(<span class="fu">paste0</span>(<span class="st">"region"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>), <span class="at">each =</span> <span class="dv">8</span>))</span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>evidence <span class="ot">&lt;-</span> <span class="fu">vegas</span>(</span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>  statistics,</span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>  LD_Glist,</span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">sets =</span> sets,</span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>  <span class="at">threads =</span> <span class="dv">4</span>,</span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose =</span> <span class="cn">TRUE</span></span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a>evidence</span>
+<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a>evidence<span class="sc">$</span>stat<span class="sc">$</span>trait[<span class="fu">c</span>(<span class="st">"set"</span>, <span class="st">"marker_count"</span>, <span class="st">"statistic"</span>,</span>
+<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a>  <span class="st">"score"</span>, <span class="st">"p_value"</span>, <span class="st">"p_available"</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Each marker set defines one region. The one-call form opens one sparse-LD reader and prepares eigenvalue spectra in bounded batches across marker sets. For repeated analyses, prepare the spectra once and reuse the ordinary serializable R object for any number of checked traits:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>prepared <span class="ot">&lt;-</span> <span class="fu">prepare_vegas</span>(LD_Glist, sets, <span class="at">threads =</span> <span class="dv">4</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(prepared, <span class="st">"vegas-reference.rds"</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>evidence_A <span class="ot">&lt;-</span> <span class="fu">vegas</span>(statistics, <span class="at">prepared =</span> prepared)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>evidence_B <span class="ot">&lt;-</span> <span class="fu">vegas</span>(statistics_B, <span class="at">prepared =</span> prepared)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Evaluation does not reopen the LD resource or repeat the eigendecompositions. Memory remains bounded by the preparation thread count rather than the total number of sets. <code>gsea::prepare_vegas()</code> and <code>gsea::vegas()</code> re-export the same interfaces for pathway workflows.</p>
+<p>For full within-gene LD computed directly from BED, prepare once through gbase and reuse the stored spectra in glma:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>eigen_Glist <span class="ot">&lt;-</span> gbase<span class="sc">::</span><span class="fu">gprep</span>(Glist, <span class="at">task =</span> <span class="st">"eigen"</span>, <span class="at">sets =</span> sets, <span class="at">nthreads =</span> <span class="dv">4</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>prepared_BED <span class="ot">&lt;-</span> <span class="fu">prepare_vegas</span>(eigen_Glist)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Align checked statistics to prepared_BED$markers, including both alleles.</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(prepared_BED, <span class="st">"vegas-bed-reference.rds"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Each trait supplied to <code>vegas(stat, prepared = prepared_BED)</code> must contain every row of <code>prepared_BED$markers</code> in its exact marker and allele order. This metadata is the union of the requested gene markers. The saved spectra retain full gene membership; removing a marker requires preparation again. Constant positive weights within each gene can rescale the stored spectrum; nonuniform weights require sparse-LD preparation. Sparse-LD cutoffs and windows do not apply to the BED spectra. Tail defaults remain glma’s existing approximations; this route does not assert identical P-values to qgg’s different tail evaluator.</p>
+<p>Remove the temporary sparse-LD files when the example is finished:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">unlink</span>(<span class="fu">unlist</span>(LD_Glist<span class="sc">$</span>sparseLD<span class="sc">$</span>paths, <span class="at">use.names =</span> <span class="cn">FALSE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="save-and-report-results" class="level2">
+<h2 class="anchored" data-anchor-id="save-and-report-results">Save and report results</h2>
+<p>All results are ordinary R lists and data frames:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(<span class="fu">list</span>(<span class="at">linear =</span> linear, <span class="at">conditional =</span> conditional,</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">logistic =</span> logistic, <span class="at">infinitesimal =</span> infinitesimal,</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">prior_selected =</span> prior_selected, <span class="at">vegas =</span> evidence),</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"glma-analysis.rds"</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(association_A, <span class="st">"trait-A-associations.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(evidence<span class="sc">$</span>stat<span class="sc">$</span>trait, <span class="st">"trait-A-marker-sets.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For real analyses, inspect the complete <code>status</code> column, method-specific fit information and diagnostics before filtering by p-value. Multiple-testing correction, Manhattan/QQ plotting and scientific interpretation remain explicit analysis decisions rather than automatic transformations of the native output.</p>
+<p>The larger <a href="simulated-genomics-workflow.html">connected genomic analysis</a> shows linear GWAS and VEGAS results for 10,000 simulated individuals and 50,000 markers. The <a href="glma-qualification.html">glma validation page</a> records the focused numerical comparisons and their limits.</p>
+
+
+</section>
+
+<div class="dp-page-footer"><a href="../documentation.html">Explore the documentation</a><a href="../ai-assistant.html">Work with the AI assistant</a></div></main><aside class="dp-toc" aria-label="On this page"><strong>On this page</strong><a href="#prepare-the-genotype-panel">Prepare the genotype panel</a><a href="#simulate-two-quantitative-traits">Simulate two quantitative traits</a><a href="#scan-one-or-several-quantitative-traits">Scan one or several quantitative traits</a><a href="#condition-on-selected-markers">Condition on selected markers</a><a href="#analyse-a-binary-trait">Analyse a binary trait</a><a href="#account-for-a-genomic-background-with-loco">Account for a genomic background with LOCO</a><a href="#fit-several-genetic-background-components">Fit several genetic background components</a><a href="#aggregate-marker-evidence-with-vegas">Aggregate marker evidence with VEGAS</a><a href="#save-and-report-results">Save and report results</a></aside></div><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/psoerensen\.github\.io\/gtools\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined;
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              }
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            }
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script src="../website/documentation.js" defer></script></body></html>

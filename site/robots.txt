@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://psoerensen.github.io/genesuite/sitemap.xml

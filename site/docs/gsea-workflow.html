@@ -1,0 +1,752 @@
+<!doctype html><html lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Gene-set and pathway analysis – GeneSuite</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+
+
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+
+
+
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b1fe137b0bd05fc9eb8c1a3acc54f640.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../website/styles.css">
+<link rel="stylesheet" href="../website/documentation.css"></head><body class="docs-layout" data-gsuite-layout="1"><header class="dp-header"><div class="dp-header-inner"><a class="dp-brand" href="../index.html"><svg viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 1C4 15 22 19 22 33M22 1C22 15 4 19 4 33M6 7H20M8 12H18M8 22H18M6 27H20"/></svg>GeneSuite</a><nav class="dp-topnav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../standalone.html">Standalone application</a><a href="../r-packages.html" aria-current="page">R packages</a><a href="../documentation.html">Documentation</a><a href="../ai-assistant.html">AI assistant &amp; Help</a></nav><div class="dp-search"><label class="dp-sr" for="dp-search">Search documentation</label><input id="dp-search" type="search" placeholder="Search documentation…" autocomplete="off" data-search-index="../search.json" data-site-root="../"><div class="dp-search-results" aria-live="polite" hidden></div></div></div></header><div id="quarto-content" class="dp-layout"><aside class="dp-side"><details class="dp-browse" open><summary>Browse documentation</summary><a class="dp-side-home" href="../documentation.html">Documentation overview</a><details class="dp-group"><summary>Standalone application</summary><a href="../standalone.html">Start here</a><a href="standalone-installation.html">Access and installation</a><a href="standalone.html">First analysis</a><a href="evaluation-models.html">Choose a model</a><a href="standalone-models.html">Inputs and model recipes</a><a href="standalone-results.html">Results and diagnostics</a><a href="model-yaml-proposal.html">YAML reference</a></details><details class="dp-group" open><summary>R packages</summary><a href="../r-packages.html">Start here</a><a href="../downloads.html">Install packages</a><a href="package-tutorials/gbase.html">Data and LD (gbase)</a><a href="package-tutorials/glma.html">Association (glma)</a><a href="package-tutorials/gbayes.html">Bayesian regression (gbayes)</a><a href="package-tutorials/gcorr.html">Genetic correlation (gcorr)</a><a href="package-tutorials/gmap.html">Fine-mapping (gmap)</a><a href="package-tutorials/gscore.html">Scoring (gscore)</a><a href="package-tutorials/gsea.html">Genes and pathways (gsea)</a></details><details class="dp-group"><summary>Learn through examples</summary><a href="../tutorials.html">All tutorials</a><a href="package-tutorials/overview.html">Shared tutorial dataset</a><a href="glma-workflow.html">Association analysis</a><a href="summary-statistic-workflow.html">Summary-statistic analysis</a></details><details class="dp-group"><summary>Understand the methods</summary><a href="teaching/mixed-model-user-reference.html">Theory overview</a><a href="teaching/mixed-model-foundations.html">Mixed-model refresher</a><a href="teaching/prediction-and-uncertainty.html">Prediction and uncertainty</a><a href="teaching/variance-component-inference.html">Variance estimation</a><a href="teaching/genomic-models.html">Genomic models</a><a href="teaching/references.html">Bibliography</a></details><details class="dp-group"><summary>Check the evidence</summary><a href="../qualifications.html">Validation overview</a><a href="../benchmarks.html">Benchmarks</a><a href="standalone-validation.html">Standalone validation</a><a href="status.html">Current limits</a></details><details class="dp-group"><summary>Technical reference</summary><a href="../reference.html">Reference overview</a><a href="../guides.html">Method and preparation guides</a><a href="model-catalog.html">Model catalogue</a><a href="methods.html#capability-overview">R capabilities</a><a href="architecture.html">Architecture</a><a href="README.html">Complete index</a></details><details class="dp-group"><summary>AI assistant &amp; Help</summary><a href="../ai-assistant.html">The GeneSuite vision</a><a href="analysis-with-an-assistant.html">Analysis with an assistant</a><a href="model-development-with-an-assistant.html">Development with an assistant</a></details><div class="dp-side-footer"><a href="../help.html">Help and requests</a></div></details></aside><main class="content dp-main" id="quarto-document-content"><div class="dp-crumbs"><a href="../documentation.html">Documentation</a> / R packages</div>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../guides.html">Guides</a></li><li class="breadcrumb-item"><a href="gsea-workflow.html">Gene sets and pathways</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Gene-set and pathway analysis</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+
+
+
+  </div>
+
+
+
+</header>
+
+
+<p><strong>Release status (22 October 2026):</strong> the public source repository supplies gsea 0.1.1. This guide also describes development gsea 0.1.2, which requires gbayes 0.1.6 and matching native libraries. The new summary helpers, direct Bayesian preparation, timing records and MAGMA changes below are development features, not additions to the existing public archive. Check <code>packageVersion("gsea")</code> and installed help. See the <a href="source-package-repository.html#release-and-development-status">source-package release status</a>.</p>
+<p><code>gsea()</code> connects prepared gene-level evidence to the native gsea library. The same named sets and explicit gene background support several questions:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Question</th>
+<th>Main result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ora</code></td>
+<td>Are selected genes over-represented in a set?</td>
+<td>Hypergeometric upper-tail p-value and fold enrichment</td>
+</tr>
+<tr class="even">
+<td><code>preranked</code></td>
+<td>Does a set concentrate towards either end of a gene ranking?</td>
+<td>ES, NES, leading edge and gene-label permutation p-value</td>
+</tr>
+<tr class="odd">
+<td><code>competitive</code></td>
+<td>Is a gene score associated with a pathway after covariate adjustment?</td>
+<td>GLS coefficient, standard error and upper-tail enrichment p-value</td>
+</tr>
+<tr class="even">
+<td><code>magma</code></td>
+<td>What does the bounded MAGMA summary workflow estimate from prepared gene p-values?</td>
+<td>Probit-score preprocessing and competitive set regression</td>
+</tr>
+<tr class="odd">
+<td><code>bayesc</code>, <code>bayesr</code></td>
+<td>Which pathway effects are supported under a joint shrinkage model?</td>
+<td>Posterior means, variances, PIPs and chain summaries</td>
+</tr>
+</tbody>
+</table>
+<p>The last two choices also accept several traits fitted jointly. Bayesian PIPs are probabilities under the specified model and priors; they are not p-values. Attach <code>gsea</code> and use its re-exported <code>vegas()</code> for the separate marker-set association test below. The implementation and native integration remain in <code>glma</code>; users do not need to attach both packages. Use <code>gbase::checkStat()</code> when summary statistics need mapping or harmonisation first. Gene-ID conversion and allele harmonization remain explicit external preparation. The <a href="methods.html#capability-overview">capability overview</a> describes the separate native gene-evidence operations.</p>
+<section id="from-gwas-summary-statistics-to-pathways" class="level2">
+<h2 class="anchored" data-anchor-id="from-gwas-summary-statistics-to-pathways">From GWAS summary statistics to pathways</h2>
+<p><a href="../tools/examples/gwas_pathways.R">Download the complete GWAS-to-pathway example</a>. Run it with installed gsuite, gsea and gsim packages from the repository root:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"tools/examples/gwas_pathways.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The script simulates two continuous traits in <strong>10,000 individuals</strong>, with 240 markers assigned to 80 artificial genes across four artificial chromosomes. It prepares LD, computes ordinary GWAS Z statistics, derives gene evidence and runs pathway analyses. Genotypes are only needed to construct this demonstration; <code>vegas()</code> itself consumes ordinary checked summary-statistics data frames and the sparse-LD resource attached to a Glist. Outputs stay together in <code>build/examples/gwas-pathways/</code>: a saved workflow, one pathway table, one figure and the reference files.</p>
+<p>The analysis boundary is explicit:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gsea)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>evidence <span class="ot">&lt;-</span> <span class="fu">vegas</span>(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  statistics, Glist, <span class="at">sets =</span> genes,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">metadata =</span> metadata,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">control =</span> <span class="fu">list</span>(<span class="at">tail_method =</span> <span class="st">"controlled_series"</span>),</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">threads =</span> <span class="dv">4</span>, <span class="at">verbose =</span> <span class="cn">TRUE</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>input <span class="ot">&lt;-</span> <span class="fu">gsea_input</span>(evidence)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">gsea</span>(input<span class="sc">$</span>stat, sets, <span class="at">method =</span> <span class="st">"preranked"</span>,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>            <span class="at">control =</span> <span class="fu">list</span>(<span class="at">seed =</span> <span class="dv">31</span>, <span class="at">replicates =</span> <span class="dv">999</span>, <span class="at">adjustment =</span> <span class="st">"BH"</span>))</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>fit<span class="sc">$</span>pathways</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit, <span class="at">trait =</span> <span class="st">"trait_A"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Each <code>statistics</code> entry is an ordinary data frame in complete sparse-LD marker and allele order, using qgg-style names such as <code>rsids</code>, <code>ea</code>, <code>nea</code>, <code>stat</code>, <code>b</code>, and <code>seb</code>. <code>gbase::checkStat()</code> can establish that order and orientation from a Glist. Z-score, effect/standard-error and score/information forms are accepted. A named list supplies traits; native set preparation is reused across them. When the same reference and gene definitions serve multiple analyses, retain that work explicitly:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>prepared_genes <span class="ot">&lt;-</span> <span class="fu">prepare_vegas</span>(Glist, genes, <span class="at">threads =</span> <span class="dv">4</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>evidence_A <span class="ot">&lt;-</span> <span class="fu">vegas</span>(statistics_A, <span class="at">prepared =</span> prepared_genes)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>evidence_B <span class="ot">&lt;-</span> <span class="fu">vegas</span>(statistics_B, <span class="at">prepared =</span> prepared_genes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The prepared object is an ordinary R object and can be saved with <code>saveRDS()</code>. <code>sets = genes</code> supplies the marker membership for each gene, for example <code>list(gene1=c("m1","m2"), gene2=c("m3","m4"))</code>. Nonnegative quadratic weights are supplied separately through <code>weights</code>. The same <code>vegas()</code> interface accepts regions or other marker sets. Its <code>set</code> column is mapped explicitly to the gene-labelled schema expected by <code>gsea()</code> by <code>gsea_input()</code> as shown above. The adapter rejects unavailable p-values and inconsistent traits. The helper verifies identities and allele coding but does not harmonize them.</p>
+<p><code>sets</code> alone defines the regions. Native code opens one validated sparse-LD reader and prepares eigenvalue spectra in bounded parallel batches across genes. Trait evaluation reuses those spectra and does not reread LD. The default maximum is 2,048 markers per gene.</p>
+<p>The returned <code>evidence$stat</code> includes the standardized quadratic gene <code>score</code>, <code>p_value</code>, tail diagnostics, marker count and SNP-wise mean metadata. VEGAS does not construct cross-gene covariance. ORA and preranked enrichment can consume the gene statistics directly. Competitive, MAGMA and Bayesian pathway models require a separately prepared, labelled gene covariance; marker-set membership is not treated as evidence of independence.</p>
+<p>MAGMA’s sample-size and MAC adjustments additionally require explicit <code>metadata</code> columns <code>gene</code>, <code>sample_size</code>, and <code>mean_minor_allele_count</code> in gene order. A named trait list can provide different GWAS metadata per trait. The example calculates these from its GWAS individuals. The LD-reference sample count is provenance and is never substituted for GWAS sample size. Weighted genes do not acquire unit-weight SNP-wise mean metadata automatically.</p>
+<p>Unavailable native tails remain visible through <code>p_available</code>, <code>unavailable_reason</code>, <code>tail_error_bound</code> and <code>tail_terms</code>. They are not silently replaced or filtered. The MAGMA route rejects nonfinite or endpoint gene p-values. A score-based model can be selected explicitly, but answers a different question. Singular gene dependence also remains an error in downstream GLS.</p>
+<p>The script plots gene evidence together with ORA and preranked pathway results. Pathway A contains effects in both traits; pathway B contains effects only in trait B; pathway C contains none. This is one reproducible functional example, not a calibration study. Covariance-based pathway methods remain available through their explicit sampling contract, but are not included in this direct VEGAS handoff.</p>
+</section>
+<section id="a-small-gene-level-example" class="level2">
+<h2 class="anchored" data-anchor-id="a-small-gene-level-example">A small gene-level example</h2>
+<p><a href="../tools/examples/gsea_workflow.R">Download the runnable R example</a>. It contains all six methods and uses 120 artificial genes and three overlapping pathways. This is an interface demonstration, not a comparative calibration study.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gsuite)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2401</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>genes <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"gene"</span>, <span class="fu">seq_len</span>(<span class="dv">120</span>))</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>sets <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">pathway_A=</span>genes[<span class="dv">1</span><span class="sc">:</span><span class="dv">25</span>], <span class="at">pathway_B=</span>genes[<span class="dv">21</span><span class="sc">:</span><span class="dv">45</span>],</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">pathway_C=</span>genes[<span class="dv">71</span><span class="sc">:</span><span class="dv">95</span>])</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">vapply</span>(sets, <span class="cf">function</span>(s) <span class="fu">as.numeric</span>(genes <span class="sc">%in%</span> s), <span class="fu">numeric</span>(<span class="dv">120</span>))</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>noise <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(<span class="dv">240</span>),<span class="dv">120</span>,<span class="dv">2</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>stat <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">trait_A=</span><span class="fu">data.frame</span>(<span class="at">gene=</span>genes, <span class="at">score=</span><span class="dv">2</span><span class="sc">*</span>X[,<span class="dv">1</span>]<span class="sc">+</span>noise[,<span class="dv">1</span>]),</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">trait_B=</span><span class="fu">data.frame</span>(<span class="at">gene=</span>genes, <span class="at">score=</span><span class="fl">1.5</span><span class="sc">*</span>X[,<span class="dv">1</span>]<span class="sc">+</span>X[,<span class="dv">2</span>]<span class="sc">+</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>                      .<span class="dv">3</span><span class="sc">*</span>noise[,<span class="dv">1</span>]<span class="sc">+</span><span class="fu">sqrt</span>(.<span class="dv">91</span>)<span class="sc">*</span>noise[,<span class="dv">2</span>])</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>stat</code> is a data frame for one trait or a named list for several traits. Every frame must contain the same unique character <code>gene</code> IDs in the same order. All genes in the declared background remain in the analysis, including genes outside every set. Unknown or duplicate set members are errors. Set overlap is allowed. For competitive and Bayesian regression, a labelled numeric feature matrix can replace binary set membership.</p>
+</section>
+<section id="selected-genes-or-a-ranked-list" class="level2">
+<h2 class="anchored" data-anchor-id="selected-genes-or-a-ranked-list">Selected genes or a ranked list</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>ora <span class="ot">&lt;-</span> <span class="fu">gsea</span>(<span class="fu">transform</span>(stat<span class="sc">$</span>trait_A, <span class="at">selected=</span>score<span class="sc">&gt;</span><span class="dv">2</span>), sets, <span class="st">"ora"</span>,</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>            <span class="at">control=</span><span class="fu">list</span>(<span class="at">adjustment=</span><span class="st">"BH"</span>))</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>ranked <span class="ot">&lt;-</span> <span class="fu">gsea</span>(stat<span class="sc">$</span>trait_A, sets, <span class="st">"preranked"</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>               <span class="at">control=</span><span class="fu">list</span>(<span class="at">replicates=</span><span class="dv">999</span>, <span class="at">seed=</span><span class="dv">2401</span>, <span class="at">adjustment=</span><span class="st">"BH"</span>))</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>ranked<span class="sc">$</span>pathways</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>ranked<span class="sc">$</span>details<span class="sc">$</span>trait<span class="sc">$</span>leading_edge</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(ranked)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>ORA requires a logical <code>selected</code> column over the complete background; the selection rule is the caller’s decision. Preranked GSEA uses a finite <code>score</code>, a stable decreasing ranking and whole-background gene-label permutations. It does not correct for LD or perform phenotype permutations. Excluded sets and unavailable directional inference remain in the result with diagnostics. <code>adjustment="BH"</code> or <code>"BY"</code> adjusts the tested p-values, not pooled NES values as in Broad GSEA’s FDR calculation. Defaults are no adjustment, exponent 1, set sizes 1–500, seed 1, 999 permutations and one thread.</p>
+</section>
+<section id="competitive-regression" class="level2">
+<h2 class="anchored" data-anchor-id="competitive-regression">Competitive regression</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">gsea</span>(stat, sets, <span class="st">"competitive"</span>,</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>             <span class="at">sampling=</span><span class="fu">list</span>(<span class="at">gene_covariance=</span><span class="st">"independent"</span>),</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">control=</span><span class="fu">list</span>(<span class="at">adjustment=</span><span class="st">"BH"</span>))</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>fit<span class="sc">$</span>pathways</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit, <span class="at">trait=</span><span class="st">"trait_A"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Classical methods analyse traits separately, with adjustment within each trait. Competitive regression fits pathways jointly by default; <code>joint=FALSE</code> fits each pathway separately with the same covariates and background. Covariates are a numeric matrix with gene row names or a data frame with <code>gene</code> and numeric columns; an intercept is added internally. Encode factors explicitly.</p>
+<p>Regression always requires <code>sampling$gene_covariance</code>. Supply <code>"independent"</code> only when that working assumption is intended, or provide a labelled covariance matrix / named list of labelled blocks that partition the complete background. Block labels are used explicitly to map to gene order. Competitive and Bayesian covariance blocks must be symmetric positive definite; singular fitted designs fail rather than silently drop columns. Development MAGMA uses the explicit covariance truncation described below. Student-t inference is a working approximation for non-Gaussian gene scores.</p>
+</section>
+<section id="the-bounded-magma-route" class="level2">
+<h2 class="anchored" data-anchor-id="the-bounded-magma-route">The bounded MAGMA route</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>gene_p <span class="ot">&lt;-</span> <span class="fu">transform</span>(stat<span class="sc">$</span>trait_A,</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">p_value=</span><span class="fu">pnorm</span>(score,<span class="at">lower.tail=</span><span class="cn">FALSE</span>), <span class="at">marker_count=</span><span class="dv">10</span>,</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">effective_parameters=</span><span class="dv">8</span>, <span class="at">sample_size=</span><span class="dv">10000</span>, <span class="at">mean_minor_allele_count=</span><span class="dv">2000</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>magma <span class="ot">&lt;-</span> <span class="fu">gsea</span>(gene_p, sets, <span class="st">"magma"</span>,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>               <span class="at">sampling=</span><span class="fu">list</span>(<span class="at">gene_covariance=</span><span class="st">"independent"</span>),</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>               <span class="at">control=</span><span class="fu">list</span>(<span class="at">adjustment=</span><span class="st">"BH"</span>))</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>magma<span class="sc">$</span>pathways</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>magma<span class="sc">$</span>preparation<span class="sc">$</span>trait</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>These artificial p-values illustrate the API. Real analyses require calibrated gene-level evidence. Native preprocessing applies the documented probit transformation, clipping and gene-property corrections; the default adjusts the outcome for internal covariates before fitting each pathway separately. Constant internal covariates are reported. <code>correct_size</code>, <code>correct_density</code>, <code>correct_sample_size</code> and <code>correct_mac</code> default to <code>TRUE</code>; their positive input columns are required whenever enabled. <code>truncate</code> and <code>residualize_internal</code> also default to <code>TRUE</code>; bounds are <code>lower_z_bound=-3</code>, <code>upper_z_sd=6</code> and <code>covariate_sd_bound=5</code>. External custom covariates use <code>competitive</code> instead.</p>
+<p>For this method, gene dependence means <strong>quadratic-score correlation</strong>, with nonnegative entries and unit diagonal. The native workflow applies the recorded working-correlation power (default 1.1). This is not exact covariance of the transformed probit scores. It is a defined subset of MAGMA’s workflow, not full MAGMA equivalence. SNP-to-gene tests, allele alignment and reference preparation are separate native operations and are not hidden inside this call.</p>
+<p><strong>Development gsea 0.1.2:</strong> after the correlation-power correction, MAGMA uses an explicit truncated generalized inverse, retaining eigenvalues strictly greater than <code>covariance_eigenvalue_cutoff=0.1</code>. Setting the cutoff to zero selects strict positive-definite handling. Residual degrees of freedom use the retained covariance rank minus the fitted coefficient count. Preparation reports the retained rank and cutoff; this truncation does not silently remove design columns. These controls are not available in the public gsea 0.1.1 archive.</p>
+</section>
+<section id="pops-style-gene-ranking" class="level2">
+<h2 class="anchored" data-anchor-id="pops-style-gene-ranking">PoPS-style gene ranking</h2>
+<p><code>pops()</code> is separate from pathway testing. It learns a joint feature model of gene evidence and predicts every gene from a fit that excluded the gene’s chromosome. Feature selection, nuisance adjustment and ridge-penalty selection are therefore repeated for every chromosome.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>genes <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"gene"</span>, <span class="fu">seq_len</span>(<span class="dv">60</span>))</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>chromosome <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">as.character</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>), <span class="at">each =</span> <span class="dv">20</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>features <span class="ot">&lt;-</span> <span class="fu">cbind</span>(</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">expression =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">2</span>, <span class="at">length.out =</span> <span class="dv">60</span>),</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">constraint =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>), <span class="dv">30</span>),</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">distance =</span> <span class="fu">cos</span>(<span class="fu">seq_len</span>(<span class="dv">60</span>) <span class="sc">/</span> <span class="dv">6</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(features) <span class="ot">&lt;-</span> genes</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>gene_stat <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">gene =</span> genes,</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">chromosome =</span> chromosome,</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">score =</span> <span class="fl">1.5</span> <span class="sc">*</span> features[, <span class="st">"expression"</span>] <span class="sc">+</span> <span class="fu">sin</span>(<span class="fu">seq_len</span>(<span class="dv">60</span>) <span class="sc">/</span> <span class="dv">4</span>)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>ranking <span class="ot">&lt;-</span> <span class="fu">pops</span>(</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>  gene_stat,</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  features,</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">sampling =</span> <span class="fu">list</span>(<span class="at">gene_covariance =</span> <span class="st">"independent"</span>),</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">control_features =</span> <span class="st">"expression"</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>ranking<span class="sc">$</span>predictions[<span class="fu">order</span>(ranking<span class="sc">$</span>predictions<span class="sc">$</span>genome_rank), ]</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>ranking<span class="sc">$</span>folds</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>ranking<span class="sc">$</span>features</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(ranking)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Use <code>gene_covariance="independent"</code> only when that assumption is intended. For correlated gene evidence, pass named covariance blocks using the same sampling contract as <code>gsea()</code>; every block must stay within one chromosome. The input score may come from a checked MAGMA-style gene analysis, <code>gsea::vegas()</code>, or another checked gene-level method, but <code>pops()</code> does not perform SNP-to-gene mapping or infer chromosome labels.</p>
+<p>Bayesian PoPS uses the same chromosome-held-out prediction rule and the existing native gsea/gbayes sampler:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>ranking <span class="ot">&lt;-</span> <span class="fu">pops</span>(gene_stat, features, <span class="at">method=</span><span class="st">"bayesC"</span>,</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">pi=</span>.<span class="dv">001</span>, <span class="at">nit=</span><span class="dv">5000</span>, <span class="at">nburn=</span><span class="dv">1000</span>, <span class="at">nrun=</span><span class="dv">2</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>ranking<span class="sc">$</span>predictions</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>ranking<span class="sc">$</span>folds</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>ranking<span class="sc">$</span>fits[[<span class="dv">1</span>]]<span class="sc">$</span>diagnostics</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>ranking <span class="ot">&lt;-</span> <span class="fu">pops</span>(gene_stat, features, <span class="at">method=</span><span class="st">"bayesR"</span>,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">pi=</span>.<span class="dv">001</span>, <span class="at">nit=</span><span class="dv">5000</span>, <span class="at">nburn=</span><span class="dv">1000</span>, <span class="at">nrun=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>sets=sets</code> can replace the feature matrix. The familiar <code>magma(stat, sets, method="bayesC", pi=..., nit=..., nburn=...)</code> adapter also uses the existing pathway engine; it fits pathways rather than held-out gene predictions. These familiar calls default to an independent-gene working covariance. Supply <code>sampling</code> when gene dependence must be modelled.</p>
+<p>Bayesian PoPS removes the target chromosome before optional marginal selection, nuisance projection, response/feature scaling and fitting. Without <code>threshold</code>, all features that vary in that training fold enter the Bayesian model. Supplied covariance blocks must stay within a chromosome. <code>updateB</code>, <code>updateE</code> and <code>updatePi</code> default to true and map to native effect-variance, residual-variance and mixture-weight learning. Defaults start with residual variance .5 and effect variance .5 divided by feature count and weighted active prior mass; variance learning uses four-degree scaled inverse-chi-square priors and weight learning uses unit Dirichlet concentrations. Advanced <code>prior</code> and <code>control</code> remain available. Priors use prepared training coordinates; predictions use training-centered features and original-unit posterior mean effects, excluding nuisance effects. This is a single-response workflow; it differs from qgg’s ordinary full-data <code>pops()</code> prediction rule. Inspect the compact native posterior and chain diagnostics in each fold’s <code>fits</code> before interpreting rankings.</p>
+<p>The result is a feature-based priority score with genome-wide and within-chromosome ranks. It is not a p-value, causal probability or locus definition, and the function does not automatically choose a top gene per locus. Ridge fits retain the penalty, effective degrees of freedom, selected features and coefficients for every held-out chromosome. Bayesian fits retain posterior means, PIPs and sampler summaries for each training fold.</p>
+</section>
+<section id="joint-bayesian-pathways" class="level2">
+<h2 class="anchored" data-anchor-id="joint-bayesian-pathways">Joint Bayesian pathways</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>Omega <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span>,.<span class="dv">3</span>,.<span class="dv">3</span>,<span class="dv">1</span>),<span class="dv">2</span>,<span class="at">dimnames=</span><span class="fu">list</span>(<span class="fu">names</span>(stat),<span class="fu">names</span>(stat)))</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>G <span class="ot">&lt;-</span> <span class="fu">diag</span>(<span class="dv">2</span>);<span class="fu">dimnames</span>(G)<span class="ot">&lt;-</span><span class="fu">dimnames</span>(Omega)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">gsea</span>(stat, sets, <span class="st">"bayesr"</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">sampling=</span><span class="fu">list</span>(<span class="at">gene_covariance=</span><span class="st">"independent"</span>,<span class="at">trait_covariance=</span>Omega),</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">prior=</span><span class="fu">list</span>(<span class="at">effect_covariance=</span>G),</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">control=</span><span class="fu">list</span>(<span class="at">burnin=</span><span class="dv">100</span>,<span class="at">sampling_sweeps=</span><span class="dv">1000</span>,<span class="at">seeds=</span><span class="fu">c</span>(<span class="dv">11</span>,<span class="dv">29</span>)))</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>fit<span class="sc">$</span>pathways                 <span class="co"># trait-specific effects and PIPs</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>fit<span class="sc">$</span>joint                    <span class="co"># probability of activity in any trait</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>fit<span class="sc">$</span>parameters<span class="sc">$</span>joint         <span class="co"># prepared-scale parameter summaries</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>fit<span class="sc">$</span>diagnostics<span class="sc">$</span>joint        <span class="co"># conditioning, threads and chain PIP spread</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(fit, <span class="at">trait=</span><span class="st">"trait_A"</span>)</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(fit, <span class="st">"pathway-fit.rds"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Bayesian models fit all pathways jointly and adjust both response and features for the shared nuisance design. They support overlapping pathways and proper priors when the number of features exceeds the number of genes; highly dependent sets can still make individual PIPs difficult to interpret.</p>
+<p>For one trait, supply <code>prior=list(residual_variance=1,effect_variance=1)</code> with values chosen for the prepared score scale. BayesC defaults to inclusion probability 0.5. Scalar BayesR defaults to weights <code>(0.7,0.1,0.1,0.1)</code> and variance multipliers <code>(0,0.01,0.1,1)</code>. Optional scalar learning flags are <code>estimate_effect_variance</code>, <code>estimate_residual_variance</code> and <code>estimate_weights</code>. The corresponding priors are <code>effect_variance_prior=list(df=...,scale=...)</code>, <code>residual_variance_prior=list(df=...,scale=...)</code> and positive <code>weight_prior</code> counts.</p>
+<p>Joint fits require a labelled <code>effect_covariance</code> prior and a separate, fixed residual <code>trait_covariance</code> on original response units. The latter describes remaining gene-score dependence between traits, not pathway-effect covariance. All traits share genes, features, covariates and gene dependence. The native likelihood uses a separable gene-by-trait covariance model. It does not infer sample overlap or substitute a genetic-correlation matrix for residual covariance.</p>
+<p>By default, joint models enumerate activity patterns across 2–12 traits. For larger trait sets, explicitly provide restricted binary <code>patterns</code> with labelled trait columns, distinct rows and the null row first; the native maximum is 64 traits. A restricted pattern set changes the model. <code>pattern_weights</code> default to equal probabilities. Joint BayesC has one positive component scale, 1; BayesR uses <code>(0.01,0.1,1)</code> with equal conditional component weights. The null is represented by the null pattern, not a zero component scale.</p>
+<p>Joint learning is optional: <code>estimate_covariance</code> requires <code>covariance_prior=list(df=...,scale=...)</code> (an inverse-Wishart scale matrix); <code>estimate_pattern_weights</code> requires positive <code>pattern_prior</code> counts; and BayesR’s <code>estimate_component_weights</code> requires positive <code>component_prior</code> counts. The residual trait covariance stays fixed.</p>
+</section>
+<section id="results-units-and-bounds" class="level2">
+<h2 class="anchored" data-anchor-id="results-units-and-bounds">Results, units and bounds</h2>
+<ul>
+<li><code>pathways</code> retains method-specific statistics; <code>summary()</code> also returns parameters, diagnostics and provenance. <code>plot()</code> requires a trait choice when several are present. No automatic significance or PIP cutoff is applied.</li>
+<li>Bayesian pathway means and variances use original response/feature units. Priors, native chain traces and parameter summaries use prepared coordinates. <code>preparation</code> records response and feature scales and nuisance rank.</li>
+<li><code>scale_response</code> and <code>scale_features</code> default to <code>TRUE</code>. Chain defaults are 100 burn-in sweeps, 1,000 sampling sweeps, thinning 1, seeds <code>(1,2)</code> and one thread. <code>retain_diagnostics=TRUE</code> retains parameter traces. Joint <code>retain_pattern_probabilities=TRUE</code> additionally stores pathway-by-pattern probabilities. Chain PIP spread is not an ESS or R-hat convergence check.</li>
+<li>In development gsea 0.1.2, regression defaults bound features (255 competitive / 4,096 MAGMA and Bayesian), user covariates (128), each covariance block (2,048 genes) and preparation payload (512 MiB). Bayesian preparation checks its native payload estimate; the R classical check bounds the feature matrix, not total process memory. Joint sampler storage has a separate 256 MiB <code>memory_limit_bytes</code> estimate.</li>
+<li>Competitive fits permit at most 256 coefficients by default and require reciprocal condition at least <code>1e-10</code>; both controls are configurable. Development MAGMA joint designs retain the native 256-coefficient limit; marginal fits reuse one covariance preparation and member-index cross-products across pathways. Its R controls do not expose <code>maximum_coefficients</code> or <code>minimum_reciprocal_condition</code>. No dense whole-genome covariance is formed when explicitly partitioned blocks are supplied.</li>
+</ul>
+<p>The focused R checks compare ORA to the hypergeometric calculation, GLS to a dense R reference, and unadjusted MAGMA preprocessing to the corresponding competitive fit. Bayesian checks cover chains, units, labels, joint probabilities, learning and serialization. The GWAS adapter additionally checks quadratic moments and dependence against a direct R calculation, equal-eigenvalue chi-square tails, explicit block assumptions, unavailable tails and the connected pathway fits. These integration checks complement the small native oracles; they do not establish broad genomic calibration or full package qualification.</p>
+</section>
+<section id="set-summaries-without-a-feature-matrix" class="level2">
+<h2 class="anchored" data-anchor-id="set-summaries-without-a-feature-matrix">Set summaries without a feature matrix</h2>
+<p><strong>Development only — gsea 0.1.2 with gbayes 0.1.6.</strong> Neither <code>gsea::set_cross_products()</code> nor <code>gsea::blr()</code> is present in the public gsea 0.1.1 archive. A compatible development installation is required.</p>
+<p><code>set_cross_products(sets, y, universe=names(y))</code> computes binary-set overlaps and response sums in native gsea, without constructing X. The output contains XX, Xy, yy and n for <code>gsea::blr()</code>, preparation clocks, feature centers/scales and response preprocessing metadata. Include genes in no sets in the universe; unknown/duplicate members and constant features are rejected explicitly.</p>
+<p>The helper assumes independent observations and optional intercept removal. For gene covariance or additional nuisance covariates retain the existing Bayesian pathway preparation. Neither this helper nor BLR performs gene tests, prediction or chromosome-held-out validation. Keep those timings separate.</p>
+</section>
+<section id="direct-preparation-in-bayesian-magma-and-pops" class="level2">
+<h2 class="anchored" data-anchor-id="direct-preparation-in-bayesian-magma-and-pops">Direct preparation in Bayesian MAGMA and PoPS</h2>
+<p><strong>Development only — gsea 0.1.2 with matching native libraries.</strong> The direct preparation routes and timing fields in this section are not supplied by the public gsea 0.1.1 archive. The native changes remain development work and have not been released through the public source repository.</p>
+<p>Scalar <code>magma(..., method="bayesC"/"bayesR")</code> and <code>gsea(..., method="bayesc"/ "bayesr")</code> automatically use native direct set cross-products when supplied binary sets, independent gene errors and no additional nuisance covariates. The existing original-unit coefficient back-transformation, explicit priors and pathway residual dimension n-1 are preserved. This normalization intentionally remains different from the qgg-compatible standalone <code>gsea::blr()</code> default n. Matrix features, covariance/covariate adjustment and joint traits retain the existing projected-design preparation and native gbayes inference.</p>
+<p>Bayesian <code>pops(..., sets=...)</code> also retains sparse memberships throughout training and held-out prediction when gene errors are independent, nuisance covariates are absent and no marginal screening was requested. Each fold restricts sets to training genes, drops constant features and computes direct summaries on that complete training universe. Predictions accumulate selected set effects and subtract the training-feature mean contribution. Held-out gene scores enter neither preparation nor fitting. Screening and adjusted models retain the existing general feature-design workflow.</p>
+<p>Inspect <code>fit$timing</code> for these Bayesian workflows. <code>gene_statistics$computed</code> is FALSE and its seconds are NA: gene scores were supplied by the caller, so upstream association time is not measured or treated as zero. <code>preparation_seconds</code>, <code>blr_fit_seconds</code>, <code>posterior_summary_seconds</code> and total elapsed time are distinct. MAGMA also records interface preparation and each native preparation route. PoPS includes a per-fold timing table and separate prediction seconds. Its aggregate BLR time is the sum of chromosome-held-out fits, not a single full-data fit. Native fit time includes checks, sampling, posterior accumulation and original-unit coefficient back-transformation.</p>
+
+
+</section>
+
+<div class="dp-page-footer"><a href="../documentation.html">Explore the documentation</a><a href="../ai-assistant.html">Work with the AI assistant</a></div></main><aside class="dp-toc" aria-label="On this page"><strong>On this page</strong><a href="#from-gwas-summary-statistics-to-pathways">From GWAS summary statistics to pathways</a><a href="#a-small-gene-level-example">A small gene-level example</a><a href="#selected-genes-or-a-ranked-list">Selected genes or a ranked list</a><a href="#competitive-regression">Competitive regression</a><a href="#the-bounded-magma-route">The bounded MAGMA route</a><a href="#pops-style-gene-ranking">PoPS-style gene ranking</a><a href="#joint-bayesian-pathways">Joint Bayesian pathways</a><a href="#results-units-and-bounds">Results, units and bounds</a><a href="#set-summaries-without-a-feature-matrix">Set summaries without a feature matrix</a><a href="#direct-preparation-in-bayesian-magma-and-pops">Direct preparation in Bayesian MAGMA and PoPS</a></aside></div><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/psoerensen\.github\.io\/gtools\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined;
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              }
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            }
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script src="../website/documentation.js" defer></script></body></html>

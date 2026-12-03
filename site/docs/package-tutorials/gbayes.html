@@ -1,0 +1,851 @@
+<!doctype html><html lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Fit BayesC, inspect posterior diagnostics and carry marker weights into prediction.">
+
+<title>Bayesian genomic regression with gbayes – GeneSuite</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+
+
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+
+
+
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-b1fe137b0bd05fc9eb8c1a3acc54f640.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../website/styles.css">
+<link rel="stylesheet" href="../../website/documentation.css"></head><body class="docs-layout" data-gsuite-layout="1"><header class="dp-header"><div class="dp-header-inner"><a class="dp-brand" href="../../index.html"><svg viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 1C4 15 22 19 22 33M22 1C22 15 4 19 4 33M6 7H20M8 12H18M8 22H18M6 27H20"/></svg>GeneSuite</a><nav class="dp-topnav" aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../../standalone.html">Standalone application</a><a href="../../r-packages.html" aria-current="page">R packages</a><a href="../../documentation.html">Documentation</a><a href="../../ai-assistant.html">AI assistant &amp; Help</a></nav><div class="dp-search"><label class="dp-sr" for="dp-search">Search documentation</label><input id="dp-search" type="search" placeholder="Search documentation…" autocomplete="off" data-search-index="../../search.json" data-site-root="../../"><div class="dp-search-results" aria-live="polite" hidden></div></div></div></header><div id="quarto-content" class="dp-layout"><aside class="dp-side"><details class="dp-browse" open><summary>Browse documentation</summary><a class="dp-side-home" href="../../documentation.html">Documentation overview</a><details class="dp-group"><summary>Standalone application</summary><a href="../../standalone.html">Start here</a><a href="../standalone-installation.html">Access and installation</a><a href="../standalone.html">First analysis</a><a href="../evaluation-models.html">Choose a model</a><a href="../standalone-models.html">Inputs and model recipes</a><a href="../standalone-results.html">Results and diagnostics</a><a href="../model-yaml-proposal.html">YAML reference</a></details><details class="dp-group" open><summary>R packages</summary><a href="../../r-packages.html">Start here</a><a href="../../downloads.html">Install packages</a><a href="gbase.html">Data and LD (gbase)</a><a href="glma.html">Association (glma)</a><a href="gbayes.html" aria-current="page">Bayesian regression (gbayes)</a><a href="gcorr.html">Genetic correlation (gcorr)</a><a href="gmap.html">Fine-mapping (gmap)</a><a href="gscore.html">Scoring (gscore)</a><a href="gsea.html">Genes and pathways (gsea)</a></details><details class="dp-group"><summary>Learn through examples</summary><a href="../../tutorials.html">All tutorials</a><a href="overview.html">Shared tutorial dataset</a><a href="../glma-workflow.html">Association analysis</a><a href="../summary-statistic-workflow.html">Summary-statistic analysis</a></details><details class="dp-group"><summary>Understand the methods</summary><a href="../teaching/mixed-model-user-reference.html">Theory overview</a><a href="../teaching/mixed-model-foundations.html">Mixed-model refresher</a><a href="../teaching/prediction-and-uncertainty.html">Prediction and uncertainty</a><a href="../teaching/variance-component-inference.html">Variance estimation</a><a href="../teaching/genomic-models.html">Genomic models</a><a href="../teaching/references.html">Bibliography</a></details><details class="dp-group"><summary>Check the evidence</summary><a href="../../qualifications.html">Validation overview</a><a href="../../benchmarks.html">Benchmarks</a><a href="../standalone-validation.html">Standalone validation</a><a href="../status.html">Current limits</a></details><details class="dp-group"><summary>Technical reference</summary><a href="../../reference.html">Reference overview</a><a href="../../guides.html">Method and preparation guides</a><a href="../model-catalog.html">Model catalogue</a><a href="../methods.html#capability-overview">R capabilities</a><a href="../architecture.html">Architecture</a><a href="../README.html">Complete index</a></details><details class="dp-group"><summary>AI assistant &amp; Help</summary><a href="../../ai-assistant.html">The GeneSuite vision</a><a href="../analysis-with-an-assistant.html">Analysis with an assistant</a><a href="../model-development-with-an-assistant.html">Development with an assistant</a></details><div class="dp-side-footer"><a href="../../help.html">Help and requests</a></div></details></aside><main class="content dp-main" id="quarto-document-content"><div class="dp-crumbs"><a href="../../documentation.html">Documentation</a> / R packages</div>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../tutorials.html">Tutorials</a></li><li class="breadcrumb-item"><a href="overview.html">Standalone packages</a></li><li class="breadcrumb-item"><a href="gbayes.html">gbayes: Bayesian regression</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Bayesian genomic regression with gbayes</h1>
+</div>
+
+<div>
+  <div class="description">
+    Fit BayesC, inspect posterior diagnostics and carry marker weights into prediction.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+
+
+
+  </div>
+
+
+
+</header>
+
+
+<p><code>gbayes</code> fits marker effects from <a href="glma.html">aligned summary statistics</a> and the <a href="gbase.html">shared Glist LD reference</a>. It also supports individual BED phenotypes, multivariate fits, annotation-informed priors and several focused summary engines. This page interprets the BayesC fit from the <a href="overview.html">20K/50K simulation</a>; alternative calls below show other available routes without attaching the displayed BayesC numbers to them. Load <code>statistics</code>, <code>reference_Glist</code>, <code>Y</code> and <code>panel</code> from the linked <a href="overview.html">study overview</a> and <a href="gbase.html">gbase preparation</a>, or run the complete driver there to regenerate the saved fit.</p>
+<section id="current-interfaces-for-a-new-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="current-interfaces-for-a-new-analysis">Current interfaces for a new analysis</h2>
+<p>The development API uses six fitters with a common <code>bayesfit</code> result:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fitter</th>
+<th>Input</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>bayes()</code></td>
+<td>One phenotype and packed genotypes in Glist</td>
+</tr>
+<tr class="even">
+<td><code>mbayes()</code></td>
+<td>Joint phenotypes and packed genotypes in Glist</td>
+</tr>
+<tr class="odd">
+<td><code>sbayes()</code></td>
+<td>One marginal-summary table and prepared LD</td>
+</tr>
+<tr class="even">
+<td><code>msbayes()</code></td>
+<td>Joint trait/study summaries, prepared LD and explicit sampling dependence</td>
+</tr>
+<tr class="odd">
+<td><code>blr()</code></td>
+<td>Single-response exact cross-products</td>
+</tr>
+<tr class="even">
+<td><code>mblr()</code></td>
+<td>Common-design multivariate exact cross-products</td>
+</tr>
+</tbody>
+</table>
+<p>BayesC/BayesR use <code>algorithm="mcmc"</code> across all six. Covariance mixtures use <code>method="bayesCM", algorithm="vbayes"</code>; factor models, scalar annotation mixtures and specialized summary methods have their own qualified input and algorithm combinations. The <a href="../gbayes-design.html">authoritative contract</a> and <a href="../gbayes-workflow.html">workflow guide</a> give the complete method matrix. These fitters require the development package; the public 0.1.1 archive does not provide this API. Check the <a href="../source-package-repository.html#release-and-development-status">release status</a> and installed help before running an example.</p>
+<p>For a new single-trait summary analysis, use direct familiar arguments:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gbayes)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>current_fit <span class="ot">&lt;-</span> <span class="fu">sbayes</span>(statistics<span class="sc">$</span>A, reference_Glist,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">trait =</span> <span class="st">"A"</span>, <span class="at">method =</span> <span class="st">"bayesC"</span>, <span class="at">algorithm =</span> <span class="st">"mcmc"</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">nit =</span> <span class="dv">700</span>, <span class="at">nburn =</span> <span class="dv">500</span>, <span class="at">nthin =</span> <span class="dv">2</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">nchains =</span> <span class="dv">2</span>, <span class="at">ncores =</span> <span class="dv">1</span>, <span class="at">seed =</span> <span class="dv">11</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">pi =</span> <span class="fl">0.02</span>, <span class="at">vb =</span> <span class="fl">0.3</span> <span class="sc">/</span> (<span class="fu">nrow</span>(statistics<span class="sc">$</span>A) <span class="sc">*</span> <span class="fl">0.02</span>), <span class="at">ve =</span> <span class="dv">1</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">updateB =</span> <span class="cn">FALSE</span>, <span class="at">updateE =</span> <span class="cn">FALSE</span>, <span class="at">updatePi =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">control =</span> <span class="fu">list</span>(<span class="at">residualPolicy =</span> <span class="st">"fixed"</span>))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(current_fit)                         <span class="co"># marker by trait, including T=1</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">extract</span>(current_fit, <span class="st">"pips"</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">extract</span>(current_fit, <span class="st">"parameters"</span>, <span class="at">state =</span> <span class="st">"retained"</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">diagnostics</span>(current_fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This is a current-API example, not a rerun of the frozen fit below. Its chain seeds, retention schedule and result structure differ; none of the displayed study numbers are attributed to <code>current_fit</code>. The common result records resolved arguments, logical chains, software provenance and availability reasons. Exact continuation and optional posterior quantities apply to qualified C/R routes; other methods retain their explicit gates.</p>
+<p>Summary fits do not identify training genotype coding or phenotype intercepts, so ordinary prediction from these fits remains unavailable. Do not interpret a new <code>bayesfit</code> as the earlier <code>fit$weights</code> object used in the recorded scoring workflow. Individual-data prediction and posterior score capture have separate saved-coding and resource contracts in the workflow guide.</p>
+</section>
+<section id="frozen-study-reproduce-the-recorded-summary-fit" class="level2">
+<h2 class="anchored" data-anchor-id="frozen-study-reproduce-the-recorded-summary-fit">Frozen study: reproduce the recorded summary fit</h2>
+<p>The remaining calls, included tables, figures and downloadable summaries retain the original dispatcher workflow. They document the saved study rather than the six-interface result schema. The original driver and its evidence are unchanged.</p>
+<p>Trait A contributes 6,000 GWAS individuals. Its aligned table has effect estimates <code>b</code>, standard errors <code>seb</code> and sample size <code>n</code> for every marker. The fixed BayesC prior used in the saved run expects roughly 2% of markers to be active.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gbayes)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>prior <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">residual_variance =</span> <span class="dv">1</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">effect_variance =</span> <span class="fl">0.3</span> <span class="sc">/</span> (<span class="dv">50000</span> <span class="sc">*</span> <span class="fl">0.02</span>),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">inclusion_probability =</span> <span class="fl">0.02</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>control <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">burnin =</span> <span class="dv">500</span>L,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">sampling_sweeps =</span> <span class="dv">700</span>L,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">seeds =</span> <span class="fu">c</span>(<span class="dv">11</span>, <span class="dv">29</span>, <span class="dv">47</span>, <span class="dv">71</span>),</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">threads =</span> <span class="dv">4</span>,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">residual_policy =</span> <span class="st">"fixed"</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">gbayes</span>(statistics<span class="sc">$</span>A, reference_Glist,</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"bayesc"</span>, <span class="at">trait =</span> <span class="st">"A"</span>,</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">prior =</span> prior, <span class="at">control =</span> control)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The fit returns one row per marker in <code>fit$estimates</code>, a portable allele-labelled <code>fit$weights</code> table, posterior parameter summaries and chain diagnostics. These are the saved parameter summaries:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Mean</th>
+<th>Sd</th>
+<th>Lower</th>
+<th>Upper</th>
+<th>R-hat</th>
+<th>ESS bulk</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>residual_variance</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>effect_variance</td>
+<td>3.000e-04</td>
+<td>0</td>
+<td>3.000e-04</td>
+<td>3.000e-04</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>active_markers</td>
+<td>988</td>
+<td>30.6</td>
+<td>929</td>
+<td>1,048</td>
+<td>1</td>
+<td>2775</td>
+</tr>
+<tr class="even">
+<td>weight_0</td>
+<td>0.98</td>
+<td>0</td>
+<td>0.98</td>
+<td>0.98</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>weight_1</td>
+<td>0.02</td>
+<td>0</td>
+<td>0.02</td>
+<td>0.02</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Residual variance, effect variance and the mixture weights were fixed here, so their posterior standard deviations are zero and R-hat/ESS are blank. <code>active_markers</code> was sampled; its R-hat and bulk ESS are meaningful chain checks. Inspect the complete diagnostics and chain traces before treating a fit as stable:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>fit<span class="sc">$</span>posterior</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>fit<span class="sc">$</span>diagnostics</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>fit<span class="sc">$</span>chains</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="interpret-marker-support" class="level2">
+<h2 class="anchored" data-anchor-id="interpret-marker-support">Interpret marker support</h2>
+<p><code>mean</code> is the posterior mean effect and <code>pip</code> is the posterior inclusion probability. PIP measures support for a nonzero effect under this model and prior; it is neither a GWAS p-value nor proof that one LD-correlated marker is the unique causal variant.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Marker</th>
+<th>Position</th>
+<th>Mean</th>
+<th>Variance</th>
+<th>PIP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>m00050</td>
+<td>50,000</td>
+<td>0.131</td>
+<td>1.033e-04</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>m00125</td>
+<td>25,000</td>
+<td>0.139</td>
+<td>1.082e-04</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>m06170</td>
+<td>70,000</td>
+<td>0.0395</td>
+<td>1.627e-04</td>
+<td>0.964</td>
+</tr>
+<tr class="even">
+<td>m06958</td>
+<td>58,000</td>
+<td>-0.0378</td>
+<td>1.844e-04</td>
+<td>0.948</td>
+</tr>
+<tr class="odd">
+<td>m02942</td>
+<td>42,000</td>
+<td>-0.0371</td>
+<td>1.949e-04</td>
+<td>0.935</td>
+</tr>
+<tr class="even">
+<td>m03380</td>
+<td>80,000</td>
+<td>-0.0362</td>
+<td>2.035e-04</td>
+<td>0.93</td>
+</tr>
+<tr class="odd">
+<td>m45456</td>
+<td>56,000</td>
+<td>-0.0312</td>
+<td>2.867e-04</td>
+<td>0.833</td>
+</tr>
+<tr class="even">
+<td>m00998</td>
+<td>98,000</td>
+<td>0.0298</td>
+<td>2.657e-04</td>
+<td>0.832</td>
+</tr>
+<tr class="odd">
+<td>m02924</td>
+<td>24,000</td>
+<td>0.0281</td>
+<td>2.866e-04</td>
+<td>0.797</td>
+</tr>
+<tr class="even">
+<td>m28637</td>
+<td>37,000</td>
+<td>0.0276</td>
+<td>2.855e-04</td>
+<td>0.794</td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../website/assets/package-tutorials/gbayes-pip.png" class="img-fluid figure-img" alt="Horizontal bars show posterior inclusion probabilities of the 20 top-ranked markers in the simulated trait A BayesC fit."></p>
+<figcaption>Highest BayesC marker PIPs.</figcaption>
+</figure>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>top <span class="ot">&lt;-</span> fit<span class="sc">$</span>estimates[<span class="fu">order</span>(fit<span class="sc">$</span>estimates<span class="sc">$</span>pip, <span class="at">decreasing =</span> <span class="cn">TRUE</span>), ]</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(top[<span class="fu">c</span>(<span class="st">"marker"</span>, <span class="st">"position"</span>, <span class="st">"mean"</span>, <span class="st">"variance"</span>, <span class="st">"pip"</span>)], <span class="dv">10</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(fit<span class="sc">$</span>weights)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <code>weights</code> table includes marker IDs, coordinates, alleles, allele frequencies and standardized-effect columns. <a href="gscore.html">gscore</a> checks these labels against a target Glist and applies the weights to held-out people.</p>
+</section>
+<section id="historical-alternative-calls-in-the-recorded-workflow" class="level2">
+<h2 class="anchored" data-anchor-id="historical-alternative-calls-in-the-recorded-workflow">Historical alternative calls in the recorded workflow</h2>
+<p>These dispatcher calls retain their recorded spelling and controls. For a new analysis, choose one of the current fitters above instead of translating the saved output fields or diagnostic conventions implicitly.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Route</th>
+<th>Example call</th>
+<th>When it is useful</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Summary BayesR</td>
+<td><code>gbayes(statistics$A, reference_Glist, method = "bayesr", prior = bayesr_prior)</code></td>
+<td>Mixture of several nonzero effect scales.</td>
+</tr>
+<tr class="even">
+<td>Annotation-informed eigen blocks</td>
+<td><code>gbayes(statistics$A, reference_Glist, method = "sbayesrc", annotation = component_annotation)</code></td>
+<td>Verified independent LD blocks and marker annotations.</td>
+</tr>
+<tr class="odd">
+<td>Individual-level BayesC/R</td>
+<td><code>gbayes(data = phenotype_table, Glist = panel, method = "bayesc", trait = "A", prior = prior)</code></td>
+<td>Fit directly to selected BED genotypes and named phenotypes.</td>
+</tr>
+<tr class="even">
+<td>Focused summary approximations</td>
+<td><code>gbayes(statistics$A, reference_Glist, method = "variational")</code></td>
+<td>Deterministic variational or shrinkage analyses with their own controls.</td>
+</tr>
+<tr class="odd">
+<td>One regional effect</td>
+<td><code>gbayes_single_effect(region_stat)</code></td>
+<td>Posterior assignment probabilities under a one-effect model.</td>
+</tr>
+</tbody>
+</table>
+<p>For individual-level fitting, supply a data frame with unique character <code>id</code> and a finite pre-adjusted phenotype column:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>phenotype_table <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="fu">rownames</span>(Y), <span class="at">A =</span> Y[, <span class="st">"A"</span>])</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>bed_fit <span class="ot">&lt;-</span> <span class="fu">gbayes</span>(<span class="at">data =</span> phenotype_table, <span class="at">Glist =</span> panel,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"bayesc"</span>, <span class="at">trait =</span> <span class="st">"A"</span>, <span class="at">prior =</span> prior)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>sbayesrc</code> requires the verified block partition from <code>gbase::define_ld_blocks()</code> and a marker-aligned component annotation. Block eigensystems are prepared once per fit and reused by its chains. The <a href="../gbayes-workflow.html">Bayesian workflow guide</a> gives the full annotation structure and describes BayesR, BayesS scaling, multivariate traits, study-specific references and method-specific approximation controls.</p>
+</section>
+<section id="historical-continuation-and-posterior-quantity-example" class="level2">
+<h2 class="anchored" data-anchor-id="historical-continuation-and-posterior-quantity-example">Historical continuation and posterior-quantity example</h2>
+<p>This example uses the earlier dispatcher’s request keys and output fields. The current six-interface API uses the documented camelCase <code>posterior</code> keys, <code>extract()</code> and the same-build continuation contracts in the workflow guide.</p>
+<p>Long chains can resume from an exact saved continuation state when the model definition and marker order are unchanged. <code>posterior</code> can request genetic covariance/correlation from a declared LD reference, heritability with an explicit phenotype variance, marker partitions or predictions for selected individuals with posterior uncertainty.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fit_with_quantities <span class="ot">&lt;-</span> <span class="fu">gbayes</span>(statistics<span class="sc">$</span>A, reference_Glist,</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"bayesc"</span>, <span class="at">trait =</span> <span class="st">"A"</span>, <span class="at">prior =</span> prior, <span class="at">control =</span> control,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">posterior =</span> <span class="fu">list</span>(<span class="at">reference =</span> reference_Glist,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>                   <span class="at">phenotype_variance =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">1</span>)))</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>fit_with_quantities<span class="sc">$</span>quantities</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Those quantities are separate from the fixed BayesC run displayed above; use the phenotype variance of your actual trait rather than the illustrative value in the snippet.</p>
+<p><a href="../../website/assets/package-tutorials/gbayes-posterior.csv">Download posterior summaries</a> · <a href="../../website/assets/package-tutorials/gbayes-top-markers.csv">download the top marker estimates</a></p>
+
+
+</section>
+
+<div class="dp-page-footer"><a href="../../documentation.html">Explore the documentation</a><a href="../../ai-assistant.html">Work with the AI assistant</a></div></main><aside class="dp-toc" aria-label="On this page"><strong>On this page</strong><a href="#current-interfaces-for-a-new-analysis">Current interfaces for a new analysis</a><a href="#frozen-study-reproduce-the-recorded-summary-fit">Frozen study: reproduce the recorded summary fit</a><a href="#interpret-marker-support">Interpret marker support</a><a href="#historical-alternative-calls-in-the-recorded-workflow">Historical alternative calls in the recorded workflow</a><a href="#historical-continuation-and-posterior-quantity-example">Historical continuation and posterior-quantity example</a></aside></div><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/psoerensen\.github\.io\/gtools\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined;
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              }
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            }
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script src="../../website/documentation.js" defer></script></body></html>

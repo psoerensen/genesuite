@@ -1,0 +1,871 @@
+<!doctype html><html lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4. Pedigree, genomic and combined relationship models – GeneSuite</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+
+
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+
+
+
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-b1fe137b0bd05fc9eb8c1a3acc54f640.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../website/styles.css">
+<link rel="stylesheet" href="../../website/documentation.css"></head><body class="docs-layout" data-gsuite-layout="1"><header class="dp-header"><div class="dp-header-inner"><a class="dp-brand" href="../../index.html"><svg viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 1C4 15 22 19 22 33M22 1C22 15 4 19 4 33M6 7H20M8 12H18M8 22H18M6 27H20"/></svg>GeneSuite</a><nav class="dp-topnav" aria-label="Main navigation"><a href="../../index.html">Home</a><a href="../../standalone.html">Standalone application</a><a href="../../r-packages.html">R packages</a><a href="../../documentation.html" aria-current="page">Documentation</a><a href="../../ai-assistant.html">AI assistant &amp; Help</a></nav><div class="dp-search"><label class="dp-sr" for="dp-search">Search documentation</label><input id="dp-search" type="search" placeholder="Search documentation…" autocomplete="off" data-search-index="../../search.json" data-site-root="../../"><div class="dp-search-results" aria-live="polite" hidden></div></div></div></header><div id="quarto-content" class="dp-layout"><aside class="dp-side"><details class="dp-browse" open><summary>Browse documentation</summary><a class="dp-side-home" href="../../documentation.html">Documentation overview</a><details class="dp-group"><summary>Standalone application</summary><a href="../../standalone.html">Start here</a><a href="../standalone-installation.html">Access and installation</a><a href="../standalone.html">First analysis</a><a href="../evaluation-models.html">Choose a model</a><a href="../standalone-models.html">Inputs and model recipes</a><a href="../standalone-results.html">Results and diagnostics</a><a href="../model-yaml-proposal.html">YAML reference</a></details><details class="dp-group"><summary>R packages</summary><a href="../../r-packages.html">Start here</a><a href="../../downloads.html">Install packages</a><a href="../package-tutorials/gbase.html">Data and LD (gbase)</a><a href="../package-tutorials/glma.html">Association (glma)</a><a href="../package-tutorials/gbayes.html">Bayesian regression (gbayes)</a><a href="../package-tutorials/gcorr.html">Genetic correlation (gcorr)</a><a href="../package-tutorials/gmap.html">Fine-mapping (gmap)</a><a href="../package-tutorials/gscore.html">Scoring (gscore)</a><a href="../package-tutorials/gsea.html">Genes and pathways (gsea)</a></details><details class="dp-group"><summary>Learn through examples</summary><a href="../../tutorials.html">All tutorials</a><a href="../package-tutorials/overview.html">Shared tutorial dataset</a><a href="../glma-workflow.html">Association analysis</a><a href="../summary-statistic-workflow.html">Summary-statistic analysis</a></details><details class="dp-group" open><summary>Understand the methods</summary><a href="mixed-model-user-reference.html">Theory overview</a><a href="mixed-model-foundations.html">Mixed-model refresher</a><a href="prediction-and-uncertainty.html">Prediction and uncertainty</a><a href="variance-component-inference.html">Variance estimation</a><a href="genomic-models.html" aria-current="page">Genomic models</a><a href="references.html">Bibliography</a></details><details class="dp-group"><summary>Check the evidence</summary><a href="../../qualifications.html">Validation overview</a><a href="../../benchmarks.html">Benchmarks</a><a href="../standalone-validation.html">Standalone validation</a><a href="../status.html">Current limits</a></details><details class="dp-group"><summary>Technical reference</summary><a href="../../reference.html">Reference overview</a><a href="../../guides.html">Method and preparation guides</a><a href="../model-catalog.html">Model catalogue</a><a href="../methods.html#capability-overview">R capabilities</a><a href="../architecture.html">Architecture</a><a href="../README.html">Complete index</a></details><details class="dp-group"><summary>AI assistant &amp; Help</summary><a href="../../ai-assistant.html">The GeneSuite vision</a><a href="../analysis-with-an-assistant.html">Analysis with an assistant</a><a href="../model-development-with-an-assistant.html">Development with an assistant</a></details><div class="dp-side-footer"><a href="../../help.html">Help and requests</a></div></details></aside><main class="content dp-main" id="quarto-document-content"><div class="dp-crumbs"><a href="../../documentation.html">Documentation</a> / Understand the methods</div>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="mixed-model-user-reference.html">Theory notes</a></li><li class="breadcrumb-item"><a href="genomic-models.html">4. Pedigree and genomic models</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">4. Pedigree, genomic and combined relationship models</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+
+
+
+  </div>
+
+
+
+</header>
+
+
+<section id="what-distinguishes-one-genomic-model-from-another" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="what-distinguishes-one-genomic-model-from-another"><span class="header-section-number">1</span> What distinguishes one genomic model from another?</h2>
+<p>Genomic prediction models differ in their assumptions about genetic effects, their reference populations and the information they use. The choice of marker-effect or animal-effect equations is sometimes only a change of representation. Changing the prior distribution, relationship kernel or genomic blending generally changes the statistical model.</p>
+<p><a href="mixed-model-user-reference.html">Advanced notes: contents</a> · <a href="abbreviations.html">Abbreviations</a></p>
+<p>This chapter builds on the <a href="mixed-model-framework.html">general framework</a>. Write <span class="math inline">\(y=X\beta+Za+e\)</span>, with additive genetic values <span class="math inline">\(a\)</span>, residual covariance <span class="math inline">\(R\)</span>, and genetic covariance <span class="math inline">\(K_a\)</span>. The prediction target is the additive genetic value relative to a declared base. Total genotypic value, marker association and individual future phenotype are different targets.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Family</th>
+<th>Main assumption or information source</th>
+<th>Distinction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pedigree BLUP</td>
+<td><span class="math inline">\(K_a=\sigma_a^2 A\)</span></td>
+<td>Pedigree expectation of additive relationships</td>
+</tr>
+<tr class="even">
+<td>SNP-BLUP / ridge regression</td>
+<td>Gaussian marker effects</td>
+<td>Marker-effect representation of an additive kernel</td>
+</tr>
+<tr class="odd">
+<td>GBLUP</td>
+<td><span class="math inline">\(K_a=\sigma_a^2 G\)</span></td>
+<td>Animal-effect representation of that kernel</td>
+</tr>
+<tr class="even">
+<td>Weighted or multi-kernel GBLUP</td>
+<td>Marker weights or several genetic components</td>
+<td>Changes shrinkage across genomic directions</td>
+</tr>
+<tr class="odd">
+<td>ssGBLUP / ssSNPBLUP</td>
+<td>Joint pedigree and genomic information</td>
+<td>Includes non-genotyped animals in one model</td>
+</tr>
+<tr class="even">
+<td>Bayesian variable-selection or mixture models</td>
+<td>Non-Gaussian marker priors</td>
+<td>Allows heterogeneous, possibly sparse marker effects</td>
+</tr>
+<tr class="odd">
+<td>Dominance and interaction models</td>
+<td>Additional non-additive kernels</td>
+<td>Changes the genetic target and decomposition</td>
+</tr>
+<tr class="even">
+<td>Multitrait and genotype-by-environment interaction (G×E) models</td>
+<td>Covariance across traits or environments</td>
+<td>Extends how genetic information is shared</td>
+</tr>
+</tbody>
+</table>
+<p>These families differ in statistical assumptions, prediction targets and inference. Some are exact reparameterizations; others change the model.</p>
+</section>
+<section id="pedigree-blup-as-the-relationship-baseline" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="pedigree-blup-as-the-relationship-baseline"><span class="header-section-number">2</span> Pedigree BLUP as the relationship baseline</h2>
+<p>The sparse pedigree-inverse construction is due to <span class="citation" data-cites="henderson1976">Henderson (<a href="#ref-henderson1976" role="doc-biblioref">1976</a>)</span>.</p>
+<p>For an additive animal model, <span class="math inline">\(K_a=\sigma_a^2A\)</span>. If animal <span class="math inline">\(i\)</span> has known sire <span class="math inline">\(s\)</span> and dam <span class="math inline">\(d\)</span>, pedigree recursion gives <span class="math inline">\(A_{ij}=(A_{sj}+A_{dj})/2\)</span> for earlier animals and <span class="math inline">\(A_{ii}=1+A_{sd}/2\)</span>. Unknown parent contributions follow the specified founder assumptions. Animals must be topologically ordered for this recursion, while external identities must remain stable across all outputs.</p>
+<p>A structural representation writes <span class="math inline">\(a=P_{\rm ped}a+\varepsilon\)</span>, where <span class="math inline">\(P_{\rm ped}\)</span> contains known parental half-contributions and <span class="math inline">\(\varepsilon\)</span> contains independent Mendelian innovations under the pedigree model, taking <span class="math inline">\(\sigma_a^2=1\)</span> for this relationship construction. With their correctly computed variance diagonal <span class="math inline">\(D_{\rm ped}\)</span> on the relationship scale,</p>
+<p><span class="math display">\[
+A^{-1}=(I-P_{\rm ped})^\top D_{\rm ped}^{-1}(I-P_{\rm ped}).
+\]</span></p>
+<p>Parental inbreeding changes innovation variances. The simple diagonal values for unrelated, non-inbred founders must not be applied indiscriminately to inbred pedigrees. This representation explains why pedigree precision can be sparse even though the relationship matrix itself is dense.</p>
+<p>For founder mean and covariance assumptions, genomic compatibility and crossbred prediction targets, see <a href="genetic-bases-and-crossbreeding.html">genetic bases and crossbreeding</a>.</p>
+<p>Pedigree best linear unbiased prediction (BLUP) uses expected relationships under this inheritance model. Genomic models can capture variation in realized marker sharing around those pedigree expectations; their base, scale and target must still be specified.</p>
+</section>
+<section id="marker-coding-and-the-genetic-reference-population" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="marker-coding-and-the-genetic-reference-population"><span class="header-section-number">3</span> Marker coding and the genetic reference population</h2>
+<p>Let <span class="math inline">\(M_{ij}\in\{0,1,2\}\)</span> count a consistently chosen allele at marker <span class="math inline">\(j\)</span>. For reference allele frequencies <span class="math inline">\(p_j\)</span>, define</p>
+<p><span class="math display">\[
+W_{ij}=M_{ij}-2p_j,\qquad
+d=\sum_j2p_j(1-p_j),\qquad G=WW^\top/d.
+\]</span></p>
+<p>This common construction uses one overall normalization. It differs from standardizing every marker to unit variance before taking a cross-product. Both are legitimate covariance specifications, but they imply different marker weighting. Rare variants can receive much greater relative weight under per-marker standardization.</p>
+<p>Frequencies calculated in the training sample, the full genotyped population or an external base need not give the same <span class="math inline">\(W\)</span>. Under mean imputation at these same frequencies, a missing centered dosage is zero. That is an imputation assumption, not evidence that the genotype is observed. Marker filtering, imputation and frequency estimation should be recorded separately.</p>
+<p>Reversing an allele consistently changes one column of <span class="math inline">\(W\)</span> to its negative. Its contribution to <span class="math inline">\(WW^\top\)</span> is unchanged, while the corresponding estimated marker effect changes sign. Inconsistent allele alignment between training and prediction data changes predictions.</p>
+</section>
+<section id="snp-blup-and-gblup-an-exact-covariance-equivalence" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="snp-blup-and-gblup-an-exact-covariance-equivalence"><span class="header-section-number">4</span> SNP-BLUP and GBLUP: an exact covariance equivalence</h2>
+<p>In single-nucleotide polymorphism best linear unbiased prediction (SNP-BLUP),</p>
+<p><span class="math display">\[
+y=X\beta+ZWm+e,\qquad m\sim N(0,\sigma_m^2I).
+\]</span></p>
+<p>The induced genetic covariance is</p>
+<p><span class="math display">\[
+K_a=\sigma_m^2WW^\top=\sigma_a^2G,
+\qquad \sigma_m^2=\sigma_a^2/d.
+\]</span></p>
+<p>Consequently SNP-BLUP and genomic best linear unbiased prediction (GBLUP) give identical fitted genetic values when their covariance scales, fixed-effect spaces, observations and residual models match. This is the equivalence examined by <span class="citation" data-cites="vanraden2008">(<a href="#ref-vanraden2008" role="doc-biblioref">VanRaden, 2008</a>)</span>.</p>
+<p>With one record per genotyped animal and <span class="math inline">\(R=\sigma_e^2I\)</span>, marker equations contain the penalty <span class="math inline">\(\lambda I\)</span>, where</p>
+<p><span class="math display">\[
+\lambda=\frac{\sigma_e^2}{\sigma_m^2}
+=\frac{d\sigma_e^2}{\sigma_a^2}.
+\]</span></p>
+<p>The factor <span class="math inline">\(d\)</span> must not disappear when transferring variances between parameterizations. An intercept is normally unpenalized.</p>
+<p>For a new individual with centered genotype row <span class="math inline">\(w_*^\top\)</span>,</p>
+<p><span class="math display">\[
+\hat a_*=w_*^\top\hat m
+=\operatorname{Cov}(a_*,y)V^{-1}(y-X\hat\beta).
+\]</span></p>
+<p>This expression also clarifies kernel prediction: predictions for a new individual require training-to-new cross-covariances, not just the training kernel. Compatible uncertainty additionally needs the target’s prior variance.</p>
+<p><span class="math inline">\(G\)</span> is often singular because of centering, limited marker rank or duplicate genotypes. A Gaussian model with a positive-semidefinite genetic covariance can still be valid when <span class="math inline">\(R\)</span> makes <span class="math inline">\(V\)</span> positive definite. The marginal formula or marker model then remains usable without an ordinary inverse of <span class="math inline">\(G\)</span>. Adding a ridge solely to permit inversion is not an exact reparameterization of the original singular model.</p>
+<section id="why-use-one-representation-rather-than-another" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="why-use-one-representation-rather-than-another"><span class="header-section-number">4.1</span> Why use one representation rather than another?</h3>
+<p>An explicit genomic matrix for <span class="math inline">\(n_g\)</span> genotyped animals costs <span class="math inline">\(O(n_g^2)\)</span> storage. A marker formulation can apply <span class="math inline">\(W\)</span> and <span class="math inline">\(W^\top\)</span> without constructing it, including from packed dosage data. Conversely, a retained relationship factor may make repeated solves attractive when its dimension and fill are manageable. Trait count, missingness, factor reuse and uncertainty requests also matter. Comparing only equation counts does not determine which representation is faster.</p>
+</section>
+</section>
+<section id="weighted-markers-and-several-genomic-components" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="weighted-markers-and-several-genomic-components"><span class="header-section-number">5</span> Weighted markers and several genomic components</h2>
+<p>With <span class="math inline">\(m\sim N(0,\tau^2D)\)</span> for a nonnegative diagonal <span class="math inline">\(D\)</span>,</p>
+<p><span class="math display">\[
+K_a=\tau^2WDW^\top.
+\]</span></p>
+<p>Fixed externally supplied weights still define a Gaussian mixed model. Weights estimated adaptively from the same phenotypes create a larger estimation procedure; treating them as known afterwards omits their estimation uncertainty.</p>
+<p>For biological feature definitions, annotation overlap and feature-dependent marker priors, see <a href="genomic-feature-priors.html">Chapter 14</a>.</p>
+<p>A multi-kernel model instead writes</p>
+<p><span class="math display">\[
+a=\sum_k a_k,\qquad
+a_k\sim N(0,\sigma_k^2G_k),\qquad
+K_a=\sum_k\sigma_k^2G_k.
+\]</span></p>
+<p>Possible partitions include chromosomes, functional annotations or variant classes. Each kernel needs its own scale convention. Highly similar kernels can leave component variances weakly identified even when total genetic prediction is stable. Overlapping annotations do not automatically yield independent biological variance contributions: the model defines how that overlap is allocated.</p>
+</section>
+<section id="single-step-models-retaining-non-genotyped-animals" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="single-step-models-retaining-non-genotyped-animals"><span class="header-section-number">6</span> Single-step models: retaining non-genotyped animals</h2>
+<p>Partition the pedigree matrix into non-genotyped (<span class="math inline">\(n\)</span>) and genotyped (<span class="math inline">\(g\)</span>) animals. The pedigree conditional model can be written</p>
+<p><span class="math display">\[
+a_n=T a_g+\varepsilon_n,\qquad
+T=A_{ng}A_{gg}^{-1},\qquad
+\operatorname{Var}(\varepsilon_n)=\sigma_a^2C_n,
+\]</span></p>
+<p>where <span class="math inline">\(C_n=A_{nn}-A_{ng}A_{gg}^{-1}A_{gn}\)</span>. Retain this conditional distribution but replace the marginal genotyped covariance by <span class="math inline">\(\operatorname{Var}(a_g)=\sigma_a^2G_b\)</span>. The resulting joint relationship is</p>
+<p><span class="math display">\[
+H=\begin{bmatrix}
+C_n+TG_bT^\top&amp;TG_b\\G_bT^\top&amp;G_b
+\end{bmatrix}.
+\]</span></p>
+<p>For nonsingular matrices this gives</p>
+<p><span class="math display">\[
+H^{-1}=A^{-1}+E_g^\top(G_b^{-1}-A_{gg}^{-1})E_g.
+\]</span></p>
+<p>Here <span class="math inline">\(E_g\)</span> selects genotyped animals from the complete animal vector. This provides a common basis for single-step genomic BLUP (ssGBLUP) and its marker-effect representation, single-step SNP-BLUP (ssSNPBLUP). Phenotypes on non-genotyped relatives remain in the model; they are not simply discarded or treated as additional genotypes. See <span class="citation" data-cites="christensen2010">(<a href="#ref-christensen2010" role="doc-biblioref">Christensen and Lund, 2010</a>)</span>.</p>
+<p>An ssSNPBLUP formulation expresses the genomic part through marker effects and retains the additional pedigree-related terms needed to reproduce <span class="math inline">\(H\)</span>. It is not ordinary SNP-BLUP with missing genotype rows filled by zero. Equivalence requires matching the complete latent covariance, including blending, adjustment and any additional genetic component.</p>
+<section id="marginal-and-conditional-pedigree-precision-are-different" class="level3" data-number="6.1">
+<h3 data-number="6.1" class="anchored" data-anchor-id="marginal-and-conditional-pedigree-precision-are-different"><span class="header-section-number">6.1</span> Marginal and conditional pedigree precision are different</h3>
+<p>Partition animals into non-genotyped (<span class="math inline">\(n\)</span>) and genotyped (<span class="math inline">\(g\)</span>), and write <span class="math inline">\(Q=A^{-1}\)</span>. The marginal precision for the genotyped breeding values is</p>
+<p><span class="math display">\[
+A_{gg}^{-1}=Q_{gg}-Q_{gn}Q_{nn}^{-1}Q_{ng}.
+\]</span></p>
+<p>It is <strong>not</strong> generally the principal block <span class="math inline">\(Q_{gg}\)</span>. The latter is the conditional precision of <span class="math inline">\(a_g\)</span> given <span class="math inline">\(a_n\)</span>. Applying the Schur complement can involve a solve with <span class="math inline">\(Q_{nn}\)</span> without constructing the dense marginal inverse. This distinction is essential when interpreting timings labelled “pedigree solve” or comparing apparently similar single-step implementations.</p>
+</section>
+<section id="adjustment-pedigree-blending-and-identity-ridge" class="level3" data-number="6.2">
+<h3 data-number="6.2" class="anchored" data-anchor-id="adjustment-pedigree-blending-and-identity-ridge"><span class="header-section-number">6.2</span> Adjustment, pedigree blending and identity ridge</h3>
+<p>One moment adjustment is <span class="math inline">\(G_*=\alpha\mathbf1\mathbf1^\top+\gamma G\)</span>, chosen to align specified pedigree and genomic moments. Blending then might be</p>
+<p><span class="math display">\[
+G_b=(1-w)G_*+wA_{gg}.
+\]</span></p>
+<p>The model used for our four-trait comparison has <span class="math inline">\(w=0.05\)</span>, adjustment of <span class="math inline">\(G\)</span> to <span class="math inline">\(A\)</span>, and no independent identity ridge. In contrast, <span class="math inline">\((1-w)G_*+wI\)</span> assigns the additional variation to independent genotyped-animal directions. It is not the same as 5% pedigree blending.</p>
+<p>Without the adjustment intercept, a pedigree blend admits the representation <span class="math inline">\(a_g=Wm+r_g\)</span> with independent <span class="math inline">\(r_g\)</span> having covariance <span class="math inline">\(w\sigma_a^2A_{gg}\)</span> and an appropriately scaled marker covariance. An adjustment intercept contributes an additional rank-one covariance term. It must be represented consistently; a negative adjustment intercept cannot be interpreted on its own as the variance of an independent scalar effect.</p>
+<p>The pedigree block <span class="math inline">\(A_{gg}^{-1}\)</span> is generally dense even when <span class="math inline">\(A^{-1}\)</span> is sparse. Schur-complement solves or equivalent latent systems avoid explicitly forming that dense inverse. Their cost is real model algebra, distinct from the cost of decoding markers.</p>
+</section>
+<section id="apy-and-other-approximations" class="level3" data-number="6.3">
+<h3 data-number="6.3" class="anchored" data-anchor-id="apy-and-other-approximations"><span class="header-section-number">6.3</span> APY and other approximations</h3>
+<p>The <strong>algorithm for proven and young (APY)</strong> partitions genotyped animals into a core and a remaining (noncore) group. The name is historical: the core need not consist exclusively of older or proven animals. It retains a core-dependent conditional prediction and approximates the conditional covariance among remaining animals, typically by a diagonal. Thus an APY relationship approximation can change the target model; its predictions depend on core choice and approximation quality. It should not be described as merely a different preconditioned conjugate gradient (PCG) preconditioner for an unchanged exact system. An approximate operator used only inside a preconditioner is a separate case. For the original recursive construction see <span class="citation" data-cites="misztal2014">Misztal et al. (<a href="#ref-misztal2014" role="doc-biblioref">2014</a>)</span>; for an applied treatment of the core/noncore construction see <span class="citation" data-cites="garcia2020">Garcia et al. (<a href="#ref-garcia2020" role="doc-biblioref">2020</a>)</span>.</p>
+</section>
+</section>
+<section id="bayesian-marker-effect-distributions" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="bayesian-marker-effect-distributions"><span class="header-section-number">7</span> Bayesian marker-effect distributions</h2>
+<p>Gaussian SNP-BLUP assigns one common marker variance on the chosen coding scale. The original BayesA/B models allow heterogeneous marker effects <span class="citation" data-cites="meuwissen2001">(<a href="#ref-meuwissen2001" role="doc-biblioref">Meuwissen et al., 2001</a>)</span>. Important families include:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Family</th>
+<th>Representative prior</th>
+<th>Implication</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BayesA</td>
+<td>Gaussian effects with marker-specific inverse-chi-squared variance mixing</td>
+<td>Heavy-tailed marginal effects; no point mass at zero</td>
+</tr>
+<tr class="even">
+<td>BayesB</td>
+<td>A point mass at zero plus a heavy-tailed active component</td>
+<td>Selection and marker-specific active shrinkage</td>
+</tr>
+<tr class="odd">
+<td>BayesC-type models</td>
+<td>A point mass at zero plus a common Gaussian active component</td>
+<td>Selection with a shared active-effect variance</td>
+</tr>
+<tr class="even">
+<td>BayesR-type models</td>
+<td>A finite mixture of zero and several Gaussian variance classes</td>
+<td>Several degrees of shrinkage</td>
+</tr>
+</tbody>
+</table>
+<p>The precise prior includes mixture probabilities, variance scales and their hyperpriors. Names alone are insufficient to reproduce an analysis; some implementations fix a quantity that others estimate. BayesC-type extensions are described by <span class="citation" data-cites="habier2011">Habier et al. (<a href="#ref-habier2011" role="doc-biblioref">2011</a>)</span>. For BayesR, see <span class="citation" data-cites="erbe2012">Erbe et al. (<a href="#ref-erbe2012" role="doc-biblioref">2012</a>)</span> and <span class="citation" data-cites="moser2015">Moser et al. (<a href="#ref-moser2015" role="doc-biblioref">2015</a>)</span>.</p>
+<p>Conditional on mixture assignments and variance parameters, parts of these models are Gaussian. Integrating over those unknowns gives a non-Gaussian posterior and generally nonlinear prediction in <span class="math inline">\(y\)</span>. Matching the prior’s second moment to a GBLUP covariance therefore does not make the posterior predictions equivalent. Posterior mean, posterior mode, variable-selection probability and Markov chain Monte Carlo (MCMC) draw are also different outputs.</p>
+<p>Posterior inclusion probabilities describe marker inclusion under a declared prior and linkage disequilibrium (LD) structure. They are not automatically probabilities that a marker is causal. Prediction performance does not establish fine-mapping resolution.</p>
+</section>
+<section id="beyond-additive-single-trait-prediction" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="beyond-additive-single-trait-prediction"><span class="header-section-number">8</span> Beyond additive, single-trait prediction</h2>
+<p>An additive/dominance genomic covariance construction and its interpretation are developed by <span class="citation" data-cites="vitezica2013">Vitezica et al. (<a href="#ref-vitezica2013" role="doc-biblioref">2013</a>)</span>.</p>
+<section id="dominance-and-epistasis" class="level3" data-number="8.1">
+<h3 data-number="8.1" class="anchored" data-anchor-id="dominance-and-epistasis"><span class="header-section-number">8.1</span> Dominance and epistasis</h3>
+<p>An additive-plus-dominance model uses independent effects with <span class="math inline">\(K=\sigma_a^2G_a+\sigma_d^2G_d\)</span>. Dominance coding must be defined relative to allele frequencies and the intended statistical decomposition. Simply adding squared dosage columns does not specify an orthogonal dominance model.</p>
+<p>A Hadamard-product kernel such as <span class="math inline">\(G_a\circ G_a\)</span> can represent an interaction covariance, but its interpretation depends on coding, centering and whether self-interactions and lower-order effects are included. Kernel labels are not sufficient evidence that estimated components correspond to unique biological mechanisms.</p>
+<p>An additive breeding value concerns transmission to offspring under the specified model. Adding dominance or interaction predictions produces a different target, often a component of an individual’s total genotypic value.</p>
+</section>
+<section id="multitrait-reaction-norms-and-factor-structure" class="level3" data-number="8.2">
+<h3 data-number="8.2" class="anchored" data-anchor-id="multitrait-reaction-norms-and-factor-structure"><span class="header-section-number">8.2</span> Multitrait, reaction norms and factor structure</h3>
+<p>For a common additive kernel and trait-major stacking, <span class="math inline">\(K_a=\Sigma_a\otimes G\)</span> (or <span class="math inline">\(\Sigma_a\otimes H\)</span> in single-step). Genetic correlations share information across traits but do not guarantee that adding any trait improves prediction in every population.</p>
+<p>Reaction norms model genetic coefficients over an environmental basis. If <span class="math inline">\(a_i(z)=b(z)^\top u_i\)</span> and <span class="math inline">\(\operatorname{Cov}(u_i,u_j)=G_{ij}\Sigma_u\)</span>, then</p>
+<p><span class="math display">\[
+\operatorname{Cov}\{a_i(z),a_j(z')\}
+=G_{ij}b(z)^\top\Sigma_u b(z').
+\]</span></p>
+<p>A factor-analytic trait/environment covariance, <span class="math inline">\(\Sigma_a=\Lambda\Lambda^\top+\Psi\)</span>, reduces the covariance parameterization and imposes structure. It is not automatically the same as a full unstructured multitrait model. Cross-environment prediction depends on the environmental information available at prediction time as well as the genetic kernel.</p>
+</section>
+<section id="genomic-technologies-and-uncertain-input-genotypes" class="level3" data-number="8.3">
+<h3 data-number="8.3" class="anchored" data-anchor-id="genomic-technologies-and-uncertain-input-genotypes"><span class="header-section-number">8.3</span> Genomic technologies and uncertain input genotypes</h3>
+<p>Low-coverage sequencing and imputation expand the ways genomic information can be obtained; <span class="citation" data-cites="lamb2021">Lamb et al. (<a href="#ref-lamb2021" role="doc-biblioref">2021</a>)</span> provide a cattle prediction proof of concept. Their availability does not make uncertain dosages exact measurements. Under a simple zero-mean prior with independent marker effects of fixed variance <span class="math inline">\(\tau^2\)</span>, also independent of the genotype data <span class="math inline">\(\mathcal D_g\)</span>, the induced covariance is</p>
+<p><span class="math display">\[
+\operatorname{Cov}(a\mid\mathcal D_g)
+=\tau^2 E(WW^\top\mid\mathcal D_g),
+\]</span></p>
+<p>where centering frequencies and scaling are held fixed. Substituting <span class="math inline">\(\bar W=E(W\mid\mathcal D_g)\)</span> instead uses <span class="math inline">\(\tau^2\bar W\bar W^\top\)</span> and omits</p>
+<p><span class="math display">\[
+\tau^2\sum_j\operatorname{Cov}(W_{\cdot j}\mid\mathcal D_g).
+\]</span></p>
+<p>This is an illustrative covariance identity, not a complete likelihood for sequence data or a claim that every prediction requires full genotype integration. It shows what must be assessed when dosage uncertainty is consequential. Shared imputation uncertainty can also connect animals.</p>
+<p>Structural variants, changing variant sets and breed-specific frequencies likewise require explicit representation and base conventions. Richer functional information then changes the prior on these variants, rather than repairing inconsistent allele alignment or scaling. See <a href="genomic-feature-priors.html">functional information</a> and <a href="genetic-bases-and-crossbreeding.html">genetic bases</a>.</p>
+</section>
+</section>
+<section id="choosing-and-assessing-a-genomic-model" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="choosing-and-assessing-a-genomic-model"><span class="header-section-number">9</span> Choosing and assessing a genomic model</h2>
+<p>For an evaluation, record the scientific target, training and prediction populations, marker coding and frequencies, kernel normalization, covariance parameters, adjustment/blending rule and treatment of non-genotyped animals. Specify whether covariance parameters are supplied, estimated by restricted maximum likelihood (REML) or integrated in Bayesian inference. Computational choices should preserve the intended model or make the approximation and its consequences explicit.</p>
+<p>Qualification should connect three levels: an independent small covariance reference, a representative model fit with original-equation residual checks, and prediction validation designed for the intended deployment. Randomly splitting close relatives can answer a different question from prediction across generations or populations. Hyperparameters, marker selection and phenotype-derived weights must be learned inside the training procedure.</p>
+</section>
+<section id="reading-alongside-this-chapter" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="reading-alongside-this-chapter"><span class="header-section-number">10</span> Reading alongside this chapter</h2>
+<ul>
+<li><span class="citation" data-cites="vanraden2008">(<a href="#ref-vanraden2008" role="doc-biblioref">VanRaden, 2008</a>)</span>: marker/relationship equivalence and genomic relationship construction.</li>
+<li><span class="citation" data-cites="meuwissen2001">(<a href="#ref-meuwissen2001" role="doc-biblioref">Meuwissen et al., 2001</a>)</span>: the original dense-marker prediction study and heterogeneous effect priors.</li>
+<li><span class="citation" data-cites="christensen2010">(<a href="#ref-christensen2010" role="doc-biblioref">Christensen and Lund, 2010</a>)</span> and <span class="citation" data-cites="aguilar2010">(<a href="#ref-aguilar2010" role="doc-biblioref">Aguilar et al., 2010</a>)</span>: joint pedigree/genomic evaluation including non-genotyped animals.</li>
+<li><a href="https://psoerensen.github.io/bayesian-linear-regression/notes/notes.html">Existing Bayesian regression notes</a>: Gaussian shrinkage, mixture indicators and posterior inference.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled" title="Implementation in gsuite">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Implementation in gsuite
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The standalone command implements packed ssSNPBLUP, supplied-genomic ssGBLUP, APY, pedigree and additional relationship constructions; see the <a href="../model-yaml-proposal.html#complete-examples">complete YAML examples</a> and <a href="../raw-genotype-apy-yaml.html">raw-genotype APY guide</a>. APY industrial preparation remains unqualified. The development component/pedigree R adapters have a <a href="../model-catalog.html#r-interface-coverage-inventory">narrower relationship contract</a> and do not themselves construct a single-step relationship. Bayesian marker models are accessed through <a href="../gbayes-workflow.html">gbayes</a>, with their own input and prior contracts.</p>
+</div>
+</div>
+<p><a href="components-and-identifiability.html">Next: multiple components and identifiability</a>.</p>
+</section>
+<section id="references" class="level2" data-number="11">
+<h2 data-number="11" class="anchored" data-anchor-id="references"><span class="header-section-number">11</span> References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-aguilar2010" class="csl-entry" role="listitem">
+Aguilar, I., Misztal, I., Johnson, D. L., Legarra, A., Tsuruta, S., and Lawlor, T. J. (2010). Hot topic: A unified approach to utilize phenotypic, full pedigree, and genomic information for genetic evaluation of Holstein final score. <em>Journal of Dairy Science</em>, 93(2), 743–752. https://doi.org/<a href="https://doi.org/10.3168/jds.2009-2730">10.3168/jds.2009-2730</a>.
+</div>
+<div id="ref-christensen2010" class="csl-entry" role="listitem">
+Christensen, O. F., and Lund, M. S. (2010). Genomic prediction when some animals are not genotyped. <em>Genetics Selection Evolution</em>, 42(1). https://doi.org/<a href="https://doi.org/10.1186/1297-9686-42-2">10.1186/1297-9686-42-2</a>.
+</div>
+<div id="ref-erbe2012" class="csl-entry" role="listitem">
+Erbe, M., Hayes, B. J., Matukumalli, L. K., Goswami, S., Bowman, P. J., Reich, C. M., Mason, B. A., and Goddard, M. E. (2012). Improving accuracy of genomic predictions within and between dairy cattle breeds with imputed high-density single nucleotide polymorphism panels. <em>Journal of Dairy Science</em>, 95(7), 4114–4129. https://doi.org/<a href="https://doi.org/10.3168/jds.2011-5019">10.3168/jds.2011-5019</a>.
+</div>
+<div id="ref-garcia2020" class="csl-entry" role="listitem">
+Garcia, A. L. S., Masuda, Y., Tsuruta, S., Miller, S., Misztal, I., and Lourenco, D. (2020). Indirect predictions with a large number of genotyped animals using the algorithm for proven and young. <em>Journal of Animal Science</em>, 98(6). https://doi.org/<a href="https://doi.org/10.1093/jas/skaa154">10.1093/jas/skaa154</a>.
+</div>
+<div id="ref-habier2011" class="csl-entry" role="listitem">
+Habier, D., Fernando, R. L., Kizilkaya, K., and Garrick, D. J. (2011). Extension of the bayesian alphabet for genomic selection. <em>BMC Bioinformatics</em>, 12(1). https://doi.org/<a href="https://doi.org/10.1186/1471-2105-12-186">10.1186/1471-2105-12-186</a>.
+</div>
+<div id="ref-henderson1976" class="csl-entry" role="listitem">
+Henderson, C. R. (1976). A Simple Method for Computing the Inverse of a Numerator Relationship Matrix Used in Prediction of Breeding Values. <em>Biometrics</em>, 32(1), 69. https://doi.org/<a href="https://doi.org/10.2307/2529339">10.2307/2529339</a>.
+</div>
+<div id="ref-lamb2021" class="csl-entry" role="listitem">
+Lamb, H. J., Hayes, B. J., Randhawa, I. A. S., Nguyen, L. T., and Ross, E. M. (2021). Genomic prediction using low-coverage portable Nanopore sequencing. <em>PLOS ONE</em>, 16(12), e0261274. https://doi.org/<a href="https://doi.org/10.1371/journal.pone.0261274">10.1371/journal.pone.0261274</a>.
+</div>
+<div id="ref-meuwissen2001" class="csl-entry" role="listitem">
+Meuwissen, T. H. E., Hayes, B. J., and Goddard, M. E. (2001). Prediction of Total Genetic Value Using Genome-Wide Dense Marker Maps. <em>Genetics</em>, 157(4), 1819–1829. https://doi.org/<a href="https://doi.org/10.1093/genetics/157.4.1819">10.1093/genetics/157.4.1819</a>.
+</div>
+<div id="ref-misztal2014" class="csl-entry" role="listitem">
+Misztal, I., Legarra, A., and Aguilar, I. (2014). Using recursion to compute the inverse of the genomic relationship matrix. <em>Journal of Dairy Science</em>, 97(6), 3943–3952. https://doi.org/<a href="https://doi.org/10.3168/jds.2013-7752">10.3168/jds.2013-7752</a>.
+</div>
+<div id="ref-moser2015" class="csl-entry" role="listitem">
+Moser, G., Lee, S. H., Hayes, B. J., Goddard, M. E., Wray, N. R., and Visscher, P. M. (2015). Simultaneous Discovery, Estimation and Prediction Analysis of Complex Traits Using a Bayesian Mixture Model. <em>PLOS Genetics</em>, 11(4), e1004969. https://doi.org/<a href="https://doi.org/10.1371/journal.pgen.1004969">10.1371/journal.pgen.1004969</a>.
+</div>
+<div id="ref-vanraden2008" class="csl-entry" role="listitem">
+VanRaden, P. M. (2008). Efficient Methods to Compute Genomic Predictions. <em>Journal of Dairy Science</em>, 91(11), 4414–4423. https://doi.org/<a href="https://doi.org/10.3168/jds.2007-0980">10.3168/jds.2007-0980</a>.
+</div>
+<div id="ref-vitezica2013" class="csl-entry" role="listitem">
+Vitezica, Z. G., Varona, L., and Legarra, A. (2013). On the Additive and Dominant Variance and Covariance of Individuals Within the Genomic Selection Scope. <em>Genetics</em>, 195(4), 1223–1230. https://doi.org/<a href="https://doi.org/10.1534/genetics.113.155176">10.1534/genetics.113.155176</a>.
+</div>
+</div>
+
+
+</section>
+
+<div class="dp-page-footer"><a href="../../documentation.html">Explore the documentation</a><a href="../../ai-assistant.html">Work with the AI assistant</a></div></main><aside class="dp-toc" aria-label="On this page"><strong>On this page</strong><a href="#what-distinguishes-one-genomic-model-from-another">1 What distinguishes one genomic model from another?</a><a href="#pedigree-blup-as-the-relationship-baseline">2 Pedigree BLUP as the relationship baseline</a><a href="#marker-coding-and-the-genetic-reference-population">3 Marker coding and the genetic reference population</a><a href="#snp-blup-and-gblup-an-exact-covariance-equivalence">4 SNP-BLUP and GBLUP: an exact covariance equivalence</a><a href="#weighted-markers-and-several-genomic-components">5 Weighted markers and several genomic components</a><a href="#single-step-models-retaining-non-genotyped-animals">6 Single-step models: retaining non-genotyped animals</a><a href="#bayesian-marker-effect-distributions">7 Bayesian marker-effect distributions</a><a href="#beyond-additive-single-trait-prediction">8 Beyond additive, single-trait prediction</a><a href="#choosing-and-assessing-a-genomic-model">9 Choosing and assessing a genomic model</a><a href="#reading-alongside-this-chapter">10 Reading alongside this chapter</a></aside></div><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/psoerensen\.github\.io\/gtools\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined;
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              }
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            }
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script src="../../website/documentation.js" defer></script></body></html>

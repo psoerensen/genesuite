@@ -1,0 +1,804 @@
+<!doctype html><html lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="A short map of gsuite packages, shared data and computational responsibilities.">
+
+<title>Architecture – GeneSuite</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  vertical-align: middle;
+}
+</style>
+
+
+
+
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+
+
+
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b1fe137b0bd05fc9eb8c1a3acc54f640.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../website/styles.css">
+<link rel="stylesheet" href="../website/documentation.css"></head><body class="docs-layout" data-gsuite-layout="1"><header class="dp-header"><div class="dp-header-inner"><a class="dp-brand" href="../index.html"><svg viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 1C4 15 22 19 22 33M22 1C22 15 4 19 4 33M6 7H20M8 12H18M8 22H18M6 27H20"/></svg>GeneSuite</a><nav class="dp-topnav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../standalone.html">Standalone application</a><a href="../r-packages.html">R packages</a><a href="../documentation.html" aria-current="page">Documentation</a><a href="../ai-assistant.html">AI assistant &amp; Help</a></nav><div class="dp-search"><label class="dp-sr" for="dp-search">Search documentation</label><input id="dp-search" type="search" placeholder="Search documentation…" autocomplete="off" data-search-index="../search.json" data-site-root="../"><div class="dp-search-results" aria-live="polite" hidden></div></div></div></header><div id="quarto-content" class="dp-layout"><aside class="dp-side"><details class="dp-browse" open><summary>Browse documentation</summary><a class="dp-side-home" href="../documentation.html">Documentation overview</a><details class="dp-group"><summary>Standalone application</summary><a href="../standalone.html">Start here</a><a href="standalone-installation.html">Access and installation</a><a href="standalone.html">First analysis</a><a href="evaluation-models.html">Choose a model</a><a href="standalone-models.html">Inputs and model recipes</a><a href="standalone-results.html">Results and diagnostics</a><a href="model-yaml-proposal.html">YAML reference</a></details><details class="dp-group"><summary>R packages</summary><a href="../r-packages.html">Start here</a><a href="../downloads.html">Install packages</a><a href="package-tutorials/gbase.html">Data and LD (gbase)</a><a href="package-tutorials/glma.html">Association (glma)</a><a href="package-tutorials/gbayes.html">Bayesian regression (gbayes)</a><a href="package-tutorials/gcorr.html">Genetic correlation (gcorr)</a><a href="package-tutorials/gmap.html">Fine-mapping (gmap)</a><a href="package-tutorials/gscore.html">Scoring (gscore)</a><a href="package-tutorials/gsea.html">Genes and pathways (gsea)</a></details><details class="dp-group"><summary>Learn through examples</summary><a href="../tutorials.html">All tutorials</a><a href="package-tutorials/overview.html">Shared tutorial dataset</a><a href="glma-workflow.html">Association analysis</a><a href="summary-statistic-workflow.html">Summary-statistic analysis</a></details><details class="dp-group"><summary>Understand the methods</summary><a href="teaching/mixed-model-user-reference.html">Theory overview</a><a href="teaching/mixed-model-foundations.html">Mixed-model refresher</a><a href="teaching/prediction-and-uncertainty.html">Prediction and uncertainty</a><a href="teaching/variance-component-inference.html">Variance estimation</a><a href="teaching/genomic-models.html">Genomic models</a><a href="teaching/references.html">Bibliography</a></details><details class="dp-group"><summary>Check the evidence</summary><a href="../qualifications.html">Validation overview</a><a href="../benchmarks.html">Benchmarks</a><a href="standalone-validation.html">Standalone validation</a><a href="status.html">Current limits</a></details><details class="dp-group" open><summary>Technical reference</summary><a href="../reference.html">Reference overview</a><a href="../guides.html">Method and preparation guides</a><a href="model-catalog.html">Model catalogue</a><a href="methods.html#capability-overview">R capabilities</a><a href="architecture.html" aria-current="page">Architecture</a><a href="README.html">Complete index</a></details><details class="dp-group"><summary>AI assistant &amp; Help</summary><a href="../ai-assistant.html">The GeneSuite vision</a><a href="analysis-with-an-assistant.html">Analysis with an assistant</a><a href="model-development-with-an-assistant.html">Development with an assistant</a></details><div class="dp-side-footer"><a href="../help.html">Help and requests</a></div></details></aside><main class="content dp-main" id="quarto-document-content"><div class="dp-crumbs"><a href="../documentation.html">Documentation</a> / Technical reference</div>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="architecture.html">About gsuite</a></li><li class="breadcrumb-item"><a href="architecture.html">Architecture and libraries</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Architecture</h1>
+</div>
+
+<div>
+  <div class="description">
+    A short map of gsuite packages, shared data and computational responsibilities.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+
+
+
+  </div>
+
+
+
+</header>
+
+
+<p>The standalone runner accepts native PL/GL imputation, GLIMPSE2 reference copying and two-stage AlphaPeel hybrid peeling. <a href="standalone.html#low-pass-sequence-imputation">Low-pass sequence recipes</a></p>
+<p>The experimental pedigree-imputation developer benchmark keeps individual-genotype transmission and reference phasing in native gimp, simulation and optional phase truth in gsim, and packed BED access in gbits. The existing gsuite YAML runner adds only an <code>impute</code> orchestration route. No target truth or ganc population ancestry pass is used by inference; existing Z-score imputation is unchanged. The frozen 10K benchmark records its scope, inputs and measured limitations in <code>benchmarks/pedigree-imputation-10k/</code>; this is not a released R imputation interface.</p>
+<p>The installed standalone <code>gsuite impute</code> also accepts an externally phased HAP/BIM/FAM reference with an aligned MAP. Its YAML frontend publishes a content-identified reference and validates each independently arriving BED/BIM/FAM offspring batch. The gimp driver uses gmat for PLINK labels and gbits for packed alleles, then applies the existing transmission HMM separately on each autosome. File contract and laptop qualification (<code>benchmarks/pedigree-imputation-10k/integration-review.md</code>, installed reference reuse)</p>
+<p>The offspring recipe also selects native reference copying with optional grandparent transmission, released AlphaPeel, or Beagle. Native inference remains in gimp. The standalone runner owns optional tool execution, allele-oriented input conversion, sample and marker checks, and publication of the shared labelled dosage format. <a href="standalone.html#offspring-chip-imputation">Offspring recipes</a></p>
+<p>Scalar Glist BayesA/B/N adapters reuse gbayes’ scalar C++ residual, Gaussian-conditional, variance-draw and parallel-chain engine. Glist remains the individual-data boundary, including its bounded decoded cache; inference stays in the native owner.</p>
+<p>Ordinary additive pedigree RHE reads the fixed and random columns prepared from YAML. The native estimator summarizes recording occasions, projects the declared fixed effects and applies the pedigree relationship in animal space. A subsequent BLUP command reads the accepted covariance estimates.</p>
+<p>The compiled fit accepts <code>analysis.rhe.route</code> as a native execution selector. With <code>auto</code>, the driver selects an eligible RHE implementation from the prepared design. Explicit <code>record</code> and <code>animal</code> settings select the comparison routes through the same executable. The native receipt reports the requested route and, for these estimators, the route used.</p>
+<p>For supported fixed-covariance pedigree PCG solves, the driver applies record incidence, observed residual blocks and pedigree precision directly. It forms the right-hand side and small preconditioner blocks without building the full sparse coefficient plan. The YAML selector can also request the compiled plan through the same driver. <a href="model-yaml-proposal.html#selecting-the-pedigree-blup-operator">Pedigree BLUP operator</a></p>
+<p>Packed stochastic REML retains the last admitted covariance state when a trial fails. The native fit reports independent certification separately, and the standalone runner exports EBVs only from a certified fit. <a href="packed-single-step-reml.html">Packed REML controls</a></p>
+<p>For ssGBLUP REML, GREML can use a supplied genomic covariance, supplied APY blocks, or prepare exact or APY genomic precision from PLINK. It reuses sparse pedigree precision outside the genotyped block and supplies the updated lower triangle and covariance determinant to the compiled AI-REML engine. gsolve provides CHOLMOD selected inversion. With the same PLINK relationship, a separate BLUP fit can read the fitted covariance receipt and use packed SNP PCG.</p>
+<p>gsuite brings together R packages, native computational libraries and analysis guides for statistical genetics. You usually work through a task-specific R package or the standalone mixed-model command; the native libraries do the computation underneath.</p>
+<p>The standalone runner admits both record-level single-step and common-sample Gaussian SNP evaluations. The marker-summary manifest binds numeric cross-products to the training data and allele order. The native driver owns HE/RHE estimation, conditional SNP-BLUP and summary REML. For grouped or repeated observations, YAML binds each scalar to its declared residual group, unit and coordinate. The native record adapter builds the corresponding covariance actions. The BLUP reader matches the fitted blocks by name and coordinate, including the covariance used for conditional uncertainty. For record RHE, the compiled pedigree and packed single-step drivers share the same observed-record moment calculation. The YAML supplies effect groups, trait coordinates and recording occasions. Each driver sends the fitted covariance blocks to its existing BLUP solver.</p>
+<p>Packed REML can read an accepted labelled record-RHE fit as its initializer. Reference-coded inherited fixed groups enter the compiled record columns used by the packed REML projection. greml owns the EM or explicit AI refinement, derivative projections and unchanged score/residual acceptance gates; gsolve supplies exclusive multiple-RHS block PCG. The frontend checks the fitted-artifact contract and keeps estimation and the subsequent supplied-covariance BLUP recipes separate.</p>
+<p>Serial and spatial residual estimation use within-unit or within-field lag moments. The ancestry driver instead composes record incidence with its phased-marker and pedigree actions. Its estimation receipt identifies which genetic or residual blocks were fitted and which were supplied. A fixed marker factor at a variance boundary must reconstruct the exported covariance before prediction.</p>
+<p>For joint local-ancestry estimation the validator and native driver check that genotyped segregating animals have genotypes for every segregating parent. On these pedigrees the local-ancestry covariance action is affine in the estimated parameters. The record moments subtract the supplied pedigree contribution before estimating the free covariance blocks. The <a href="standalone-models.html#record-rhe">two-trait example</a> retains partially observed records.</p>
+<p>The standalone YAML frontend owns strict model validation, preparation and the covariance handoff between separate estimation and prediction runs. The handoff checks the selected export against its native receipt, model structure and labelled covariance coordinates. The frontend exports labelled results. greml owns statistical execution. YAML marker-cache policies and component-byte allowances lower to existing native controls. Inspection and execution share feature-capability preflight when a driver is selected; backend availability and numerical acceptance remain native execution checks.</p>
+<p><code>gsuite sim</code> forwards a simulation recipe to the standalone gsim installation. For marker examples, gsim can draw serial residuals across visits and transmit phased alleles and ancestry together. It writes the phased input bundle, founder ancestry frequencies and marker-derived truth for ancestry models. For marker-free examples, gsim draws breeding values and repeated phenotypes in its native workflow. The simulation recipe can describe serial or visit-by-trait residual covariance, weighted contributors and a sparse paired-environment relationship. GeneSuite uses separate model recipes for estimation and prediction.</p>
+<p>For bounded simulation fixtures, the same YAML model can prepare its native prior, coefficient projection and residual covariance through the public greml export contract. Random draws remain in gsim, shared by R and standalone; gsuite only prepares inputs and renders labelled observations and prediction truth. The dense covariance export is capped at 1,024 latent/scalar dimensions and is separate from national-scale packed simulation and fitting routes.</p>
+<p>Regional joint BayesC/BayesR orchestration belongs to the standalone gmap R package: <code>control$joint</code> declares provider-to-trait mapping and sampling dependence, while <code>vb</code> and <code>ve</code> carry effect and sampling covariances. It prepares full LD and summary inputs one region at a time through public gbase interfaces and calls the public native gbayes joint sampler directly from gmap’s compiled adapter, without dispatch through the gbayes R package. Numerical inference remains owned by gbayes; no sibling sources or private headers are imported. Optional labelled covariance templates also run in that native sampler; gmap maps correlation shapes to fixed slab variances and formats the results. Repeated activity masks distinguish covariance directions, with weakly learned state weights. This opt-in mode excludes covariance learning and leaves the existing joint defaults unchanged. Two-trait template correlations can optionally learn through regularized native Fisher-scale updates with fixed slab/sampling variances. Existing posterior diagnostic and continuation contracts include their states; the matching gbayes R bridge is version0.1.7. The joint result exposes effects/PIPs, sampler diagnostics and trait-specific marginal-PIP sets through the existing native gmap grouping API. It reuses prepared per-trait regional LD without refitting or normalizing PIPs. These are not component assignment sets or shared-signal sets; unavailable or ambiguous trait LD references are labelled. Scalar QC/screens remain unqualified. One shared Glist defaults joint groups to the shared-LD likelihood; ve still declares sampling covariance. Separate-trait fitting remains the default unless a joint group or the multivariate SuSiE method is selected. The gmap joint result also exposes native marker and regional activity summaries through gmap’s compiled adapter. R formats named native outputs into tables; it does not reconstruct joint sharing by multiplying trait PIPs. Optional full marker-pattern retention remains subject to native memory admission.</p>
+<p>Native multivariate SuSiE follows the same ownership split. gbayes owns the matrix-normal single-effect mixtures, PSD templates, IBSS objective and parameter learning, including an Eigen implementation of the authors’ SQP template-weight objective and pruning. gmap prepares checked summaries and full regional LD and calls that public native API directly. Component sets reuse native gmap’s existing assignment-set constructor. The authors’ mvsusieR package is used only for developer reference checks. This initial route requires complete common-design traits and fixed sampling covariance; it is not an arbitrary-overlap adapter. Native gbayes now also owns a separate fixed-prior multi-LD single-effect update. It reuses the independent-provider contract and Gaussian conditional, with population-specific LD and local marker maps. Fixed-prior native MultiSuSiE IBSS now composes that update with provider residual operators and an explicit variational objective. Optional early-EM effect variance learning reuses that SER, while normalized residual learning reuses gbayes’s expected residual-sum-of-squares helper. Parameter traces distinguish posterior-used and proposed residual scales. The standalone gmap R adapter selects checked regional stat inputs and either shared or named ancestry Glists, then calls that public native API directly. Joint samplers and MultiSuSiE share regional LD preparation and a native LD loader; no gbayes R dispatch, alignment pass or new LD format is introduced. Multi-reference component purity uses the maximum absolute observed pairwise LD for reporting only. This does not extend the common-design multivariate SuSiE route or provide overlap correction. Optional two-trait sharing model assessment follows the same boundary: gbayes integrates Gaussian null/private/shared/distinct assignments, and gmap prepares component residual scores and formats confirmed versus unresolved sharing. It does not alter the original variational fit or replace trait PIPs. Native RSparsePro follows this boundary too: gbayes owns latent-Z updates, component assignments, mismatch search and attainable-mass sets; gmap prepares checked regional Z/LD inputs and formats labelled independent-study outputs. Its maximum-assignment probability is kept distinct from a union PIP. A separate experimental native gbayes summary-mismatch adapter integrates a fixed additive Gaussian summary-error layer for C/R, retaining original-LD swap proposals and genotype covariance reporting. It has native algebra checks; fixed and learned mismatch have bounded native tests and simulation evidence, but neither is exposed as a gmap R option or changes its defaults.</p>
+<p>Public documentation and the seven public R packages are distinct from the licensed standalone product. Development mixed-model R adapters do not imply a public mixed-model package release. The <a href="distribution-policy.html">distribution policy</a> defines these access boundaries separately from numerical capability.</p>
+<p>The <a href="gbayes-design.html">authoritative gbayes R design</a> specifies the target six fitters and shared resource, result and execution contracts, with no backward-compatibility requirement. The initial bayes/mbayes packed BayesC/BayesR adapters reuse the existing native samplers and share a labelled bayesfit result, resolved execution plan and scientific access. The R/native bridge supplies prepared response cross-products and likelihood dimension to joint residual learning. The sbayes/msbayes summary adapters share that result contract and reuse the existing checked scalar/joint summary samplers. Sbayes supports sparse or block-eigen LD; msbayes supports sparse shared or independent study-specific references with an explicit sampling declaration. Summary prediction is unavailable without identified training coding. Blr/mblr consume exact labelled common-design cross-products through the same samplers/result contract; their R/native bridge constructs shared immutable cross-products and private chain state. PSD/rank/scatter validation and explicit saved prediction transforms preserve supplied feature units. Mbayes bayesFA/bayesFR now use the common contract and existing factor samplers. FA constructs one additive relationship internally through public gmat/gbits interfaces, preserving selections/frequencies, excluding/reporting monomorphic markers and normalizing mean diagonal to one. There is no supplied K or Glist$K. FR retains per-draw total-effect reconstruction, distinct activity summaries and saved sample-SD coding. Chains are serial and diagnostics are scoped to retained invariants; paused mixing limits remain.</p>
+<p>All six public fitters finish through one R result boundary. It validates the versioned structural fields, ordered effect axes, final states and logical-chain identities after route-specific formatting. Missing availability entries receive truthful stored-value status and explicit unsupported reasons; factor prediction status preserves its training-only FA and saved-coding FR limits. Provenance records R/package versions alongside native metadata. This boundary changes no sampler, prior, numeric result or qualified prediction/continuation capability.</p>
+<p>Individual C/R continuation restores existing native full checkpoints through the common bayes/mbayes fit contract. R validates same-build/data/resource identity and preserves global thinning with at most one checkpoint advance; no sampler transition is duplicated. Resumed summaries cover the added segment. Full resource hashing and mandatory checkpoint/segment allocations are checked. The summary C/R adapters also restore existing native checkpoints, binding harmonized scores/N, trait/provider maps, sampling policies and full prepared LD bytes; eigen fits additionally bind verified blocks and eigen settings. Their global thinning and segment-summary semantics match individual C/R. Cross-product C/R adapters restore the same full native states through existing Rcpp control slots. R binds exact checked XX/Xy/yy, n, feature/trait labels, prediction coding and likelihood dimension, preserving supplied units, global thinning and added-segment summaries. The declared gbase dependency is initialized before runtime fingerprinting. No native numerical or bridge changes are added. Specialized-summary, annotation and factor continuation remain outside these contracts.</p>
+<p>Individual C/R posterior capture reuses native covariance, partition and selected score accumulators. R checks explicit reference/target identities and memory, prepares target copies with saved fitting coding, repairs known scalar coordinate labels, and maps native moments/traces into bayesfit. Observational capture consumes no RNG or extra sampler transitions, including resumed segments. Full effect draws and the remaining method/interface capture gates are unchanged.</p>
+<p>Cross-product C/R capture shares the checked fitting XX operator with native covariance/partition accumulators through a thin Rcpp adapter. The explicit reference=“training” request reports B’ XX B / likelihoodDimension in supplied feature coordinates; projected designs retain their projected interpretation. No LD or allele semantics are inferred. Public access reuses the common quantity formatter with explicit component/variance-ratio meanings, feature/reference identity, budgets and ordinary-prediction availability. Native numerical library sources and sampler transitions are unchanged.</p>
+<p>Summary C/R capture shares that formatter and uses the existing native accumulators on sparse/scalar-eigen and joint sparse likelihoods. Covariance reporting requires an explicit aligned sparse-LD reference over all fitted markers, including study unions, independently of fitting LD/eigen policies. Partition activity needs no reference; covariance and explicit-denominator h2 retain their native meanings. Per-call capture excludes discarded continuation advances and preserves states/RNG. Summary coding/intercept identification and prediction gates remain in place; no native computation is added.</p>
+<p>Summary BayesRC accepts a marker-labelled zero-column design for intercept-only fitting with the existing continuation-probit prior. The summary route also passes named fixed marker slab multipliers to the native BayesR prior. An optional centered log-variance design learns relative marker scales shared across positive slabs. Scalar bayes/sbayes marker_gaussian fits fixed marker-specific Gaussian means and variances through the existing native gbayes/gsolve PCG fitter. A shared bridge translates the score by C times the supplied mean and reconstructs total effects, retaining fixed-marker LD offsets. Individual input uses the existing packed BED provider and saved training HWE coding; summaries use checked sparse LD on their standardized scale. No dense marker matrix, new solver, hyperparameter learning or posterior uncertainty is introduced. Scalar bayes/sbayes BayesC also accepts fixed named active-slab means, inclusion probabilities and absolute slab variances through the installed informed MCMC and mean-field fitters. The spike remains at zero; scalar or marker probability and variance inputs and ve are explicit and fixed. The R adapters share existing result formatting, BED coding and summary harmonization; they add no inference kernel. Capture, continuation, annotation learning and gmap conversion are gated for these informed fits. See the <a href="gbayes-design.html#fixed-marker-specific-bayesc-slab-means">fixed slab-mean contract</a>. Batch source 0.1.16 adds scalar BayesC/BayesR inclusion/component and relative variance/MAF annotations by reusing the existing R validator and native MCMC bridge. Coefficient/prior-probability outputs are role-labelled. BayesC baseline and slope learning remain distinct; BayesR component annotations replace global weight learning. Runtime verification is pending the batch checkpoint; capture, continuation and saved mapping remain gated for these source additions. Summary mixture_variational also supports fixed marker-specific slab multipliers and a fixed residual variance for variational BayesR candidate fits. Individual bayes and mbayes elastic_net use the native packed BED operator and coordinate descent for fixed candidates. The covariance-scaled routes use marginal penalty weights and a same-marker trait precision block in gbayes. The joint fit shares one packed genotype panel across traits. Individual laplace_gaussian reuses the scalar Laplace tilt and the Gaussian vector conditional in gbayes. It updates variational factors by marker and keeps trait-specific residuals over a shared packed BED panel.</p>
+<p>Scalar bayes/sbayes now expose bayesRC through the existing native annotation sampler. The R resolver separates pi-derived coefficient starts from proper Gaussian priors and maps updatePi to annotation learning without a global Dirichlet update. Sbayes requires verified block-eigen LD and records its separate block residual policy. Native summaries keep prior probabilities, posterior allocations and per-chain coefficient traces distinct in bayesfit. Mbayes also exposes the existing joint annotation sampler as bayesRC with fixed residual covariance. Pattern annotations include null activity; positive magnitude annotations condition on nonnull patterns, and variance annotations scale all positive magnitudes. Common formatting retains role-labelled priors, coefficients and posterior assignments with saved training coding. No new sampler, continuation, saved-fit mapping eligibility or full sblr parity is implied. Msbayes reuses this annotation contract with the existing sparse joint-summary sampler. Sampling/residual covariance stays fixed under explicitly declared independent or shared-LD sampling; study-specific LD and marker maps retain their existing contracts. Summary effects retain standardized units and no training coding/intercept. Scoring remains in gscore with explicit conversion inputs.</p>
+<p>Sbayes also exposes existing point-normal and continuous-shrinkage MCMC through a serial native orchestration bridge sharing one immutable LD preparation. Point-normal preserves all-postburn conditional means and requires thinning one; shrinkage uses verified blocks and the common completed-multiple retention map. Method-specific scale/learning contracts and available paths remain distinct. Missing variances, PIPs, traces and RNG checkpoints are not manufactured.</p>
+<p>Sbayes variational/mixture_variational routes use the same common fit contract over existing native fixed-prior mean-field solvers. A budgeted R/native boundary checks LD and replicated mixture-state allocations before fitting. Whole-panel coordinate convergence, ordered-window approximation and relative objective endpoints retain separate meanings. Fixed priors are not posterior parameter estimates; sampled chains, responsibilities and absolute ELBOs are unavailable.</p>
+<p>The common bayes/mbayes/blr/mblr adapters accept <code>method="bayesCM"</code> and <code>algorithm="vbayes"</code>, resolving fixed covariance dictionaries and optional native residual EB. Variational results use the shared schema with explicit optimization/availability diagnostics and no MCMC chains. Joint packed missing outcomes use the published native route; complete scalar packed CM uses bounded exact Gram preparation. The <a href="gbayes-design.html">design</a> records current source, normalization and prediction limits. The existing development Bayesian R facade accepts <code>method="bayesCM"</code> and <code>algorithm="vbayes"</code> (also the default for this method). The R adapter resolves phenotype-table/Glist or explicit matrix inputs to existing complete, missing or RSS mr.mash numerical APIs. Default covariance patterns/scales and argument aliases are R interface policy; inference remains in gbayes. Historical routes are unchanged. Bayesian YAML is not required for this R workflow.</p>
+<p>The same facade maps <code>method="bayesFA"</code> and <code>method="bayesFR"</code>, with <code>algorithm="mcmc"</code> as the default, to the existing <code>mega_lmm</code> and <code>mega_bayesc</code> native routes. It normalizes phenotype tables, keeps the bayesFA relationship kernel explicit, and maps familiar sampling controls to retained draws and chain seeds. Native priors, separate-chain outputs and scientific limits are unchanged. No additional numerical implementation or YAML schema is introduced.</p>
+<p>For an analysis, start with <a href="methods.html">Methods</a> or the <a href="../tutorials.html">tutorials</a>. For implementation contracts and detailed limits, use the <a href="architecture-reference.html">Architecture reference</a>.</p>
+<section id="native-capabilities-and-r-availability" class="level2">
+<h2 class="anchored" data-anchor-id="native-capabilities-and-r-availability">Native capabilities and R availability</h2>
+<p>Native healthcare research components in gbayes include temporal block selection, discrete-time survival and competing-risk models, and sparse logistic inference with Bridge priors. Gshare owns the receiving-data transfer adapter and delegates the posterior fit to gbayes. The components have profile-specific checks on bounded references. A complete R healthcare workflow, clinical calibration, and reproduction of the published methods remain open.</p>
+<p>The <a href="sumher-style-workflow.html">direct SumHer workflow</a> keeps LD-score calculation in gmat with the gbase R adapter, and paired fitting in gcorr with the standalone gcorr R adapter. R checks labels and shapes; regression and jackknife execute in native code. The default SumHer dispatcher uses stored D scores; the previous estimator remains available explicitly.</p>
+<p>Native gbayes owns a separate bounded MegaLMM factor MCMC backend with one relationship kernel, loading shrinkage, variance-proportion grids and supplied outcome masks. It reuses gsolve and existing Gaussian/BayesC primitives without calling greml’s REML optimizer or changing mr.mash. Covariance and prediction summaries handle factor sign ambiguity. A separate native MegaBayesC marker chain learns marker-to-factor and direct effects, sparse loadings and their inclusion/slab/order scales. It uses installed gsolve operations, preserves separate activity summaries and saves training genotype coding for prediction. The standalone gbayes R package owns its R adapters and Bayesian YAML runner (<code>gbayes.model/v1</code>); the standalone mixed-model YAML schema is unchanged. Both factor routes are bounded to 256 samples, 128 traits and 16 factors; the marker route also limits markers to 4096. The packed marker route is resident, not a streaming implementation. New-kernel MegaLMM prediction and arbitrary fixed-covariate fitting remain unavailable, and full-model MegaBayesC mixing remains unresolved. Large-scale qualification remains separate.</p>
+<p>Native gbayes also owns supplied-dictionary mr.mash-rss and complete-data individual mr.mash variational regression. It shares genotype/LD operators and gsolve conditioning with the ecosystem, while retaining a separate inference backend from multivariate BayesC/BayesR. This development route supports PSD covariance mixtures, learned weights and a bounded native prediction adapter. Dense and existing packed BED individual adapters share the inference engine. Exact common-sample C,S,H or individual residuals permit optional full/diagonal residual-covariance empirical Bayes; reference-LD summaries retain fixed covariance. Complete outcomes and consistent training centering are required. An additive missing-outcome adapter shares the engine and implements published conditional imputation/intercept updates, with covariance and entropy corrections. Its augmented variational bound is separate from the observed-data likelihood diagnostic. Joint fixed-covariate, relatedness and latent-factor learning are not included. Its R/YAML adapter lives in the task package and adds no task-neutral gbase computation. Calibration, external-LD robustness and large-scale performance remain unqualified.</p>
+<p>Packed individual mr.mash and MegaBayesC adapters reuse the existing immutable BED provider and Glist physical indices. MegaBayesC fetches one decoded marker column at a time and retains its sample-SD/centered-raw coding. mr.mash BED keeps HWE coding. Both estimate imputation frequencies on selected training samples; packed prediction reuses training coding and validates marker metadata.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>Main components</th>
+<th>Where to start</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Prepare genotype and summary data</td>
+<td><code>gbase</code>, backed by <code>gbits</code> and <code>gmat</code></td>
+<td><a href="genotype-preparation.html">Data preparation</a></td>
+</tr>
+<tr class="even">
+<td>Screen regional Z-score outliers, fit regional models, and interpret credible sets</td>
+<td><code>gmap</code></td>
+<td><a href="gmap-workflow.html#grouped-controls">Mapping package guide</a></td>
+</tr>
+<tr class="odd">
+<td>Fit genomic analyses</td>
+<td><code>glma</code>, <code>gbayes</code>, <code>gcorr</code>, <code>gmap</code>, <code>gscore</code>, <code>gsea</code></td>
+<td><a href="methods.html#capability-overview">Choose an analysis</a></td>
+</tr>
+<tr class="even">
+<td>Fit mixed models and obtain predictions</td>
+<td><code>greml</code>, using <code>gsolve</code></td>
+<td><a href="standalone.html">Standalone mixed models</a></td>
+</tr>
+<tr class="odd">
+<td>Simulate data and generating truth</td>
+<td><code>gsim</code></td>
+<td><a href="https://psoerensen.github.io/gsim/">gsim documentation</a></td>
+</tr>
+<tr class="even">
+<td>Acquire genomic data and annotations</td>
+<td><code>gact</code></td>
+<td><a href="https://psoerensen.github.io/gact/">gact documentation</a></td>
+</tr>
+</tbody>
+</table>
+<p>Seven standalone genomic R packages are public source releases. The root <code>gsuite</code> R integration is development software; a root R package release is not planned, and greml/gsolve R packaging is deferred. The standalone command is <code>gsuite run model.yml</code>; binary availability is described on <a href="../downloads.html">Downloads</a>. Public and development versions can differ: check the <a href="source-package-repository.html#release-and-development-status">release-status table</a>.</p>
+</section>
+<section id="shared-genomic-resources" class="level2">
+<h2 class="anchored" data-anchor-id="shared-genomic-resources">Shared genomic resources</h2>
+<p><code>Glist</code> carries checked genotype-panel identities and references to prepared resources, including LD where available. Analysis packages reuse that shared preparation rather than inventing their own genotype formats. Marker order, alleles, reference samples and covariance assumptions still need explicit checks. See the <a href="architecture-reference.html#shared-genomic-resources">resource contracts</a>.</p>
+<p>The saved-BED gmap adapter accepts gbayes bayesfit posteriors from bayes() and mbayes() C/R fits. It verifies saved genotype selections and coding and interprets marginal PIPs through the existing regional set consumer.</p>
+<p>The regional <code>gmap()</code> summary-data interface consumes <code>checkStat()</code> output and its <code>Glist</code>: a single-study data frame or gact marker-by-study statistic matrices. Preparation owns QC and allele alignment. gmap constructs native sufficient-statistic tables per region; studies are currently fitted separately. Regional LD is computed on demand with <code>gbase::getLD()</code> when prepared sparse LD is absent. Assembly metadata is optional. The interface uses <code>sets</code>, qgg scientific parameters, automatic variance initialization, and grouped <code>learn</code>, <code>ld</code>, <code>qc</code>, <code>cs</code> and <code>control</code> settings. Supplied starts are respected and their origins are recorded. Multi-effect restores working-scale ve=1, initial vb=.02, effect-variance learning and 500 sweeps at tolerance 1e-10. BayesC/BayesR weakly learn pi and vb by default, with ve=vy fixed. Chain disagreement warns while retaining Bayesian sets, with reporting_allowed separate from diagnostics. Functional fixed marker weights are supported for multi-effect.</p>
+<p>See the <a href="gmap-workflow.html#prepared-summary-statistic-input">prepared-input contract</a>.</p>
+<p>BayesC/BayesR regional <code>gmap()</code> defaults weakly learn mixture weights and effect variance: Dirichlet concentration 1000 centred on starting <code>pi</code>, and <code>nub=20</code> with prior mean equal to initial <code>vb</code>. Residual variance stays fixed at <code>ve=vy</code>. Full LD and LD swaps remain defaults; chain disagreement warns without removing sets. Explicit learning and variance controls override these settings. See the <a href="gmap-workflow.html">mapping guide</a> for controls and qualification limits.</p>
+</section>
+<section id="analysis-flow" class="level2">
+<h2 class="anchored" data-anchor-id="analysis-flow">Analysis flow</h2>
+<ol type="1">
+<li>Genotypes or summary statistics.</li>
+<li>Checked shared preparation.</li>
+<li>Task-specific analysis.</li>
+<li>Labelled results and diagnostics.</li>
+</ol>
+<p>The standalone <code>glma::glma_fixed_weight_loco()</code> interface returns score quadratics and matched cross-component traces for a downstream variance-component solve. The small-panel implementation uses the shared Gaussian ridge engine with caller-supplied working variances and computes traces on the target panel.</p>
+<p>For example, <code>glma::vegas()</code> prepares gene evidence and <code>gsea::gsea()</code> analyses sets of genes. Required cross-gene covariance is a separate input, not something inferred by passing results between packages. See the <a href="gsea-workflow.html">connected pathway guide</a>.</p>
+</section>
+<section id="mixed-models-and-numerical-methods" class="level2">
+<h2 class="anchored" data-anchor-id="mixed-models-and-numerical-methods">Mixed models and numerical methods</h2>
+<p><code>greml</code> owns the statistical model, estimation and prediction. <code>gsolve</code> owns general numerical operations such as factorization and iterative solving. Available models, interfaces and uncertainty estimates depend on the chosen route; use the <a href="model-catalog.html">model catalog</a> and its qualification notes.</p>
+<p>The standalone frontend parses YAML and indexes observation/factor levels. Its development Linux runner detects the permitted CPU topology and selects native core binding within that mask, while preserving inherited NUMA policy unless interleaving is explicitly selected. Placement decisions are recorded separately from numerical qualification; see <a href="standalone-results.html#cpu-and-numa-placement">execution diagnostics</a>. The greml contract exposes stochastic marginal-pedigree diagonal estimation for preconditioning; the model precision and its exact-diagonal interface remain exact. YAML lowering records explicit probing controls and requires a supporting native driver. Exact setup remains the default. Its LMT frontend separates directive translation from data conversion. A shared input contract binds optional conversion manifests without rereading large data; scientific numeric encoding is recorded and required for manifest reuse, avoiding unbounded decimal mantissas in real-valued exports; unsupported genomic ridge semantics block XML generation. Neither command executes LMT or claims numerical equivalence. See <a href="lmt-translation.html">LMT preparation</a>. Sample-mean centered pedigree-moment adjustment maps to LMT’s <code>adjustg2a</code>; the small comparison helper records native gsuite checks separately from live LMT adjustment verification.</p>
+<p>Its DMU import/export frontend translates a documented ASCII linear-model subset between that YAML contract and DMU files, with source hashes, ID mappings and explicit exclusions. It introduces no numerical route or DMU runtime dependency. Wide fixed-design rank certification assembles sparse cross-products in the native driver and factors them through the public <code>gsolve</code> interface; it does not add a Python sparse-matrix dependency. Wide packed preconditioning likewise assembles fixed-effect precision from native records, uses a sparse inverse and bounds only the global aggregate correction. <code>gsolve</code> owns the reusable additive subspace action. Statistical equations and full coefficient dimensions remain owned by <code>greml</code>.</p>
+</section>
+<section id="dependency-rules" class="level2">
+<h2 class="anchored" data-anchor-id="dependency-rules">Dependency rules</h2>
+<p>Standalone job admission is separate from numerical libraries: development builds disable enforcement by default. An enforcement-enabled build requires annual entitlement for new jobs while admitted jobs finish. There is no runtime bypass. This is not a cleared commercial release; see <a href="standalone-installation.html">standalone installation</a>.</p>
+<p>Task packages share task-neutral contracts through <code>gbase</code>; they do not depend on the root <code>gsuite</code> R package. Native libraries are reused through installed public interfaces. Statistical ownership stays with the analysis package. Developer details are in <a href="r-package-boundaries.html">package boundaries</a> and the <a href="architecture-reference.html#dependency-rules">dependency reference</a>.</p>
+</section>
+<section id="direct-regression-summaries" class="level2">
+<h2 class="anchored" data-anchor-id="direct-regression-summaries">Direct regression summaries</h2>
+<p>The newer BLR and direct set-summary interfaces are development features in gbayes 0.1.6 and gsea 0.1.2, absent from the public 0.1.1 archives. See the <a href="source-package-repository.html#release-and-development-status">release status</a> and <a href="architecture-reference.html#direct-regression-summaries">technical description</a>.</p>
+<p>Implementation does not imply broad statistical or performance qualification. Keep the <a href="status.html#qualification-limits">current qualification limits</a> and method-specific evidence alongside any capability claim.</p>
+<p>Standalone observation precision, spatial residuals, selected prediction contrasts and additional-effect REML reuse greml’s model/session contracts. Genomic and parent-product matrix kernels belong to gmat; gsuite’s YAML layer binds inputs and labels results. These additions leave the existing R interface contracts separate. See <a href="breeding-models.html">model capabilities and limits</a>.</p>
+<p>Native gbayes development also exposes a fixed-prior continuous Gaussian vector conditional over supplied score/information matrices, reusing gsolve dense SPD solves. This conditional is reused by the bounded native fitting reference below. Ancestry storage, an R interface, model qualification and release remain separate.</p>
+<section id="supplied-design-gaussian-boa-reference" class="level3">
+<h3 class="anchored" data-anchor-id="supplied-design-gaussian-boa-reference">Supplied-design Gaussian BOA reference</h3>
+<p>Native gbayes now provides bounded fixed-covariance Gaussian BOA regression with explicit dense ancestry-specific designs, exact joint posterior moments, same-response marker conditionals and genetic prediction. The caller supplies centred designs and a pre-adjusted response; fixed effects are not jointly fitted. Diagonal and full SPD ancestry priors are supported. This is a native numerical reference (at most 256 effects), with no R interface, packed ancestry operator, ancestry inference, covariance learning, scalable or routine BOA prediction claim. See the component <code>gbayes/docs/boa-gaussian.md</code> contract and development evidence. Implementation and focused numerical validation do not establish population-level scientific calibration, broader qualification or release status.</p>
+</section>
+<section id="ancestry-aware-phased-genotype-operations" class="level3">
+<h3 class="anchored" data-anchor-id="ancestry-aware-phased-genotype-operations">Ancestry-aware phased genotype operations</h3>
+<p>Native gbits now provides D, C, D-C*p, forward/transpose products and marker-wise information/residual updates over existing packed H1/H2 and known ancestry labels. Native gmat binds these operations to sample/marker/allele identities, declared phase alignment and training centring frequencies. Inputs use byte ancestry labels; resident labels are now bit-packed; no dense ancestry-expanded matrix or genomic relationship matrix is used by these operations. Missing genotypes, unknown/probabilistic ancestry and unphased dosage are unsupported; no automatic inference, harmonisation or imputation is performed.</p>
+<p>Focused explicit genotype arithmetic checks and small gbayes integration examples are distinct from large-scale or scientific qualification. The existing dense BOA fitter remains bounded to 256 effects. Genotype operations alone do not establish a packed fitter, label persistence/streaming, R/YAML interfaces or biobank-scale qualification; the Gibbs route below has separate evidence. See component <code>gbits/docs/design/ancestry_operations.md</code>, <code>gmat/docs/ancestry-panel.md</code> and <code>gbayes/docs/boa-gaussian.md</code> for contracts, resource bounds and method-specific evidence. No release is implied.</p>
+</section>
+<section id="packed-fixed-covariance-gaussian-boa-sampling" class="level3">
+<h3 class="anchored" data-anchor-id="packed-fixed-covariance-gaussian-boa-sampling">Packed fixed-covariance Gaussian BOA sampling</h3>
+<p>Native gbayes now supplies a systematic marker-block Gaussian Gibbs route over existing gbits/gmat ancestry operations. It maintains one phenotype residual, reuses exact fixed-prior Gaussian conditionals, caches small within-marker covariances, accumulates marginal moments/selected covariance pairs, and supports selected sampling diagnostics, in-memory continuation and ancestry-specific genetic predictions with unchanged training centring. It does not allocate a dense ancestry-expanded design or complete joint marker-effect covariance.</p>
+<p>The response is explicitly pre-adjusted and identity-aligned; fixed effects and variances are not learned. Execution remains serial; the initial byte-label storage assessment is superseded by bounded resident bit-packing measurements described below. Small dense-posterior comparisons with Monte Carlo uncertainty and existing regression checks are separate from routine large-panel, mixing/population and scientific qualification. There is no R/YAML interface or release claim. See component <code>gbayes/docs/boa-packed-gibbs.md</code> and its development evidence for contracts, resource bounds and limits. The bounded dense BOA reference remains unchanged.</p>
+</section>
+<section id="gaussian-boa-robustness-and-resident-label-memory" class="level3">
+<h3 class="anchored" data-anchor-id="gaussian-boa-robustness-and-resident-label-memory">Gaussian BOA robustness and resident label memory</h3>
+<p>Controlled native examples now cover ancestry-column aliasing, strong LD, ancestry imbalance and a rare counted allele at frequency .004. Direct conditional and residual checks remain numerically accurate, but LD marker contrasts remain poorly mixed after the tested continuation. Good selected prediction diagnostics do not qualify individual effect covariance estimates or covariance learning. Unsuccessful and inconclusive sampling outcomes are retained in component evidence.</p>
+<p>Native gbits now bit-packs resident deterministic labels behind unchanged byte constructor inputs and gmat identity contracts. Bounded measurements show 8x label payload reduction for K=2 and 4x for K=3, with increased CPU cost and unchanged byte-import peak limitations. No new file format, statistical prior, covariance learning, streaming interface or routine biobank-scale qualification is added. See <code>gbayes/docs/boa-robustness.md</code> and <code>gbits/docs/design/ancestry-storage-evidence.md</code> for conditions, measurements, regressions and limits. Earlier validation/release boundaries remain distinct.</p>
+</section>
+<section id="bounded-joint-marker-gaussian-boa-updates" class="level3">
+<h3 class="anchored" data-anchor-id="bounded-joint-marker-gaussian-boa-updates">Bounded joint-marker Gaussian BOA updates</h3>
+<p>Native gbayes adds an opt-in fixed marker partition for exact joint Gaussian updates of coupled ancestry effects, using the existing conditional factorization, shared residual, packed marker decoding, summaries, diagnostics and prediction contracts. No more than 64 effects per block or 256 decoded sample rows are used in temporary design calculations. The original sampler and public structure layouts remain available with their established numerical and RNG update branch.</p>
+<p>The fixed posterior, input identities and training centring are unchanged. The caller chooses blocks; correlations crossing block boundaries can still limit exploration. Conditional accuracy, Monte Carlo precision, measured resource cost and scientific qualification are recorded separately in gbayes/docs/boa-blocked-gibbs.md. This adds no covariance learning, automatic LD grouping, R/YAML interface, routine large-panel qualification or release claim.</p>
+<p>In controlled duplicated-marker examples, keeping that pair together restores the weak contrast variance and substantially increases its effective sample count; splitting the pair remains unsuccessful. Independent Gaussian references and same-build continuation checks support the bounded update. This does not qualify unknown or long-range LD structures, larger partitions or covariance learning. Original unsuccessful evidence remains preserved.</p>
+</section>
+<section id="ld-informed-gaussian-boa-scheduling" class="level3">
+<h3 class="anchored" data-anchor-id="ld-informed-gaussian-boa-scheduling">LD-informed Gaussian BOA scheduling</h3>
+<p>Native gbayes adds fixed bounded partitions derived from an identity-checked gmat sparse LD resource, with optional BOA design scoring for explicitly supplied candidate pairs. Ancestry-specific likelihood-column correlation can differ from ordinary genotype LD. The builder reports strong supplied edges that cross the chosen groups and those left without a scheduled joint visit.</p>
+<p>An opt-in route performs fixed cross-boundary Gaussian conditionals at recorded global sweep intervals, reusing the existing posterior and shared-residual calculation. Blocks retain the 64-effect ceiling and bounded sample decoding. The existing manual and single-marker interfaces remain unchanged. Missing graph edges, limited bridge budgets, collective LD and unverified large panels remain explicit limitations. This adds no covariance learning, adaptive priors, R/YAML layer or release qualification. Component contracts and method-specific evidence are in gbayes/docs/boa-ld-partitions.md.</p>
+<p>Controlled fixed-covariance examples show improved exploration when a missing minor-ancestry dependence is represented and jointly visited. Collective LD directions still defeat the tested pairwise graphs and limited bridge budgets. Independent Gaussian references and exact continuation support the numerical transition; general partition robustness and covariance learning remain unqualified.</p>
+</section>
+<section id="matrix-free-gaussian-boa-inference" class="level3">
+<h3 class="anchored" data-anchor-id="matrix-free-gaussian-boa-inference">Matrix-free Gaussian BOA inference</h3>
+<p>Native gbayes now offers an opt-in prior-whitened precision operator over the existing packed ancestry products, deterministic posterior-mean solves and global Gaussian draws using randomized right-hand sides and gsolve PCG. The fixed-covariance, pre-adjusted-response model, sample/marker identities and training centering are unchanged. No genome-wide dense design, cross-product, precision or posterior covariance is formed.</p>
+<p>Finite iterative solves produce numerically approximate draws. Independent bounded Gaussian references, tolerance/conditioning checks, selected posterior diagnostics and computational observations remain distinct from scientific or large-panel qualification. Existing single-marker, blocked and boundary routes remain available with their earlier mixing limitations. See component <code>gbayes/docs/boa-packed-global.md</code> for native contracts and evidence. This adds no covariance learning, ancestry inference, R/YAML integration or release claim.</p>
+<p>Focused Gaussian reference and posterior comparisons support the selected known-phase LD, ancestry-imbalance and mosaic examples. Extreme-conditioning checks retain rejected covariance solves and inaccurate loose-tolerance draws. A bounded resource observation confirms small operator storage but substantial repeated genotype traversal cost; it does not establish routine large-panel use.</p>
+</section>
+<section id="block-preconditioning-for-global-gaussian-boa-inference" class="level3">
+<h3 class="anchored" data-anchor-id="block-preconditioning-for-global-gaussian-boa-inference">Block preconditioning for global Gaussian BOA inference</h3>
+<p>Native gbayes provides an opt-in bounded block preconditioner for the same complete prior-whitened Gaussian precision. Supplied disjoint marker blocks reuse installed gsolve factors; cross-block terms remain in every full operator application. The diagonal default, Gibbs routes and training-centering contracts remain available. No automatic block construction or posterior approximation beyond the existing finite solve tolerance is added.</p>
+<p>Independent bounded references support means, covariance products, identical-normal draws, prediction, residual reconstruction and tagged continuation. Selected LD/ancestry cases and one 4,096-sample, 2,048-marker resource observation show benefits including setup costs; a poor extended-LD partition instead increased solve time. These observations establish neither universal speedup nor routine large-panel qualification. See component <code>gbayes/docs/boa-block-preconditioning.md</code> for the construction, evidence and costs. Earlier conditioning and partition failures remain applicable; global covariance learning and release remain unqualified.</p>
+</section>
+<section id="hierarchical-gaussian-boa-covariance-learning" class="level3">
+<h3 class="anchored" data-anchor-id="hierarchical-gaussian-boa-covariance-learning">Hierarchical Gaussian BOA covariance learning</h3>
+<p>Native gbayes provides an opt-in blocked Gaussian route with a shared inverse-Wishart SNP-effect covariance and fixed residual variance. It reuses packed known-ancestry designs, exact Gaussian conditionals, shared-response residual updates and existing diagnostics. Covariance-dependent factors are rebuilt each sweep; tagged continuation includes the covariance and RNG state. The initial interface supports one to four ancestries and supplied disjoint blocks of at most 64 effects. It has no R/YAML or global-learning interface.</p>
+<p>Independent conditional checks and bounded two-ancestry collapsed-posterior references support the implemented route. Prior sensitivity, unobserved ancestry and identical design columns remain identifiability limits. A deliberately poor LD partition failed mixing criteria. The published heavy-tailed prior is supported, with covariance MCSE marked unverified when moment existence is unestablished. Empirical variances and low R-hat do not establish identifiability. See component <code>gbayes/docs/boa-covariance-learning.md</code> for evidence and costs. This bounded capability does not establish routine large-panel qualification, empirical population validation or release; earlier failures remain recorded.</p>
+</section>
+<section id="scientific-evidence-for-gaussian-boa" class="level3">
+<h3 class="anchored" data-anchor-id="scientific-evidence-for-gaussian-boa">Scientific evidence for Gaussian BOA</h3>
+<p>A bounded controlled population study compares pooled SNP-BLUP, separate purebred predictions, breed-proportion prediction and native fixed/learned Gaussian BOA. Known ancestry and common supplied centering are retained in future-generation purebred, F2 and backcross targets. Benefits depend on effect heterogeneity and reference composition; pooled prediction is competitive when breed effects are nearly shared. Oracle supplied covariance is distinguished from learned covariance throughout.</p>
+<p>The study supports selected synthetic prediction and prior-predictive covariance calibration, while retaining poor boundary/low-variance recovery, prior sensitivity and numerous fits with inadequate Monte Carlo precision. Low R-hat and accurate prediction do not establish covariance identification. Matched-target fixed Gaussian comparisons support bounded blocked, overlapping and global routes; poor LD partitions still fail precision criteria. See component <code>gbayes/docs/boa-scientific-study.md</code> for the frozen design, complete results, costs and qualification decisions. These results establish neither published software parity nor routine large-panel or empirical-population qualification. Production algorithms, native interfaces and public release status are unchanged.</p>
+</section>
+<section id="supplied-tree-covariance-ownership" class="level3">
+<h3 class="anchored" data-anchor-id="supplied-tree-covariance-ownership">Supplied-tree covariance ownership</h3>
+<p>The optional installed <code>gmat::arg</code> target owns immutable supplied-tree resources, explicit diploid sample-node identities, branch-area covariance actions, fixed training centering and selected training/target products. It uses installed tskit C behind a private implementation and implements gsolve’s public operator contract. Existing greml covariance sums, REML/RHE and Gaussian prediction retain their statistical ownership. Core <code>gmat::gmat</code> consumers acquire no tskit dependency. This is bounded native numerical research support; genealogy inference, R/YAML integration, population prediction calibration and biobank qualification are absent. See <code>gmat/docs/arg-covariance.md</code> for the initial contract and independent evidence.</p>
+</section>
+<section id="fixed-score-environmental-moment-cache-ownership" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-score-environmental-moment-cache-ownership">Fixed-score environmental moment cache ownership</h3>
+<p>greml owns <code>GxeMomentCache</code> and its phenotype-specific <code>GxeResponseSummary</code>. They compose installed gsolve operators and checked moment solving; packed callers reuse installed gbits covariance adapters and gmat panel ordering. The generic cache adds no genotype dependency to greml and no R/YAML frontend. Its factorized environmental sketches preserve ordinary fixed-effect projection and avoid an environmental-pair cache. See the owner contract (unpublished greml contract) for resource identity, mathematics and bounded evidence. The separate native <code>sampling_covariance</code> method composes these same operators and installed gsolve probes/checked solves to propagate Gaussian sampling covariance at an explicit SPD-certified working state. Numerical trace MCSE, working-state availability and interval calibration are distinct; there is no additional genomic storage or R/YAML interface. Learned scores, association, production-scale qualification and release remain separate.</p>
+<p><a id="genome-wide-genie-compatible-inference-ownership"></a></p>
+</section>
+<section id="randomized-ge-variance-component-estimation-ownership" class="level3">
+<h3 class="anchored" data-anchor-id="randomized-ge-variance-component-estimation-ownership">Randomized G×E variance-component estimation: ownership</h3>
+<p>greml owns this capability, which implements the GENIE estimator and retains GENIE attribution. The existing native API <code>GenieMomentCache</code> is unchanged: supplied exposure-specific GxE/NxE kernels, GENIE finite Gaussian-probe moments, heritability fractions and genomic block-jackknife arithmetic. It composes existing installed gsolve operators/checked solves and gbits/gmat packed panel contracts without changing <code>GxeMomentCache</code> or adding a genotype dependency to the generic library. The owner contract (unpublished greml contract) and reference comparison (unpublished greml research report) define the full-rank SPD support domain and differences from original QR/output conventions. Annotation and exact published testing-tail parity remain incomplete. No R/YAML frontend, learned environmental score, new inference engine or release is added.</p>
+<p><a id="genie-annotation-and-numerical-parity-extension"></a></p>
+</section>
+<section id="annotation-and-numerical-compatibility" class="level3">
+<h3 class="anchored" data-anchor-id="annotation-and-numerical-compatibility">Annotation and numerical compatibility</h3>
+<p>greml’s native <code>GenieMomentCache</code> now accepts binary annotation/block operators and intersection counts, using existing gbits products and gmat identity contracts. gsolve owns the additive full-pivot Householder QR solve; greml selects it through the GENIE default reference QR option, retaining checked-SPD as an explicit choice. Statistical ownership includes overlap/deletion normalization and distinct published-result testing conventions. Contract (unpublished greml contract) and algorithmic comparison (unpublished greml research report) retain literal pinned-source quirks and provenance limits. No new storage framework, R/YAML frontend, learned-score engine or public release.</p>
+<p><a id="selected-genie-models-and-missing-data-preparation"></a></p>
+</section>
+<section id="selected-covariance-models-and-missing-data-preparation" class="level3">
+<h3 class="anchored" data-anchor-id="selected-covariance-models-and-missing-data-preparation">Selected covariance models and missing-data preparation</h3>
+<p>greml extends the existing GENIE cache with G/G+GxE/full-model selection and explicit original-row masks. Native tabular/one-marker helpers preserve the reference normalization and imputation mapping; gbits still owns decoding and packed products, gmat identities and annotations, and gsolve numerical solves. No new storage or inference engine, R/YAML frontend or dependency was introduced. See the contract (unpublished greml contract) and mathematical/software evidence (unpublished greml research report).</p>
+</section>
+<section id="randomized-ge-native-file-adapter" class="level3">
+<h3 class="anchored" data-anchor-id="randomized-ge-native-file-adapter">Randomized G×E native file adapter</h3>
+<p>greml’s existing <code>gsuite_model_driver gxe</code> application route owns keyed BED/phenotype/environment/covariate/annotation orchestration and reports; <code>GenieMomentCache</code> retains the equations and QR default. gmat supplies panel and annotation identities, gbits supplies marker decoding and direct packed covariance products, and gsolve retains projection/factorization/QR ownership. No native library ABI, R/YAML frontend or inference engine is added. The adapter contract (unpublished greml contract) defines alignment, frozen completion, blocks, budgets and output states. Existing routes remain unchanged.</p>
+</section>
+</section>
+<section id="supervised-environmental-score-learning-ownership" class="level2">
+<h2 class="anchored" data-anchor-id="supervised-environmental-score-learning-ownership">Supervised environmental-score learning ownership</h2>
+<p>greml owns the new <code>GxeMomentCache::score_objective</code> and <code>fit_score</code> native research members. They reuse its immutable factorized cache, response binding, projection and installed gsolve rank-checked moment solver. Existing gbits/gmat operators supply genotypes and identity; learning adds no operator calls or new dependencies. GENIE and other native routes are unchanged. Regularization, variant splitting, learned-score inference and new R/YAML/file adapters remain outside this bounded capability; operator preparation is not claimed to be a single physical genotype pass.</p>
+</section>
+<section id="regularized-score-and-variant-split-ownership" class="level2">
+<h2 class="anchored" data-anchor-id="regularized-score-and-variant-split-ownership">Regularized score and variant-split ownership</h2>
+<p>greml owns the source-defined spherical threshold map and split orchestration over its existing <code>GxeMomentCache</code> and gsolve moment solver. Existing gbits/gmat selection, transformation and covariance operators supply disjoint normalized marker subsets. Held-out averages and full-marker refits are separate outputs; full moments combine cached actions before cross-products, requiring no third genotype cache or new kernel calls during fitting. GENIE is unchanged. No new numerical engine, storage format, R/YAML adapter or post-learning inference is introduced, and marker splits do not certify statistical independence.</p>
+</section>
+<section id="environmental-score-uncertainty-ownership" class="level2">
+<h2 class="anchored" data-anchor-id="environmental-score-uncertainty-ownership">Environmental-score uncertainty ownership</h2>
+<p>greml owns the new labelled inference primitives over existing G×E fits, including source-style numerical delta propagation and paired refit records/ observation-group comparisons. gsolve owns Student-t complement probabilities, reusing its private Boost.Math dependency. Existing gmat/gbits contracts still own panels/operators; deletion data and baseline/preprocessing definitions are caller-supplied. GENIE and its jackknife/testing behavior remain unchanged. No new inference engine, storage scheme, R/YAML wrapper or broad qualification is introduced, and probe variation is not silently added to phenotype SEs.</p>
+</section>
+<section id="native-environmental-score-workflow-ownership" class="level2">
+<h2 class="anchored" data-anchor-id="native-environmental-score-workflow-ownership">Native environmental-score workflow ownership</h2>
+<p>greml owns <code>fit_gxe_score_inference</code>: complete observation-group score/baseline refits and paired S2 summaries over supplied ordered y/E/C and native kernel operators. It uses installed gsolve contracts, fixed-transformation row restriction and existing single/variant-split learners; caches are streamed and compact failures retained. This adds no root R interface or numerical dependency. GENIE and the previous score/covariance algorithms are preserved.</p>
+</section>
+<section id="engine-file-adapter-ownership" class="level2">
+<h2 class="anchored" data-anchor-id="engine-file-adapter-ownership">ENGINE file adapter ownership</h2>
+<p>greml’s optional model driver owns the <code>engine</code> BED/keyed-table adapter. It reuses the unchanged GENIE input/QC/completion functions, installed gmat panel identities and gbits direct covariance operators, then calls the existing native environmental-score inference workflow. Observation grouping and explicit supplied starts/baseline/scales belong to this application route; no native solver or estimator changes are introduced. GENIE’s <code>gxe</code> command, root R interfaces and separate public launcher dispatch remain unchanged.</p>
+</section>
+<section id="individual-level-rhe-in-gcorr" class="level2">
+<h2 class="anchored" data-anchor-id="individual-level-rhe-in-gcorr">Individual-level RHE in gcorr</h2>
+<p>The standalone gcorr R package owns <code>rhe()</code> input alignment, Glist orchestration, method-specific summaries and results. greml owns ordinary RHE and GENIE estimation; gsolve owns moment solves and gbits owns packed products. Estimation does not invoke prediction or REML. Source distribution links ordinary RHE from the existing bounded gbase archive and compiles only canonical greml GENIE source in gcorr. The gbase greml closure is explicit and does not follow the expanding full native core. No root gsuite import is required.</p>
+<p>The standalone package also owns the marginal summary RHE handoff. <code>gcorr_sum_rhe_trace()</code> records the target marker set, sample size and fixed design identity alongside the two-component trace. <code>gcorr_sum_rhe()</code> reconstructs the phenotype quadratics and solves the moment system in R. The genotype producer can supply a trace from a separate computation. <a href="summary-statistic-analysis.html#marginal-summary-statistic-snp-heritability">Summary-statistic workflow</a></p>
+<p>For a full PLINK panel, <code>gbase::gprep()</code> uses gmat to create or reopen same-stem <code>.ext</code> files for on-demand metadata and genotype summary reads. The recode task passes an allele catalog to gmat, which checks BIM and uses gbits to swap the packed homozygote codes for reversed markers. <code>gbase::gfilter()</code> consumes those summaries directly. The QC output is a marker selection in physical panel order. The sparse-LD task uses that selection with the mapped panel and original BED. The default sparse-LD output prefix for a single BED is its filename stem. gmat reports completed blocks to gbase for progress logging. gbase keeps LD marker metadata on disk and retains ordered rsids and LD scores in Glist. Model entry points continue to use their existing Glist or aligned inputs.</p>
+<p>Direct LD scores use <code>gbase::gprep(task = "ldscores")</code>. Ordinary values retain the existing lowercase <code>Glist$ldscores</code> per-component layout; architecture arrays and resolved settings are stored separately in <code>Glist$ldscore_models</code>.</p>
+<p>SumHer fitting uses <code>gcorr(..., method = "sumher")</code>. The default marginal/pairwise route uses stored D scores when available, retains full-reference contribution totals and returns a distinct SumHer fit class. It returns h2 per trait and rg for all trait pairs. Select <code>sumher_fitter = "standard"</code> for the previous estimator; its compatibility entry point remains unchanged.</p>
+<p>The standalone DMU and restricted four-trait LMT adapters share staged data manifests. Directive translation and data conversion are independent operations; the legacy combined DMU commands reuse the same parser and writer. Reverse LMT conversion requires explicit marker/allele metadata rather than inferring it from text dosages.</p>
+<p>MiX99 I/2022 CLIM and ASReml-SA 4.2 preparation reuse the shared classification writer and interoperability manifests through <code>classical_interop.py</code>. Directive parsing/rendering is separate from binary64 table conversion; the admitted single-trait identity profiles exclude pedigree/genomic computation and never launch third-party software.</p>
+<p>Primary terminology is <a href="ancestry-single-step-yaml.html">ancestry-specific ssSNPBLUP</a>, with <code>ANCESTRY_UNCOR</code>/<code>ANCESTRY_COR</code> and optional local ancestry proportion (LAP). BOA/LBP names remain compatibility aliases; model restrictions and defaults are unchanged.</p>
+<p>The following ancestry-specific entries retain the scope of each individual native API. Current standalone composition is described in ancestry-specific YAML/standalone (source-checkout reference: <code>boa-single-step-yaml.md</code>); R integration remains deferred.</p>
+<p>Native fixed-covariance single-step ANCESTRY_UNCOR and ANCESTRY_COR use the optional <code>greml::bed_adapter</code> ancestry marker factor with gmat/gbits packed known-phase ancestry resources and the existing one-trait conditional single-step solver. Selected exact breeding-value PEV/reliability reuse the existing numerical gates. There is no R/YAML adapter, covariance learning or large-scale qualification. See the native ancestry-specific contract (unpublished greml reference: <code>single_step_boa.md</code>).</p>
+<p>The separate native exact ancestry-specific REML route (unpublished greml reference: <code>single_step_boa_reml.md</code>) estimates diagonal (ANCESTRY_UNCOR) or full SPD (ANCESTRY_COR) breed SNP covariance and scalar residual variance while keeping pedigree scale, C0 and ancestry coding fixed. It reuses conditional single-step solves, pedigree factors and selected plug-in PEV, with explicit exact-work caps. No R/YAML, stochastic estimation, parameter standard errors or large-scale qualification is added.</p>
+<p>The native general multiple-trait ancestry-specific route (unpublished greml reference: <code>single_step_boa_multitrait.md</code>) supports fixed ANCESTRY_UNCOR within-ancestry trait blocks or full nonseparable ANCESTRY_COR ancestry-by-trait SNP covariance, with fixed base trait covariance, prepared missing- trait records, complete pedigree predictions and exact selected PEV/cross-covariance. Trait count is declared and budgeted; two/three traits are focused validation cases. Multiple-trait REML, longitudinal ancestry-specific and R/YAML interfaces are not added.</p>
+<p>The separate native exact multiple-trait ancestry-specific REML route (unpublished greml reference: <code>single_step_boa_multitrait_reml.md</code>) fits ANCESTRY_UNCOR within-ancestry trait blocks or full ANCESTRY_COR ancestry-by-trait SNP covariance and residual trait covariance, keeping K0/C0 and ancestry coding fixed. Missing traits are integrated. Exact work caps, retained pedigree factors and fitted-state selected PEV retain existing equation gates. Two/three traits are focused validation cases; no stochastic, R/YAML or longitudinal extension is added.</p>
+<p>The separate native longitudinal/random-regression ancestry-specific adapter (unpublished greml reference: <code>single_step_boa_longitudinal.md</code>) reuses general ANCESTRY_UNCOR/ANCESTRY_COR coefficient covariance and existing longitudinal basis/index contracts for irregular repeated records, complete pedigree trajectory prediction and exact selected trajectory PEV/cross-covariance. Trait and basis counts are declared; all breed, base/pedigree and residual covariances are fixed. This adds no longitudinal REML, R/YAML dispatch or large-scale qualification; earlier scalar/multiple-trait routes and their evidence are unchanged.</p>
+<p>The separate native exact longitudinal ancestry-specific REML route (unpublished greml reference: <code>single_step_boa_longitudinal_reml.md</code>) estimates ANCESTRY_UNCOR/ANCESTRY_COR ancestry-by-trait-by-basis covariance and same-occasion residual trait covariance while keeping K0/C0 and basis values fixed. Genetic coefficient width and observed residual trait width are distinct. Missing traits are integrated; fitted trajectories and selected conditional PEV reuse existing equation gates and exact-work caps. No serial residual parameter estimation, R/YAML dispatch or large-scale qualification is added.</p>
+<p>The native multiple-component ancestry-specific extension (unpublished greml reference: <code>single_step_boa_components.md</code>) supports named disjoint SNP covariance partitions plus independent-level random effects such as permanent environment. Both ANCESTRY_UNCOR and ANCESTRY_COR support fixed prediction, joint selected PEV and exact component REML, keeping K0/C0 fixed. The existing pedigree conditional and equation gates are reused. Small numerical references cover scalar-component optima and matrix-component initial states; component identifiability, large-scale qualification and R/YAML dispatch are not established by this extension.</p>
+<p>The native stochastic ancestry-specific REML option (unpublished greml reference: <code>single_step_boa_stochastic_reml.md</code>) supports ANCESTRY_UNCOR/ANCESTRY_COR with multiple SNP and independent-level random components, reusing common Rademacher probes, existing solves and fixed K0/C0. Moment/score Monte Carlo standard errors and one independent frozen-state probe-bank check control acceptance. Both original/transformed equation gates and total solve caps remain in force. Exact remains the default; no stochastic likelihood, R/YAML or large-scale/scientific qualification is added.</p>
+<p>The experimental ancestry-specific YAML/standalone adapter (source-checkout reference: <code>boa-single-step-yaml.md</code>) now exposes ANCESTRY_UNCOR/ANCESTRY_COR fixed prediction, exact selected contrast PEV, exact and stochastic REML through the existing licensed model driver. It reuses prepared sparse trait/ basis records, packed phased alleles and explicit ancestry identities/frequencies. Named SNP partitions and independent-level random components retain fixed K0/C0; labelled diagnostics include score/moment MCSE and independent stochastic validation. The earlier native-only scope statements describe those individual implementations; this adapter adds their standalone composition. R remains deferred. Ordinary pedigree and independent occasion residuals only; no new scale or scientific qualification is implied.</p>
+<p>The explicit partial-pedigree ancestry-specific option (source-checkout reference: <code>boa-partial-pedigree.md</code>) supports native and YAML/standalone fixed-covariance ANCESTRY_UNCOR using ancestry-specific partial relationships, separate fixed base channel covariances and exact selected total PEV. Active breed supports have exact zero incidence outside their support; conditional sparse factors and packed SNP products avoid dense P/G/H construction. Two-breed scalar and three-breed two-trait dense references define the initial numerical scope. Current partial REML, COR and LAP coverage is described below; R fitting remains deferred; deterministic active innovations and unassigned missing-parent breeds are rejected.</p>
+<p>Optional fixed reference-ancestry LAP (source-checkout reference: <code>boa-reference-lbp.md</code>) now composes a correlated non-reference contrast/channel covariance with partial-pedigree ANCESTRY_UNCOR or ANCESTRY_COR through YAML/standalone. It combines pedigree LAP contrasts before total-LAP single-step conditioning, uses packed ancestry products and retained nonseparable sparse factors, and includes LAP in selected total/joint PEV. Two-/three-breed numerical references include transformed-reference equivalence and exact purebred/F1 zeros. Breed/LAP-specific selected PEV and final diagnostics are described in the completed model coverage (source-checkout reference: <code>boa-model-coverage.md</code>). R fitting remains deferred. Earlier partial-pedigree-only scope statements describe that initial implementation, not the optional LAP composition.</p>
+<p>Exact partial-pedigree ancestry-specific REML with reference-ancestry LAP (source-checkout reference: <code>boa-partial-reml.md</code>) is available through YAML/standalone. It estimates selected within-ancestry SNP, LAP, independent random and residual covariance blocks while keeping K_b/C0 fixed. Analytic scores include covariance-dependent LAP pedigree conditioning; L-BFGS acceptance requires fresh scores and prediction equation gates. The first route bounds observation-space likelihood and solver dimensions; selected PEV is conditional on fitted covariances. R fitting remains deferred; partial COR and component PEV (source-checkout reference: <code>boa-model-coverage.md</code>) are available. See the linked guide for work accounting and qualification limits.</p>
+<p>Stochastic partial-pedigree ancestry-specific/LAP REML (source-checkout reference: <code>boa-partial-stochastic-reml.md</code>) uses checked SNP-coordinate projections, full analytic LAP conditional derivatives, Monte Carlo score errors and a frozen independent validation bank. Average-information updates use score merit, not an approximate likelihood objective. Fixed K_b/C0, existing equation gates and covariance-conditional selected PEV are preserved. Exact remains the default; stochastic likelihood, R fitting and broad large-scale/scientific qualification are not added.</p>
+<p>Partial-pedigree ancestry-specific model coverage (source-checkout reference: <code>boa-model-coverage.md</code>) now includes ANCESTRY_COR, breed/LAP-specific selected PEV and final numerical identifiability diagnostics in YAML/standalone. R fitting remains deferred; this supersedes earlier partial-COR/component-PEV exclusions above.</p>
+<p>Structured ancestry-specific simulation (source-checkout reference: <code>boa-simulation.md</code>) uses gsim phased inheritance and frozen ancestry/channel SNP and LAP truth, with correlated records and YAML/standalone fitting. The bounded pilot is a robustness example, not fitted-model covariance calibration.</p>
+<p>Partial-pedigree ancestry-specific explicit worker controls (source-checkout reference: <code>boa-model-coverage.md#explicit-worker-controls</code>) reuse gsolve’s existing ssSNPBLUP PCG vector worker engine for marker ranges and non-OpenMP independent-RHS PEV execution. PEV workers own independent factors; all new controls default to one and keep the existing equation gates. R fitting and clean HPC-bundle qualification remain deferred.</p>
+<p>Partial-pedigree ancestry-specific retains checked solve contexts and shares immutable geometry (source-checkout reference: <code>boa-execution-reuse.md</code>) across covariance updates and PEV workers. The optional <code>qnn_data</code> route reuses the ssSNPBLUP marker-column metric and gsolve fixed/coarse corrections. Mutable factors and buffers follow the existing exclusive-context policy; statistical models and defaults stay unchanged. Budgeted resident/packed ancestry products are shared with LAP. Operator buffers and final coordinate reconstruction are retained within each worker; both equation gates remain active. ancestry-specific HPC validation defaults to breeding values with supplied covariance; REML and PEV evaluation are explicit separate campaigns.</p>
+<p>Partial-pedigree ancestry-specific explicit worker controls (source-checkout reference: <code>boa-model-coverage.md#explicit-worker-controls</code>) reuse gsolve’s existing ssSNPBLUP PCG vector worker engine for marker ranges and non-OpenMP independent-RHS PEV execution. PEV workers own independent factors; all new controls default to one and keep the existing equation gates. R fitting and clean HPC-bundle qualification remain deferred.</p>
+<p>Regional gmap controls use short names without underscores: for example, <code>ld$threshold</code>, <code>qc$neighbors</code>, <code>cs$reporting</code>, and <code>control$multi$maxiter</code>. The resolved public controls are in <code>fit$settings</code>; native diagnostic and control records keep their native field names. Previous grouped names are rejected.</p>
+<p>Optional regional neighbor-sign/SLALOM QC and credible-set reporting screens are available for multi-effect, BayesC and BayesR. QC and conditional screening currently require one study and fixed residual variance. Marker QC precedes fitting; reporting uses original LD on retained markers and records selected candidate indices without discarding native results. Chain disagreement remains warning-only for Bayesian fits; numerical failures remain ineligible. ## Saved posterior contract and mapping adapters</p>
+<p><code>gbayes::fit_contract()</code> provides a checked description of common <code>bayes/sbayes/mbayes/msbayes</code> results: labelled axes and study maps, actual method/algorithm, effect units, saved coding, sampling assumptions, probability definitions and capture availability. It describes existing fitted coordinates; it neither changes effects nor infers missing training coding for summaries.</p>
+<p><code>gmap::gmap_from_fit()</code> consumes this public contract for saved MCMC BayesC/BayesR posteriors. Individual inputs retain the existing <code>gmap_bed()</code> identity checks. Summary inputs bind to their fitted LD resource paths/checksums and counted alleles. Native gmap marginal grouping interprets the saved trait PIPs without refitting. Missing, incomplete or ambiguous per-trait LD has an explicit set status. Existing gbayes partition capture supplies joint regional events only for exactly matching disjoint groups; marker sharing is not reconstructed from marginal PIPs. Numerical fitting remains in gbayes, interpretation in gmap and score application in gscore. Native gmap fitting routes retain their existing independence from the gbayes R package; the saved common-fit adapter requires it.</p>
+</section>
+<section id="common-multivariate-ibss-fitting" class="level2">
+<h2 class="anchored" data-anchor-id="common-multivariate-ibss-fitting">Common multivariate IBSS fitting</h2>
+<p><code>msbayes(method="mvsusie", algorithm="ibss")</code> and <code>msbayes(method="multisusie", algorithm="ibss")</code> expose the existing native gbayes engines through the common result boundary. Thin Rcpp conversions reuse gbayes’s checked LD cache and public native fitters. There is no gmap R runtime dependency or duplicated inference loop. gbase owns bounded full-LD preparation; temporary resources are labelled and released after fitting.</p>
+<p>The shared-LD mvSuSiE route keeps standardized summary units and trait activity PIPs. The independent-study MultiSuSiE route keeps checked OLS coordinates and union assignment PIPs. Its per-trait PIPs remain unavailable. Typed components, assignment matrices, moments, objective histories and convergence/learning diagnostics pass through bayesfit and <code>fit_contract()</code>. IBSS has no MCMC chains, burn-in or exact continuation. Regional sets and sharing interpretation remain with gmap. The saved-fit adapter accepts MCMC C/R and full-domain IBSS results. For IBSS it checks the supplied LD against saved resource checksums and reuses the direct gmap component-set helpers. Existing regional LD preparation can reconstruct temporary fitted resources from the supplied Glist; the resulting checksums must match. No sampler or IBSS update is run by the adapter.</p>
+<section id="source-adapters-for-exact-bayesian-residual-learning" class="level3">
+<h3 class="anchored" data-anchor-id="source-adapters-for-exact-bayesian-residual-learning">Source adapters for exact Bayesian residual learning</h3>
+<p>Pending batch gbayes 0.1.16 exposes existing native informed scalar and independent-provider residual variance learning through BayesC MCMC in bayes/sbayes and joint BayesC/BayesR MCMC in msbayes. The R layer checks normalization/labels and the Rcpp layer dispatches to native gbayes; numerical updates remain owned there. Genuine terminal effects are formatted separately from restart states, which the provider engine does not support. The source adapters/tests/docs await the batch build and runtime checks. See the <a href="gbayes-design.html#exact-in-sample-residual-learning">exact residual contract</a>.</p>
+</section>
+<section id="source-population-shrinkage-adapters" class="level3">
+<h3 class="anchored" data-anchor-id="source-population-shrinkage-adapters">Source population-shrinkage adapters</h3>
+<p>Pending gbayes 0.1.16 reuses native fit_population_shrinkage and fit_panther_reference behind msbayes continuous_shrinkage/mcmc. R owns population, marker/reference and hierarchy admission; the Rcpp bridge owns serial chain orchestration and result transport, reusing existing diagnostic formatters. Native gbayes retains every statistical transition and dense-block reservation. The common contract identifies population effect axes and one phenotype; continuous priors do not create spike PIPs. Source tests/docs are written, with build/runtime validation deferred. See the <a href="gbayes-design.html#population-continuous-shrinkage">population contract</a>.</p>
+</section>
+<section id="source-scalar-summary-ibss-adapter" class="level3">
+<h3 class="anchored" data-anchor-id="source-scalar-summary-ibss-adapter">Source scalar summary IBSS adapter</h3>
+<p>Pending gbayes 0.1.16 exposes native fit_multi_effect through sbayes multi_effect/ibss. Raw OLS preparation reuses exported gmap_stat; prepared cross-products avoid any mandatory gmap dependency. The bridge composes public gsolve eigensystem and gbayes factor/response APIs, matching gmap full-rank binding without linking to private gmap headers or moving inference ownership. The common contract preserves OLS units and conditional assignment meanings. Builds/runtime validation are deferred; see the <a href="gbayes-design.html#scalar-summary-ibss">scalar IBSS contract</a>.</p>
+</section>
+<section id="source-weighted-elastic-net-adapter" class="level3">
+<h3 class="anchored" data-anchor-id="source-weighted-elastic-net-adapter">Source weighted elastic-net adapter</h3>
+<p>Pending gbayes 0.1.16 adds scalar and joint packed marker L1/L2 multipliers through bayes/mbayes elastic_net/coordinate_descent. R validates labelled weights and owns the common handoff; Rcpp converts empirical-SD penalties to the native HWE sum-scale and reuses public prepare_individual_bed plus fit_l1_quadratic. Native gbayes retains all coordinate/residual/KKT optimization. The joint bridge calls additive native fit_individual_weighted_covariance_elastic_net, reusing the packed multivariate preparer and covariance operator with marker scales on full precision blocks. Native signatures/result layouts are preserved; the new symbol requires a native rebuild before the R package at the batch checkpoint. No dense genotype/ Gram or sibling private-code dependency is added. Builds/runtime acceptance is deferred; see the <a href="gbayes-design.html#weighted-scalar-elastic-net-penalties">weighted penalty contract</a>.</p>
+<p>The source scalar sbayes weighted adapter reuses checked marginal-summary alignment/conversion and public native disk_ld_cross_products, prepare_summary_gaussian/common_n and fit_l1_quadratic. It needs no further native source/API changes. The Rcpp layer only binds penalties/controls and normalizes diagnostics; no coordinate optimizer or dense LD is copied. Effects retain standardized summary units with no training coding/intercept. Supplied PSD reference LD is an assumption, not certified or repaired by this adapter. Numerical tests/builds remain deferred to the same batch checkpoint.</p>
+<p>The joint summary weighted entry now reuses public multivariate preparation and an additive native fit_summary_weighted_covariance_elastic_net binding. The native Coupled operator accepts optional shared likelihood precision; existing CrossProducts residuals and fit_l1_quadratic retain all optimization. Independent losses normalize each provider by its own N/residual scale; shared-LD uses common N and fixed sampling precision. Penalty K remains separate. The full-panel, one-provider-per-trait route preserves saved provider maps in fit_contract. No dense global LD or solver is moved into Rcpp. Native signatures/result layouts remain compatible; the new summary symbol requires the deferred native rebuild.</p>
+</section>
+<section id="source-prepared-design-gaussian-and-penalty-adapters" class="level3">
+<h3 class="anchored" data-anchor-id="source-prepared-design-gaussian-and-penalty-adapters">Source prepared-design Gaussian and penalty adapters</h3>
+<p>Pending gbayes 0.1.16 admits scalar bayes X and exact blr inputs for existing marker_gaussian/pcg and elastic_net/coordinate_descent. R owns labelled sample/ feature preparation, bounded dense crossprod and existing full Gram validation. Rcpp constructs public native dense_cross_products and calls the existing marker Gaussian mean bridge or fit_l1_quadratic, including fixed means/weights. No numerical optimizer or new native owner API is introduced.</p>
+<p>Already prepared X retains supplied feature coordinates; only the response is centered. Prediction requires prepared target features with identity coding. Exact blr retains supplied coding and never reconstructs genotypes or GWAS scales. The common contract explicitly labels these feature units, including the scalar blr companion, without adding PIPs/mapping. Dense preparation is bounded and budgeted before Gram/eigensystem work. Sparse/streamed, nuisance-covariate and joint generic adapters remain separate. Build/runtime acceptance is deferred; see the <a href="gbayes-design.html#prepared-design-gaussian-and-elastic-net">prepared-design contract</a>.</p>
+</section>
+<section id="source-streamed-mixture-and-candidate-adapters" class="level3">
+<h3 class="anchored" data-anchor-id="source-streamed-mixture-and-candidate-adapters">Source streamed mixture and candidate adapters</h3>
+<p>Pending 0.1.16 adds scalar bayes normal_mixture/vbayes and a streamed X route for laplace_gaussian/vbayes. A labelled matrix or synchronous column-reader descriptor implements the public gsolve RidgeDesignSource interface. The Rcpp adapter only validates/copies columns and binds fixed priors/options; native fit_variational_prediction owns QR projection, chunk products, conditional moments, objective audits and candidate retirement. No solver, prior formula, storage format or native owner API is added.</p>
+<p>Input component variances are preserved by compensating the native mixture normalization in total prior variance. Fixed covariates include an explicit intercept and are separate from feature priors. Candidate batches return named ordinary bayesfit entries in bayesfit_batch, with shared execution diagnostics; they are not traits or selection decisions. The native memory planner runs before reads after reserving bridge/output/chunk/history space. Sources/caller storage remain outside the numeric bound. No whole-panel Gram is formed. Saved results omit reader closures and handles; prediction takes supplied target features/fixed covariates. Compile/reference checks remain deferred. See the <a href="gbayes-design.html#streamed-and-batched-mixture-prediction">streamed contract</a>.</p>
+<p>Scalar Gaussian co-data is also source-ready in pending gbayes 0.1.16 through bayes marker_gaussian/gaussian with prior$coData. R owns labelled design/coding validation and the common saved-result contract; installed native gbayes owns one-group-set moments, hypershrinkage, optional bounded known-noise ML and exact Gaussian fitting/prediction. Sparse Matrix input uses the installed CSC operator; no solver or sibling source is copied. Numeric bounds, zero-mean/no-intercept semantics and absent posterior uncertainty are explicit. Builds/runtime checks remain deferred; see the <a href="gbayes-design.html#scalar-gaussian-co-data-with-frozen-design-coding">design</a>.</p>
+<p>The pending scalar co-data adapter now also uses native fit_gaussian_co_data_multi for named annotation sets, within-set group learning, shared global variance selection and native set-weight inference. The same marker_gaussian/gaussian family, effect units, frozen coding and prediction contract apply. Native NNLS remains owned by gsolve through gbayes; R does not implement a weight solver. See the <a href="gbayes-design.html#multiple-annotation-group-sets">multiple-set contract</a>. Source tests/docs are prepared; build/runtime qualification remains pending.</p>
+<p>Pending co-data source adapters now forward saved feature-group splits to native one-/multiple-set path construction and hyper-ridge tuning. The selector remains marker_gaussian/gaussian, with hyperLambda=0 and explicit split membership. R owns label/partition validation and the saved contract; native gbayes/gsolve own equations, paths and search. No patient-fold selector or numerical engine is added to R. See the <a href="gbayes-design.html#saved-feature-group-split-tuning">contract</a>. Builds and numerical execution remain deferred.</p>
+<p>Scalar co-data source now forwards native joint_noise_ml for a one-time shared residual/global variance profile before group/tuning/set-weight stages. Native gbayes retains estimation, identification and operation accounting; R validates explicit ratio bounds, rejects ignored fixed-variance inputs and saves actual variance units/stage through the common descriptor. No numerical fitter or joint-trait interface is added. See the <a href="gbayes-design.html#residual-variance-learning-in-scalar-co-data">contract</a>. Compilation and numerical acceptance remain pending.</p>
+<p>Supplied-fold co-data initialization is now source-ready through gscore 0.1.2 co_data_cv and gbayes 0.1.16 co_data_cv_statistics/bayes. gscore owns the independent selection rule, profile verification and refit orchestration; gbayes retains all numerical fold/variance/annotation fitting. The explicit optional R workflow dependency uses public interfaces, without root imports or copied sibling code. Saved provenance distinguishes initializer tuning from final-model/outer validation and the final conditional fixed-pair fit. See the <a href="gbayes-design.html#supplied-fold-co-data-initialization-with-gscore-selection">contract</a>. Build/runtime qualification is pending.</p>
+<p>YAML model discovery is shared by the standalone and developer launchers through <code>model_capabilities.py</code>. The strict <code>Model</code> validator remains authoritative; <code>describe</code> reports effective inference/output contracts after validation. The capability inventory is included in source and binary frontend installations, and distinguishes existing Gaussian YAML routes from missing Bayesian dispatch and absent threshold animal models. See <a href="standalone-models.html#discover-supported-yaml-models">standalone models</a>.</p>
+<p>The optional evaluation bundle builds gsim as a separate owned application. Its new R and standalone adapters call one native workflow using the existing identity-keyed RNG, meiosis and packed-storage implementations; legacy R entry points remain unchanged. The existing native-cache and binary installer gain an optional gsim/case payload. Cases remain in gsuite; no simulation algorithms are vendored into the fitting frontend. See the smoke workflow in <code>benchmarks/single_step_scaling/evaluation-bundle.md</code>.</p>
+<p>Routine YAML execution/output defaults are resolved once by <code>Model</code>, after relationship/effect validation and before existing native lowering. <code>describe</code> records inferred choices in <code>defaulted_settings</code>; validate, prepare and run use the same resolution. Explicit controls override one shared set of defaults. No solver, simulation algorithm or acceptance gate is implemented in this layer.</p>
+<p>Windows runtime packaging also carries the existing <code>models/</code> catalogue and fixtures directly from the paired Linux source archive. The shared <code>cases/</code> catalogue owns linked simulation/fitting recipes and documents where the standalone generator does not express a model’s generating process. The full model catalogue is not treated as a Cartesian product with simulation controls.</p>
+<p>For a supplied sparse relationship precision, <code>gs_relationship_matrix()</code> can forward complete exact covariance diagonal/log-determinant metadata with explicit caller SPD certification to greml’s existing scalable constructor. Default calls keep bounded dense verification unchanged. The caller must derive the metadata from the same covariance/precision pair, retain its numerical checks and provenance, and satisfy resource limits. This adds an R bridge, not an estimator or numerical algorithm.</p>
+
+
+</section>
+</section>
+
+<div class="dp-page-footer"><a href="../documentation.html">Explore the documentation</a><a href="../ai-assistant.html">Work with the AI assistant</a></div></main><aside class="dp-toc" aria-label="On this page"><strong>On this page</strong><a href="#native-capabilities-and-r-availability">Native capabilities and R availability</a><a href="#shared-genomic-resources">Shared genomic resources</a><a href="#analysis-flow">Analysis flow</a><a href="#mixed-models-and-numerical-methods">Mixed models and numerical methods</a><a href="#dependency-rules">Dependency rules</a><a href="#direct-regression-summaries">Direct regression summaries</a><a href="#supervised-environmental-score-learning-ownership">Supervised environmental-score learning ownership</a><a href="#regularized-score-and-variant-split-ownership">Regularized score and variant-split ownership</a><a href="#environmental-score-uncertainty-ownership">Environmental-score uncertainty ownership</a><a href="#native-environmental-score-workflow-ownership">Native environmental-score workflow ownership</a></aside></div><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/psoerensen\.github\.io\/gtools\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined;
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              }
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            }
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script src="../website/documentation.js" defer></script></body></html>

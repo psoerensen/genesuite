@@ -1,0 +1,60 @@
+name: Publish GeneSuite website
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'site-inventory.json', 'tools/**', 'tests/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: genesuite-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Test website rebasing
+        run: python3 -m unittest discover -s tests
+      - name: Validate reviewed snapshot and links
+        run: python3 tools/validation/check_site.py site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Wait for artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request
+          url = f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}/artifacts"
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json'}
+          for attempt in range(12):
+              with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as response:
+                  artifacts = json.load(response)['artifacts']
+              matches = [a for a in artifacts if a['name'] == os.environ['ARTIFACT_NAME'] and not a['expired']]
+              if len(matches) == 1:
+                  print('Pages artifact is visible to the deployment API.')
+                  break
+              time.sleep(5)
+          else:
+              raise SystemExit('Pages artifact metadata is not available; retry this workflow.')
+          PY
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}

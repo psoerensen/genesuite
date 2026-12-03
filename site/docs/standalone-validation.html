@@ -1,0 +1,797 @@
+<!doctype html><html lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Recorded acceptance, computational-route comparisons and limits of GenomeDK standalone validation.">
+
+<title>GenomeDK standalone validation – GeneSuite</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  vertical-align: middle;
+}
+</style>
+
+
+
+
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+
+
+
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b1fe137b0bd05fc9eb8c1a3acc54f640.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../website/styles.css">
+<link rel="stylesheet" href="../website/documentation.css"></head><body class="docs-layout" data-gsuite-layout="1"><header class="dp-header"><div class="dp-header-inner"><a class="dp-brand" href="../index.html"><svg viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 1C4 15 22 19 22 33M22 1C22 15 4 19 4 33M6 7H20M8 12H18M8 22H18M6 27H20"/></svg>GeneSuite</a><nav class="dp-topnav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../standalone.html">Standalone application</a><a href="../r-packages.html">R packages</a><a href="../documentation.html" aria-current="page">Documentation</a><a href="../ai-assistant.html">AI assistant &amp; Help</a></nav><div class="dp-search"><label class="dp-sr" for="dp-search">Search documentation</label><input id="dp-search" type="search" placeholder="Search documentation…" autocomplete="off" data-search-index="../search.json" data-site-root="../"><div class="dp-search-results" aria-live="polite" hidden></div></div></div></header><div id="quarto-content" class="dp-layout"><aside class="dp-side"><details class="dp-browse" open><summary>Browse documentation</summary><a class="dp-side-home" href="../documentation.html">Documentation overview</a><details class="dp-group"><summary>Standalone application</summary><a href="../standalone.html">Start here</a><a href="standalone-installation.html">Access and installation</a><a href="standalone.html">First analysis</a><a href="evaluation-models.html">Choose a model</a><a href="standalone-models.html">Inputs and model recipes</a><a href="standalone-results.html">Results and diagnostics</a><a href="model-yaml-proposal.html">YAML reference</a></details><details class="dp-group"><summary>R packages</summary><a href="../r-packages.html">Start here</a><a href="../downloads.html">Install packages</a><a href="package-tutorials/gbase.html">Data and LD (gbase)</a><a href="package-tutorials/glma.html">Association (glma)</a><a href="package-tutorials/gbayes.html">Bayesian regression (gbayes)</a><a href="package-tutorials/gcorr.html">Genetic correlation (gcorr)</a><a href="package-tutorials/gmap.html">Fine-mapping (gmap)</a><a href="package-tutorials/gscore.html">Scoring (gscore)</a><a href="package-tutorials/gsea.html">Genes and pathways (gsea)</a></details><details class="dp-group"><summary>Learn through examples</summary><a href="../tutorials.html">All tutorials</a><a href="package-tutorials/overview.html">Shared tutorial dataset</a><a href="glma-workflow.html">Association analysis</a><a href="summary-statistic-workflow.html">Summary-statistic analysis</a></details><details class="dp-group"><summary>Understand the methods</summary><a href="teaching/mixed-model-user-reference.html">Theory overview</a><a href="teaching/mixed-model-foundations.html">Mixed-model refresher</a><a href="teaching/prediction-and-uncertainty.html">Prediction and uncertainty</a><a href="teaching/variance-component-inference.html">Variance estimation</a><a href="teaching/genomic-models.html">Genomic models</a><a href="teaching/references.html">Bibliography</a></details><details class="dp-group" open><summary>Check the evidence</summary><a href="../qualifications.html">Validation overview</a><a href="../benchmarks.html">Benchmarks</a><a href="standalone-validation.html" aria-current="page">Standalone validation</a><a href="status.html">Current limits</a></details><details class="dp-group"><summary>Technical reference</summary><a href="../reference.html">Reference overview</a><a href="../guides.html">Method and preparation guides</a><a href="model-catalog.html">Model catalogue</a><a href="methods.html#capability-overview">R capabilities</a><a href="architecture.html">Architecture</a><a href="README.html">Complete index</a></details><details class="dp-group"><summary>AI assistant &amp; Help</summary><a href="../ai-assistant.html">The GeneSuite vision</a><a href="analysis-with-an-assistant.html">Analysis with an assistant</a><a href="model-development-with-an-assistant.html">Development with an assistant</a></details><div class="dp-side-footer"><a href="../help.html">Help and requests</a></div></details></aside><main class="content dp-main" id="quarto-document-content"><div class="dp-crumbs"><a href="../documentation.html">Documentation</a> / Check the evidence</div>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../qualifications.html">Software validation</a></li><li class="breadcrumb-item"><a href="standalone-validation.html">Standalone GenomeDK installation</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">GenomeDK standalone validation</h1>
+</div>
+
+<div>
+  <div class="description">
+    Recorded acceptance, computational-route comparisons and limits of GenomeDK standalone validation.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+
+
+
+  </div>
+
+
+
+</header>
+
+
+<section id="accepted-model-and-spatial-reml-validation" class="level2">
+<h2 class="anchored" data-anchor-id="accepted-model-and-spatial-reml-validation">Accepted model and spatial REML validation</h2>
+<p>On 25 October 2026, the operator supplied the completed GenomeDK validation receipts and summaries for source bundle <code>gsuite-yaml-genomedk-20261025-v32</code>. All 33 campaign commands exited with code zero. The task receipt and all five delegated validation receipts were accepted.</p>
+<p>The campaign passed 98 small reference tests without failures, errors or skipped reference tests, plus 41 selected model examples and the separate truth-evaluation check. Dedicated references covered observation precision and known measurement-error covariance, spatial residuals, selected prediction contrasts, additional packed REML covariance blocks, dominance and GCA/SCA. It also accepted 14 fixture-model checks, six ordinary sparse-backend comparisons and six many-herd-year coarse-correction models. The fixture family includes two small, 256-record REML checks; these are not 50K REML estimates.</p>
+<section id="spatial-reml-convergence" class="level3">
+<h3 class="anchored" data-anchor-id="spatial-reml-convergence">Spatial REML convergence</h3>
+<p>The original CHOLMOD spatial fit converged in 14 iterations. Restarting from the previously stalled Linux parameters converged in one iteration. An independent reconstruction from the archived inputs and fitted parameters confirmed free transformed score norms of <code>9.47e-7</code> and <code>7.74e-7</code>, respectively, below the unchanged <code>1e-6</code> convergence tolerance. The original-equation residual for the first fit was <code>7.00e-14</code>, below its <code>4.73e-8</code> acceptance threshold.</p>
+<p>PARDISO fits with and without a constant 1,000-unit phenotype shift both converged in 14 iterations and passed the same independent score check. Across these four REML fits, the largest absolute coefficient difference from the dense reference was <code>4.49e-11</code>, and the largest restricted-likelihood difference was <code>1.14e-13</code>. The fit’s likelihood was approximately <code>-281.111804216762</code>. Prediction and original-equation residual gates passed. Each validation case now retains its own diagnostics, so subsequent test setup cannot erase a failed fit.</p>
+</section>
+<section id="backend-and-fixed-effect-checks" class="level3">
+<h3 class="anchored" data-anchor-id="backend-and-fixed-effect-checks">Backend and fixed-effect checks</h3>
+<p>The ordinary backend comparison retained eight marker-product threads:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pedigree route</th>
+<th>Sparse backend / threads</th>
+<th style="text-align: right;">Native evaluation, s</th>
+<th style="text-align: right;">Total fit, s</th>
+<th style="text-align: right;">Native peak RSS, MiB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ancestral sweeps</td>
+<td>CHOLMOD / 1</td>
+<td style="text-align: right;">21.18</td>
+<td style="text-align: right;">26.90</td>
+<td style="text-align: right;">372.7</td>
+</tr>
+<tr class="even">
+<td>Ancestral sweeps</td>
+<td>PARDISO / 1</td>
+<td style="text-align: right;">22.33</td>
+<td style="text-align: right;">28.13</td>
+<td style="text-align: right;">319.8</td>
+</tr>
+<tr class="odd">
+<td>Ancestral sweeps</td>
+<td>PARDISO / 8</td>
+<td style="text-align: right;">22.89</td>
+<td style="text-align: right;">28.64</td>
+<td style="text-align: right;">323.4</td>
+</tr>
+<tr class="even">
+<td>Full Qnn</td>
+<td>CHOLMOD / 1</td>
+<td style="text-align: right;">33.31</td>
+<td style="text-align: right;">39.11</td>
+<td style="text-align: right;">2016.9</td>
+</tr>
+<tr class="odd">
+<td>Full Qnn</td>
+<td>PARDISO / 1</td>
+<td style="text-align: right;">40.49</td>
+<td style="text-align: right;">46.33</td>
+<td style="text-align: right;">480.1</td>
+</tr>
+<tr class="even">
+<td>Full Qnn</td>
+<td>PARDISO / 8</td>
+<td style="text-align: right;">29.65</td>
+<td style="text-align: right;">35.28</td>
+<td style="text-align: right;">519.0</td>
+</tr>
+</tbody>
+</table>
+<p>All ordinary backend/factorization comparisons passed; their largest reported coefficient or prediction difference was <code>5.08e-10</code>. All six coarse models retained 6,000 fixed coefficients and converged in 171 PCG iterations. Their largest comparison difference was <code>1.10e-9</code>, within the unchanged absolute and relative <code>1e-7</code> gates. The 14-model fixture family’s comparisons also passed, including equivalent wide/long inputs, weighted incidence, pedigree-base models, sparse/dense relationships and the small analytic REML reference.</p>
+<p>These are single observations per configuration. Native peak RSS excludes the Python frontend; native evaluation time excludes frontend preparation, whereas total fit includes it. Small timing differences do not establish a general backend ranking. The evidence qualifies these source/model/backend combinations on the supplied fixtures; it does not establish industrial throughput, variance-component recovery, broader PEV precision or live DMU agreement. It does not requalify the historical shared binary installations below or a new binary installer. The existing build, validation and distribution commands are unchanged.</p>
+</section>
+</section>
+<section id="accepted-shared-v25-installation" class="level2">
+<h2 class="anchored" data-anchor-id="accepted-shared-v25-installation">Accepted shared v25 installation</h2>
+<p>On 18 October 2026, the operator reported successful production of the v25 <code>gsuite</code> binary archive and validation of an independent fresh installation. The shared project installation subsequently completed successfully, including project-group permission checks and a model run with an empty home and no inherited Conda or library environment. That run also accepted the supplied truth comparison for six individuals.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Recorded value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Source bundle</td>
+<td><code>gsuite-yaml-genomedk-20261018-v25</code></td>
+</tr>
+<tr class="even">
+<td>Binary archive</td>
+<td><code>gsuite-genomedk-20261018-184901-828bc5bb.tar.gz</code></td>
+</tr>
+<tr class="odd">
+<td>Archive SHA-256</td>
+<td><code>e04e54b4151fe7e410d42eab45699481f1eccd4f311eb1b0b47ac21bbd3aa889</code></td>
+</tr>
+<tr class="even">
+<td>Standalone command</td>
+<td><code>gsuite</code></td>
+</tr>
+<tr class="odd">
+<td>Native model driver</td>
+<td><code>gsuite_model_driver</code></td>
+</tr>
+<tr class="even">
+<td>Shared prefix relative to the project root</td>
+<td><code>software/gsuite-v25</code></td>
+</tr>
+<tr class="odd">
+<td>Shared-install report directory relative to the project root</td>
+<td><code>results/gsuite-v25-shared-install-20261018-194014-e5a92909/</code></td>
+</tr>
+<tr class="even">
+<td>Shared-install scope</td>
+<td>Installer checks, project-group permissions and a clean-environment model/truth smoke test</td>
+</tr>
+</tbody>
+</table>
+<p>This acceptance is based on the operator-supplied terminal output. It supports using the shared command without access to the maintainer’s personal Conda environment. A separate collaborator account has not yet been tested. The detailed receipts remain on GenomeDK; no per-case timings or numerical values are inferred from the final success messages.</p>
+<p>The report directory retains <code>task.json</code>, collected installer receipts and the clean-environment smoke results. The shared prefix retains <code>installation.json</code> and <code>shared-installation.json</code>. These records remain the evidence for the original installed v25 binary; later source fixes do not alter that history.</p>
+</section>
+<section id="source-bundle-checks-recorded-after-the-shared-installation" class="level2">
+<h2 class="anchored" data-anchor-id="source-bundle-checks-recorded-after-the-shared-installation">Source-bundle checks recorded after the shared installation</h2>
+<p>The subsequently exported <code>gsuite-yaml-genomedk-20261018-v26</code> source bundle incorporated the OpenMP affinity correction behind the existing build, validation and distribution commands. It retains the same native sources and audited 20-model fixture as v25. The source archive and its entry points were checked locally. At the time of this record, its Linux build, fixture campaign and new binary installation had not yet been reported from GenomeDK.</p>
+<p>The <a href="standalone-installation.html#build-validate-and-distribute">standalone guide</a> documents the three commands. The build reuses compatible native cache entries. Validation collects exact references, truth scoring and all 20 fixture models. Binary production validates both the producer installation and a fresh installation from the delivered archive. Normal validation and both new installer checks require OpenMP warning #182 to be absent from their command and nested native logs. No separate repair helper is part of this workflow.</p>
+<p>The shared installation remains available to collaborators while another release undergoes its own validation. Neither the historical acceptance below nor the shared v25 success qualifies a different archive or another host.</p>
+</section>
+<section id="scalable-fixed-effect-and-coarse-correction-checks" class="level2">
+<h2 class="anchored" data-anchor-id="scalable-fixed-effect-and-coarse-correction-checks">Scalable fixed-effect and coarse-correction checks</h2>
+<p>The source bundle prepared on 24 October 2026 adds sparse fixed-design certification and a sparse fixed-effect correction with a bounded global aggregate space. A local two-trait reference with 2,200 fixed coefficients, correlated residuals and missing observations agreed with independent fixed-effect absorption and a small random-effect Schur solve: maximum coefficient difference was <code>1.88e-10</code>. Both prediction and original-equation residual gates passed. Focused native and backend/thread tests also passed; these small checks do not establish industrial performance.</p>
+<p>The new <code>coarse-plan.json</code> campaign retains the existing 50K fixture and adds 1,500 illustrative herd-year levels (6,000 fixed coefficients). It compares full and ancestral factors, CHOLMOD at one sparse thread, and PARDISO at one/eight sparse threads, with Qnn reuse and eight marker threads throughout. Its checker requires the new correction to be active with all fixed coefficients retained, residual acceptance and coefficient/prediction agreement.</p>
+<p>On 24 October 2026, the operator reported an accepted GenomeDK coarse campaign and supplied its timing summary and numerical-agreement receipt. This run used the CHOLMOD compensated residual verification and retained-factor refinement repair, with solver tolerances unchanged. Exact references, the truth-evaluation check and all six coarse models completed successfully.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pedigree factorization</th>
+<th>Sparse backend / threads</th>
+<th style="text-align: right;">Total fit, s</th>
+<th style="text-align: right;">Native peak RSS, MiB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ancestral sweeps</td>
+<td>CHOLMOD / 1</td>
+<td style="text-align: right;">38.39</td>
+<td style="text-align: right;">381.0</td>
+</tr>
+<tr class="even">
+<td>Ancestral sweeps</td>
+<td>PARDISO / 1</td>
+<td style="text-align: right;">40.36</td>
+<td style="text-align: right;">332.8</td>
+</tr>
+<tr class="odd">
+<td>Ancestral sweeps</td>
+<td>PARDISO / 8</td>
+<td style="text-align: right;">40.44</td>
+<td style="text-align: right;">344.2</td>
+</tr>
+<tr class="even">
+<td>Full Qnn</td>
+<td>CHOLMOD / 1</td>
+<td style="text-align: right;">42.70</td>
+<td style="text-align: right;">1,988.6</td>
+</tr>
+<tr class="odd">
+<td>Full Qnn</td>
+<td>PARDISO / 1</td>
+<td style="text-align: right;">52.73</td>
+<td style="text-align: right;">489.5</td>
+</tr>
+<tr class="even">
+<td>Full Qnn</td>
+<td>PARDISO / 8</td>
+<td style="text-align: right;">42.67</td>
+<td style="text-align: right;">530.2</td>
+</tr>
+</tbody>
+</table>
+<p>All models retained 6,000 fixed coefficients and converged in 171 PCG iterations. The five reported backend/factorization comparisons passed the unchanged absolute and relative <code>1e-7</code> coefficient/prediction gates. Their largest genetic-value difference was <code>9.15e-10</code>; the largest fixed-effect difference was <code>3.15e-11</code>. The campaign also required prediction and original-equation residual acceptance.</p>
+<p>Ancestral reduction lowered CHOLMOD peak RSS by 81% relative to full Qnn. Eight sparse threads brought no overall timing benefit for ancestral PARDISO on this fixture, while reducing full-Qnn PARDISO total fit time by 19%. CHOLMOD ancestral was the fastest observed fit; PARDISO ancestral used the least native memory. There was one observation per configuration, so the small ancestral timing differences do not establish a repeatable backend ranking. Native peak RSS excludes the Python frontend; total fit includes its preparation. These supplied-covariance, illustrative herd-year checks qualify the repaired route on this fixture, not full NAV model coverage, industrial throughput, REML recovery or PEV precision. They do not requalify the historical binaries recorded above or below.</p>
+</section>
+<section id="historical-v18-installation" class="level2">
+<h2 class="anchored" data-anchor-id="historical-v18-installation">Historical v18 installation</h2>
+<p>The following historical record applies to the archive and <code>greml</code> command named below. The current standalone command is <code>gsuite</code>. Renaming the frontend does not requalify or modify that archive; a new Linux bundle must run its installer checks under the new command name. No legacy command alias is provided.</p>
+<p>On 18 October 2026, the operator reported successful binary production and fresh-runtime installer validation on GenomeDK. The producer completed with <code>accepted: true</code>, exit code zero, and <code>native_sources_included: false</code>. An independent <code>sha256sum -c</code> invocation in the supplied terminal output reported <code>OK</code> for the resulting archive.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Recorded value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Binary archive</td>
+<td><code>greml-genomedk-20261018-104107.tar.gz</code></td>
+</tr>
+<tr class="even">
+<td>Archive SHA-256</td>
+<td><code>b69e70295d51610c1a23d149b93d9f6eab02de518d61a6a64baad3351bd971a5</code></td>
+</tr>
+<tr class="odd">
+<td>Tools kit</td>
+<td><code>greml-binary-tools-20261018-v3.tar.gz</code></td>
+</tr>
+<tr class="even">
+<td>Tools-kit SHA-256</td>
+<td><code>95c253639625600cf2e6523362b692f80852c999dfc532bc6046bc229ae79012</code></td>
+</tr>
+<tr class="odd">
+<td>Native source bundle</td>
+<td><code>single-step-yaml-genomedk-20261017-v18</code></td>
+</tr>
+<tr class="even">
+<td>YAML frontend revision</td>
+<td><code>6ac66ac9daacaefed1f6b09ce80000663af4103d</code></td>
+</tr>
+<tr class="odd">
+<td>gsolve revision</td>
+<td><code>79c57755b2dd7ba5acc21c371924b703b05c8a2d</code></td>
+</tr>
+<tr class="even">
+<td>greml revision</td>
+<td><code>84c9b0cd3f2142b9c60222520d5741260e18265e</code></td>
+</tr>
+<tr class="odd">
+<td>gbits revision</td>
+<td><code>5778df80a26123afe594818cf8913a1aec14dfb2</code></td>
+</tr>
+<tr class="even">
+<td>gmat revision</td>
+<td><code>5042ffc505b5a77fdf92677f197217d64ca3cb8d</code></td>
+</tr>
+<tr class="odd">
+<td>Producer fixes retained in gsuite</td>
+<td><code>4cfae42e7fb6d0bc8b29b4a4eec4aef119cf2e55</code></td>
+</tr>
+</tbody>
+</table>
+<p>The matched v18 source manifest identifies the numerical/frontend revisions. The later producer fixes normalize checksum line endings and separate the external-data production recipe from the tiny example catalog. They leave numerical equations, YAML syntax and the v18 native installation unchanged.</p>
+<section id="historical-installer-checks" class="level3">
+<h3 class="anchored" data-anchor-id="historical-installer-checks">Historical installer checks</h3>
+<p>The v18 producer admitted its archive only after its installer created a fresh minimal Conda runtime and completed:</p>
+<ul>
+<li>Host, payload-integrity, private-library resolution and BLAS/linking checks.</li>
+<li>The configured campaign of 59 small reference checks and 38 model examples.</li>
+<li>An installed <code>greml run</code> test on the small CSV/PLINK example.</li>
+<li>A small CHOLMOD/PARDISO coefficient-agreement comparison.</li>
+<li>Result collection and final payload verification.</li>
+</ul>
+<p>The public acceptance record is based on the operator-supplied terminal output. Detailed per-case counts, residuals, backend differences, package URLs and resource reports remain in the installation receipts on GenomeDK; those files have not been supplied for this documentation update. No per-case numerical values or timings are inferred from the final acceptance message.</p>
+<p>Keep the following files with the installation:</p>
+<pre class="text"><code>installation.json
+runtime-explicit.txt
+blas-abi.json
+native-linking.json
+validation/exact/validation.json
+validation/exact/summary.csv
+validation/runner/execution.json
+validation/backends/agreement.json</code></pre>
+</section>
+</section>
+<section id="scope-and-evidence" class="level2">
+<h2 class="anchored" data-anchor-id="scope-and-evidence">Scope and evidence</h2>
+<p>This establishes a successful GenomeDK binary installation with a fresh runtime and the configured small model checks. It does not establish universal Linux portability, industrial throughput, statistical calibration, or PEV precision. The installer checks architecture and the recorded glibc requirement on each recipient host. Numerical validation continues to run on installation.</p>
+<p>In v18, the production recipe for the external 1M dataset was retained under <code>recipes/</code>. It was not an installation test, and the dataset was not included. The 42 tiny YAML files were retained in <code>models/</code>; the model-only end-to-end campaign ran 38 and excluded four uncertainty examples. No numerical reference was skipped to address the missing external dataset.</p>
+<p>Binary artifacts remain private validation artifacts under the existing distribution policy. This documentation publishes instructions and aggregate acceptance/provenance only; it does not publish binaries, private paths, source archives, input records or detailed HPC logs. Website publication is separate from software release approval.</p>
+<p>See the <a href="standalone.html">standalone user guide</a> for installation and model use, and the <a href="status.html#qualification-limits">general qualification limits</a>.</p>
+
+
+</section>
+
+<div class="dp-page-footer"><a href="../documentation.html">Explore the documentation</a><a href="../ai-assistant.html">Work with the AI assistant</a></div></main><aside class="dp-toc" aria-label="On this page"><strong>On this page</strong><a href="#accepted-model-and-spatial-reml-validation">Accepted model and spatial REML validation</a><a href="#accepted-shared-v25-installation">Accepted shared v25 installation</a><a href="#source-bundle-checks-recorded-after-the-shared-installation">Source-bundle checks recorded after the shared installation</a><a href="#scalable-fixed-effect-and-coarse-correction-checks">Scalable fixed-effect and coarse-correction checks</a><a href="#historical-v18-installation">Historical v18 installation</a><a href="#scope-and-evidence">Scope and evidence</a></aside></div><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/psoerensen\.github\.io\/gtools\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined;
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              }
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            }
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script src="../website/documentation.js" defer></script></body></html>

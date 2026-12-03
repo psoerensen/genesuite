@@ -1,2 +1,51 @@
-# genesuite
-GeneSuite website, documentation and standalone application guides
+# GeneSuite website
+
+Public website: **https://psoerensen.github.io/genesuite/**
+
+This repository publishes the GeneSuite homepage, documentation, standalone
+application guides, AI-assisted analysis/development vision and the existing
+approved public R source-package downloads. The original website at
+https://psoerensen.github.io/gtools/gsuite/ remains available and unchanged.
+
+## Responsibilities
+
+- `site/` is the reviewed, deployable static website.
+- `site-inventory.json` records its hashes and upstream gtools commit.
+- `tools/build/export_site.py` creates the independent site from the canonical,
+  audited public snapshot. It adjusts paths, navigation, search and metadata.
+- The scientific documentation and website sources remain maintained in
+  [gsuite](https://github.com/psoerensen/gsuite). Avoid editing generated HTML.
+- Companion gsim, gact and gteach sites retain their own hosting.
+
+The website's public availability does not change software licence terms.
+Restricted standalone binaries, licence records, credentials, private requests
+and user data are not part of this repository. Existing package and asset
+licences and notices remain applicable.
+
+## Update the site
+
+Prepare the reviewed gtools public snapshot using gsuite's canonical public
+builder. To publish the same reviewed content here without changing gtools,
+export from that candidate's `repository/site` directory (or an already reviewed
+gtools checkout):
+
+```sh
+python tools/build/export_site.py --source ../gtools/site --gsuite ../gsuite --output build/candidate/site
+python tools/validation/check_site.py build/candidate/site
+python -m http.server 8000 --bind 127.0.0.1 --directory build/candidate/site
+```
+
+Review the candidate. Replace only this repository's `site/` and
+`site-inventory.json` with the validated candidate, retaining a local backup of
+the previous snapshot. Check the diff, then commit and push to `main` when
+authorised. The Pages workflow validates and deploys `site/`; it runs no R,
+Quarto, numerical code or private service. No cross-repository writes occur.
+
+For `--source` pointing to an isolated gsuite candidate, provenance records
+the gsuite source checkout's base commit. For a reviewed gtools checkout it
+records that publishing commit. The input and output inventories bind the
+exact snapshot contents independently of the producing checkout's state.
+
+GitHub Pages is the initial host. The same `site/` tree can later be served by
+Nginx on an AU/GHPC VM. No VM configuration or VM auto-update service has been
+installed by this repository.
