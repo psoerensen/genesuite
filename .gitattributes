@@ -1,0 +1,2 @@
+# Preserve the exact bytes bound by site-inventory.json on every platform.
+/site/** -text
