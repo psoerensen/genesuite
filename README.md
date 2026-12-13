@@ -2,9 +2,13 @@
 
 Public website: **https://psoerensen.github.io/genesuite/**
 
-This repository publishes the GeneSuite homepage, documentation, standalone
-application guides, AI-assisted analysis/development vision and the existing
-approved public R source-package downloads. The original website at
+GeneSuite is a product for genetic analysis, genetic evaluation and breeding.
+It uses the **gsuite ecosystem**, a collaborative research and software
+development infrastructure that also supports other scientific applications.
+
+This repository publishes the GeneSuite homepage, product guides, and approved
+public documentation and R source-package downloads from the ecosystem.
+The original website at
 https://psoerensen.github.io/gtools/gsuite/ remains available and unchanged.
 
 ## Responsibilities
@@ -13,8 +17,12 @@ https://psoerensen.github.io/gtools/gsuite/ remains available and unchanged.
 - `site-inventory.json` records its hashes and upstream gtools commit.
 - `tools/build/export_site.py` creates the independent site from the canonical,
   audited public snapshot. It adjusts paths, navigation, search and metadata.
-- The scientific documentation and website sources remain maintained in
-  [gsuite](https://github.com/psoerensen/gsuite). Avoid editing generated HTML.
+- The `gsuite` integration repository maintains the public page sources and
+  authoritative scientific capability guides. Method owners maintain the
+  statistical and numerical contracts. [Ecosystem architecture](https://github.com/psoerensen/gsuite/blob/main/docs/architecture.md#ecosystem-and-product-boundaries)
+- GeneSuite composes supported library and integration interfaces. Its
+  breeding workflows and presentation are product-specific. Reports use the
+  shared Analysis Report schema and renderer.
 - Companion gsim, gact and gteach sites retain their own hosting.
 
 The website's public availability does not change software licence terms.

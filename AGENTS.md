@@ -5,9 +5,18 @@ changes before Git operations. Preserve unrelated work. Do not create or switch
 branches or worktrees without explicit user approval. Commit and push only
 when requested; pushes changing the website trigger public deployment.
 
-This repository owns the reviewed website snapshot and its export/publishing
-tools. Scientific methods and authoritative documentation remain in gsuite and
-the owning computational repositories. Read README.md before updates.
+GeneSuite is a product for genetic analysis, genetic evaluation and breeding,
+built with the gsuite ecosystem. This repository owns the reviewed GeneSuite
+website snapshot and its export and publishing tools. Product guides describe
+GeneSuite workflows. Scientific definitions and capability evidence remain in
+`gsuite` and the owning libraries.
+
+Use supported ecosystem interfaces and the shared Analysis Report engine for
+product features. Breeding terminology, configuration and presentation belong
+in product content. Qualify integrated operation separately from scientific
+validation and numerical qualification. Read README.md before updates. For cross-repository work,
+the optional local [agent overview](../gfactory/docs/agent-overview.md)
+provides orientation. Website builds and runtime use the public sources.
 
 Use the audited exporter; do not copy private `_site` output or hand-edit
 generated HTML. Keep the existing gtools website unchanged unless the user
