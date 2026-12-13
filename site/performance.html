@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Benchmark performance</title><link rel="stylesheet" href="website/documentation.css"></head><body class="docs-layout" data-gsuite-layout="1"><header class="dp-header"><div class="dp-header-inner"><a class="dp-brand" href="index.html"><svg viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 1C4 15 22 19 22 33M22 1C22 15 4 19 4 33M6 7H20M8 12H18M8 22H18M6 27H20"/></svg>GeneSuite</a><nav class="dp-topnav" aria-label="Main navigation"><a href="documentation.html">Capabilities</a><a href="examples.html">Examples</a><a href="performance.html" aria-current="page">Performance</a><a href="validation.html">Validation</a><a href="standalone.html">Standalone</a><a href="r-rstudio.html">R &amp; RStudio</a><a href="documentation.html#installation-and-support">Get access</a></nav><div class="dp-search"><label class="dp-sr" for="dp-search">Search documentation</label><input id="dp-search" type="search" placeholder="Search documentation…" autocomplete="off" data-search-index="search.json" data-site-root="./"><div class="dp-search-results" aria-live="polite" hidden></div></div></div></header><div id="quarto-content" class="dp-layout"><aside class="dp-side"><details class="dp-browse" open><summary>Browse documentation</summary><a class="dp-side-home" href="documentation.html">Documentation overview</a><details class="dp-group"><summary>GeneSuite workflows</summary><a href="standalone.html">Standalone application</a><a href="documentation.html#simulation">Simulation</a><a href="documentation.html#genomic-data-preparation">Genomic data preparation</a><a href="documentation.html#variance-components">Variance component estimation</a><a href="documentation.html#genetic-evaluation">Genetic evaluation and prediction</a><a href="documentation.html#prediction-uncertainty">Prediction uncertainty</a><a href="documentation.html#analysis-reports">Scientific analysis reports</a><a href="documentation.html#installation-and-support">Installation and support</a></details><details class="dp-group"><summary>R &amp; RStudio</summary><a href="r-rstudio.html">GeneSuite interfaces in R</a><a href="r-rstudio.html#mixed-models">Mixed models and inference</a><a href="r-rstudio.html#saved-results">Saved results and reports</a></details><details class="dp-group" open><summary>Standalone guides</summary><a href="examples.html">Scientific examples</a><a href="performance.html" aria-current="page">Performance</a><a href="models.html">Models and estimators</a><a href="docs/standalone.html">First analysis</a><a href="docs/standalone-models.html">Inputs and model recipes</a><a href="docs/breeding-models.html">Breeding models</a><a href="docs/standalone-results.html">Results and diagnostics</a><a href="validation.html">Validation and availability</a><a href="docs/standalone-validation.html">Standalone reference checks</a></details><div class="dp-side-footer"><a href="https://psoerensen.github.io/gtools/help.html">Help and requests</a></div></details></aside><main class="content dp-main dp-hub"><div class="dp-crumbs"><a href="documentation.html">Documentation</a> / Standalone guides</div><h1>Performance in large genetic evaluations</h1>
+<p class="dp-lead">Measured runtime and memory for genetic evaluation and covariance estimation on simulated populations.</p>
+<p>The prediction and RHE benchmarks report completed analyses. The Fast-REML benchmarks report fixed-budget development runs. <a href="validation.html#computational-evidence">Benchmark qualification and limits</a>.</p>
+
+<h2 id="single-step-prediction">Single-step prediction for two million animals</h2>
+<p>A four-trait single-step model with supplied covariances used a two-million-animal pedigree, 150,000 genotyped animals, 40,000 SNPs and 1.5 million recorded animals. The complete fitting command took <strong>60.4 minutes</strong>, including <strong>30.9 minutes</strong> in the prediction phase. Native peak RAM was <strong>25.04 GiB</strong>. All eight million breeding value outputs were finite and covered the requested animals and traits. The native prediction checks passed. This run has no independent two-million-animal prediction reference.</p>
+<figure aria-label="Prediction time within the complete fitting command">
+  <p><label for="total-prediction-time">Complete fitting command · 60.4 min</label><br><meter id="total-prediction-time" min="0" max="65" value="60.37" style="width:min(28rem,100%)">60.4 minutes</meter></p>
+  <p><label for="native-prediction-time">Prediction phase · 30.9 min</label><br><meter id="native-prediction-time" min="0" max="65" value="30.89" style="width:min(28rem,100%)">30.9 minutes</meter></p>
+  <figcaption>The prediction phase is part of the complete command time.</figcaption>
+</figure>
+<p>GenomeDK CPU allocation, 16 threads. GeneSuite v38 frontend and v37 native driver. Timing excludes simulation and the separate panel export.</p>
+
+<h2 id="rhe">RHE and genomic prediction on a matched four-trait model</h2>
+<p>These three workflows used the same simulated 100,000-animal five-generation population, 10,000 genotyped animals, 50,000 SNPs and 60,000 four-trait training records. Held-out accuracy is the mean correlation with simulated breeding values across the four traits.</p>
+<div role="region" aria-label="RHE workflow comparison" tabindex="0" style="overflow-x:auto">
+<table>
+  <thead><tr><th scope="col">Fit</th><th scope="col">Complete wall time</th><th scope="col">Peak process-tree RAM</th><th scope="col">Held-out accuracy</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Pedigree RHE + genomic BLUP</th><td>1 min 33 s</td><td>0.75 GiB</td><td>0.60828</td></tr>
+    <tr><th scope="row">Genomic RHE + BLUP</th><td>2 min 31 s</td><td>0.91 GiB</td><td>0.60809</td></tr>
+    <tr><th scope="row">Genomic RHE + one AI update + BLUP</th><td>15 min 10 s</td><td>1.48 GiB</td><td>0.60862</td></tr>
+  </tbody>
+</table>
+</div>
+<p>GenomeDK CPU nodes, 16 threads per fit, v42 benchmark series. Wall time includes preparation, estimation and prediction. Simulation and held-out scoring were separate. Both original and transformed equations were checked. The one-update estimate used a fixed budget.</p>
+
+<h2 id="exact-reml">Converged AI-REML on a selected pedigree</h2>
+<p>Exact four-trait pedigree AI-REML converged on the simulated 100,000-animal selected line. The selected fit took <strong>4 h 18 min 25 s</strong> and reached <strong>30.67 GiB</strong> peak RAM. This is a separate population and pedigree-only model. Genotypes used to select parents were outside the fitted pedigree model.</p>
+<p>GenomeDK AMD EPYC 9654 hardware class, 16 allocated cores and one factorization thread. GeneSuite v42 native driver. Wall time is the complete saved covariance fit, excluding data generation.</p>
+
+<h2 id="pedigree">Development benchmark · Fast-REML for four-trait pedigree models</h2>
+<p>On a simulated one-million-animal pedigree with 600,000 four-trait records, five accepted covariance updates took <strong>129.78 s</strong>. Independent score assessment took a further <strong>121.45 s</strong>. Peak native RAM across those phases was <strong>3.54 GiB</strong>. A separate prediction command took 95.44 s, including export and scoring for 100,000 held-out animals. Held-out prediction correlation averaged 0.585 across traits.</p>
+<p>GenomeDK AMD EPYC 9655, 16 threads, Fast-REML development build linked against the v42 runtime. This run ended at the five-update budget and the independent assessment did not meet the study precision target. <a href="fast-reml.html">Fast-REML qualification and availability</a>.</p>
+
+<h2 id="cpu-gpu">Development benchmark · Matched CPU and GPU genomic estimation</h2>
+<p>Both runs used the same simulated SNPBLUP model with 100,000 genotyped individuals, 50,000 SNPs, four traits, 60,000 phenotyped individuals and 10,000 genotyped hold-out animals. The bars show the elapsed time for covariance estimation and independent assessment, on a common scale.</p>
+<figure aria-label="Matched Fast-REML CPU and GPU timing">
+  <p><label for="cpu-time">Packed CPU · 1,553 s</label><br><meter id="cpu-time" min="0" max="1600" value="1553.36" style="width:min(28rem,100%)">1,553 seconds</meter></p>
+  <p><label for="gpu-time">NVIDIA H200 · 297 s</label><br><meter id="gpu-time" min="0" max="1600" value="297.34" style="width:min(28rem,100%)">297 seconds</meter></p>
+  <figcaption>GenomeDK, 16 CPU cores per allocated fit. Matched development Fast-REML build with CPU and H200 execution.</figcaption>
+</figure>
+<div role="region" aria-label="CPU and GPU runtime comparison" tabindex="0" style="overflow-x:auto">
+<table>
+  <thead><tr><th scope="col">Scope</th><th scope="col">Packed CPU</th><th scope="col">NVIDIA H200</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Fitting and independent assessment</th><td>1,553.36 s</td><td>297.34 s</td></tr>
+    <tr><th scope="row">Complete workflow including prediction and EBV scoring</th><td>1,647.92 s</td><td>344.51 s</td></tr>
+    <tr><th scope="row">Peak host RAM during fit and assessment</th><td>2.63 GiB</td><td>3.10 GiB</td></tr>
+    <tr><th scope="row">Device allocation for markers</th><td>—</td><td>1.38 GiB</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Original and transformed residual checks passed for both runs. Both admitted three covariance updates and the predictions agreed within the recorded numerical tolerance. The benchmark used a fixed update budget. Device memory shown is the marker allocation.</p>
+
+<h2 id="run-a-model">Explore the analysis outputs</h2>
+<p><a href="examples.html">View the scientific report showcase</a> or <a href="docs/standalone.html#run-a-model">run a small example</a>.</p>
+<div class="dp-page-footer"><a href="docs/standalone.html">Standalone documentation</a><a href="validation.html">Validation and availability</a><a href="https://psoerensen.github.io/gtools/gsuite/">gsuite ecosystem</a></div></main><aside class="dp-toc" aria-label="On this page"><strong>On this page</strong><a href="#single-step-prediction">Single-step prediction for two million animals</a><a href="#rhe">RHE and genomic prediction on a matched four-trait model</a><a href="#exact-reml">Converged AI-REML on a selected pedigree</a><a href="#pedigree">Development benchmark · Fast-REML for four-trait pedigree models</a><a href="#cpu-gpu">Development benchmark · Matched CPU and GPU genomic estimation</a><a href="#run-a-model">Explore the analysis outputs</a></aside></div><script src="website/documentation.js" defer></script></body></html>

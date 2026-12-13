@@ -1,0 +1,64 @@
+# Tiny synthetic supplied-covariance model; no industrial qualification.
+# Covariance order: [direct, maternal], sharing the same single-step H.
+schema: gsuite.model/v1-draft
+name: direct_maternal_single_step
+traits: [weight]
+inputs:
+  observations:
+    type: table
+    file: data/direct_maternal_records.csv
+    id: record_id
+    columns: {individual: sample_id, mother: mother_id, cohort: cohort}
+    responses: {weight: weight}
+  pedigree:
+    type: pedigree
+    file: data/direct_maternal_pedigree.csv
+    columns: {individual: sample_id, parent1: parent_1, parent2: parent_2}
+  genotypes:
+    type: plink
+    prefix: data/genotypes
+    id: IID
+relationships:
+  A: {type: pedigree, input: pedigree}
+  H:
+    type: single_step
+    pedigree: A
+    genotypes: genotypes
+    genomic: {adjustment: none, scale: 0.95, polygenic_weight: 0.0, independent_ridge: 0.05}
+covariances:
+  genetic:
+    - [1.0, -0.18]
+    - [-0.18, 0.5]
+  maternal_environment:
+    - [0.2]
+  residual:
+    - [0.8]
+model:
+  data: observations
+  fixed: factor(cohort)
+  random:
+    genetic:
+      group: individual
+      relationship: H
+      channels:
+        - {name: direct, trait: weight}
+        - {name: maternal, trait: weight, group: mother}
+      covariance: genetic
+    maternal_environment: {group: mother, covariance: maternal_environment}
+  residual: residual
+analysis: {task: solve}
+execution:
+  formulation: ss_snp
+  solver: pcg
+  sparse_backend: pardiso
+  preconditioner: qnn_reuse
+  pedigree_factorization: ancestral_sweeps
+  convergence: {relative_tolerance: 1.0e-12, absolute_tolerance: 1.0e-13, maximum_iterations: 4000}
+  threads: {default: 4, marker_products: 2, marker_setup: 2}
+output:
+  directory: results/direct-maternal-single-step
+  predictions:
+    direct_genetic_values: {effects: [genetic], channels: [direct], levels: individuals}
+    maternal_genetic_values: {effects: [genetic], channels: [maternal], levels: individuals}
+    genetic_record_contributions: {effects: [genetic], data: observations}
+    random_record_contributions: {effects: [genetic, maternal_environment], data: observations}

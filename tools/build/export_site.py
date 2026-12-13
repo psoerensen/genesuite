@@ -150,6 +150,17 @@ def export(source, gsuite, output):
     product_manifest = product_root / 'publication.json'
     product = json.loads(product_manifest.read_text(encoding='utf-8'))
     configured_pages = {'gsuite/' + path: entry for path, entry in product['pages'].items()}
+    public_assets = {}
+    for name, checksum in product.get('assets', {}).items():
+        if not name.startswith('assets/') or posixpath.normpath(name) != name or '\\' in name:
+            raise ValueError(f'Invalid curated product asset: {name}')
+        asset = publication.safe(product_root, name)
+        data = asset.read_bytes()
+        if hashlib.sha256(data).hexdigest() != checksum:
+            raise ValueError(f'Curated product asset changed: {name}')
+        public_assets['gsuite/' + name] = data
+    if public_assets.keys() & configured_pages.keys():
+        raise ValueError('Curated assets must be separate from rendered product pages')
     upstream_pages = set(product['upstream_pages'])
     upstream_assets = set(product['upstream_assets'])
     upstream_assets.update(path for path in original_inventory if any(
@@ -162,7 +173,7 @@ def export(source, gsuite, output):
     if not redirects <= original_inventory.keys():
         raise ValueError('Product redirect has no approved ecosystem target')
     pages = upstream_pages | configured_pages.keys()
-    mapping = {path: mapped(path) for path in pages | upstream_assets | GENERATED}
+    mapping = {path: mapped(path) for path in pages | upstream_assets | public_assets.keys() | GENERATED}
     if len(set(mapping.values())) != len(mapping):
         raise ValueError('Rebased source paths collide')
     if {mapped(path) for path in redirects} & set(mapping.values()):
@@ -185,14 +196,21 @@ def export(source, gsuite, output):
             head = ('<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
                     f'<title>{html.escape(title)}</title>')
             if old == 'gsuite/index.html':
-                page = ('<!doctype html><html lang="en">' + head
-                        + '<link rel="stylesheet" href="website/homepage.css"></head>'
-                        + f'<body>{fragment}</body></html>')
+                head += '<link rel="stylesheet" href="website/homepage.css">'
+            for stylesheet in entry.get('stylesheets', []):
+                if 'gsuite/' + stylesheet not in public_assets or not stylesheet.endswith('.css'):
+                    raise ValueError(f'Product page stylesheet is not allowlisted: {stylesheet}')
+                head += f'<link rel="stylesheet" href="/gsuite/{html.escape(stylesheet, quote=True)}">'
+            head += '</head>'
+            if old == 'gsuite/index.html':
+                page = ('<!doctype html><html lang="en">' + head + f'<body>{fragment}</body></html>')
             else:
-                page = layout.render(head + f'</head><main class="content">{fragment}</main>', old)
+                page = layout.render(head + f'<main class="content">{fragment}</main>', old)
             data = rebase.html(page, old, new).encode('utf-8')
             new_search.append(dict(objectID=new, href=new, title=title, section='',
                                    text=' '.join(layout_module.text(fragment).split())))
+        elif old in public_assets:
+            data = public_assets[old]
         elif old in upstream_pages:
             page = product_article((source / old).read_text(encoding='utf-8'), layout_module)
             data = rebase.html(layout.render(page, old), old, new).encode('utf-8')
@@ -238,6 +256,7 @@ def export(source, gsuite, output):
                  'product_publication_manifest_sha256': digest(product_manifest),
                  'upstream_snapshot_sha256': hashlib.sha256(json.dumps(original_inventory, sort_keys=True).encode()).hexdigest(),
                  'product_pages': sorted(mapping[path] for path in pages),
+                 'report_pages': sorted(mapped(path) for path in public_assets if path.endswith('.html')),
                  'redirects': {mapped(path): OLD_BASE + path for path in sorted(redirects)},
                  'files': new_inventory}
     (output.parent / 'site-inventory.json').write_text(json.dumps(inventory, indent=2) + '\n', encoding='utf-8', newline='\n')

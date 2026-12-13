@@ -1,0 +1,1208 @@
+{
+  "schema": "gsuite.analysis-report/v1",
+  "title": "Multivariate random regression",
+  "name": "multitrait random regression",
+  "example": true,
+  "status": {
+    "computation": "Completed",
+    "numerical": true,
+    "reml_converged": null,
+    "method": "Ordinary RHE",
+    "prediction": "BLUP",
+    "covariance_origin": "Inherited estimate",
+    "uncertainty": "Not calculated",
+    "bounded_prediction": false
+  },
+  "model": {
+    "name": "multitrait_random_regression",
+    "traits": [
+      "trait1",
+      "trait2"
+    ],
+    "route": "compiled_mme",
+    "task": "solve",
+    "method": null,
+    "layout": "wide",
+    "counts": {
+      "Input phenotype rows": 44040,
+      "Admitted record units": 44040,
+      "Observed trait values": 76758,
+      "Omitted phenotype rows": 0,
+      "Fixed coefficients": 12,
+      "Pedigree individuals": 10000
+    },
+    "relationships": [
+      {
+        "name": "A",
+        "type": "pedigree",
+        "scale": null,
+        "levels": 10000
+      }
+    ],
+    "effects": [
+      {
+        "name": "genetic",
+        "group": "individual",
+        "relationship": "A",
+        "covariance": "genetic_curve"
+      },
+      {
+        "name": "individual_environment",
+        "group": "individual",
+        "relationship": "identity",
+        "covariance": "individual_curve"
+      },
+      {
+        "name": "site_visit",
+        "group": "site_visit",
+        "relationship": "identity",
+        "covariance": "site_visit"
+      }
+    ],
+    "fixed": "factor(site_period) + curve",
+    "factor_analytic": false,
+    "residual": "independent",
+    "weighted": false,
+    "measurement_error": false,
+    "summary_reuse": null,
+    "marker_scaling": null,
+    "ancestry": {},
+    "predictions": [
+      "genetic_curves"
+    ],
+    "uncertainty": {},
+    "covariance_source": "ordinary"
+  },
+  "options": {
+    "sections": [
+      "data",
+      "model",
+      "variance",
+      "fixed",
+      "predictions",
+      "uncertainty",
+      "population",
+      "diagnostics",
+      "repro"
+    ],
+    "technical": false,
+    "trait_units": {},
+    "maximum_rows": 40,
+    "confidence_level": 0.95
+  },
+  "data": {
+    "counts": {
+      "Input phenotype rows": 44040,
+      "Admitted record units": 44040,
+      "Observed trait values": 76758,
+      "Omitted phenotype rows": 0,
+      "Fixed coefficients": 12,
+      "Pedigree individuals": 10000,
+      "Traits in fitted model": 2
+    },
+    "phenotypes": {},
+    "missing_patterns": [],
+    "other_pattern_occasions": null,
+    "fixed_levels": []
+  },
+  "variance": {
+    "rows": [
+      {
+        "block": "genetic_curve",
+        "row": "trait1.b0",
+        "column": "trait1.b0",
+        "estimate": 0.9160351144619889,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "genetic_curve",
+        "row": "trait1.b1",
+        "column": "trait1.b0",
+        "estimate": 0.1594550174641324,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "genetic_curve",
+        "row": "trait1.b2",
+        "column": "trait1.b0",
+        "estimate": 0.006490219112597258,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "genetic_curve",
+        "row": "trait2.b0",
+        "column": "trait1.b0",
+        "estimate": 0.15242691001580955,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "genetic_curve",
+        "row": "trait2.b1",
+        "column": "trait1.b0",
+        "estimate": 0.05316650745797966,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "genetic_curve",
+        "row": "trait2.b2",
+        "column": "trait1.b0",
+        "estimate": 0.01208028811075741,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "genetic_curve",
+        "row": "trait1.b1",
+        "column": "trait1.b1",
+        "estimate": 0.4335785282901139,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "genetic_curve",
+        "row": "trait1.b2",
+        "column": "trait1.b1",
+        "estimate": 0.023915438619753024,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "genetic_curve",
+        "row": "trait2.b0",
+        "column": "trait1.b1",
+        "estimate": 0.021996189281124026,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "genetic_curve",
+        "row": "trait2.b1",
+        "column": "trait1.b1",
+        "estimate": 0.05225461858939079,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "genetic_curve",
+        "row": "trait2.b2",
+        "column": "trait1.b1",
+        "estimate": 0.025775212231309273,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "genetic_curve",
+        "row": "trait1.b2",
+        "column": "trait1.b2",
+        "estimate": 0.07953026495868688,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "genetic_curve",
+        "row": "trait2.b0",
+        "column": "trait1.b2",
+        "estimate": -0.03917329299387356,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "genetic_curve",
+        "row": "trait2.b1",
+        "column": "trait1.b2",
+        "estimate": -0.005720604378182014,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "genetic_curve",
+        "row": "trait2.b2",
+        "column": "trait1.b2",
+        "estimate": -0.0017130032445759457,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "genetic_curve",
+        "row": "trait2.b0",
+        "column": "trait2.b0",
+        "estimate": 0.7412940324409891,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "genetic_curve",
+        "row": "trait2.b1",
+        "column": "trait2.b0",
+        "estimate": 0.023928562107149415,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "genetic_curve",
+        "row": "trait2.b2",
+        "column": "trait2.b0",
+        "estimate": 0.007802659103826675,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "genetic_curve",
+        "row": "trait2.b1",
+        "column": "trait2.b1",
+        "estimate": 0.2871290847702345,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "genetic_curve",
+        "row": "trait2.b2",
+        "column": "trait2.b1",
+        "estimate": 0.01808290299105229,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "genetic_curve",
+        "row": "trait2.b2",
+        "column": "trait2.b2",
+        "estimate": 0.07811272541476517,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "individual_curve",
+        "row": "trait1.b0",
+        "column": "trait1.b0",
+        "estimate": 0.39142945397423196,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "individual_curve",
+        "row": "trait1.b1",
+        "column": "trait1.b0",
+        "estimate": -0.05390613526923411,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "individual_curve",
+        "row": "trait1.b2",
+        "column": "trait1.b0",
+        "estimate": 0.010308096767173175,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "individual_curve",
+        "row": "trait2.b0",
+        "column": "trait1.b0",
+        "estimate": 0.07840416407386619,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "individual_curve",
+        "row": "trait2.b1",
+        "column": "trait1.b0",
+        "estimate": -0.021772858994628073,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "individual_curve",
+        "row": "trait2.b2",
+        "column": "trait1.b0",
+        "estimate": -0.03743015795792134,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "individual_curve",
+        "row": "trait1.b1",
+        "column": "trait1.b1",
+        "estimate": 0.0567605022640482,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "individual_curve",
+        "row": "trait1.b2",
+        "column": "trait1.b1",
+        "estimate": 0.0005388618403596287,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "individual_curve",
+        "row": "trait2.b0",
+        "column": "trait1.b1",
+        "estimate": -0.0011791946893993342,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "individual_curve",
+        "row": "trait2.b1",
+        "column": "trait1.b1",
+        "estimate": 0.023277812193032984,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "individual_curve",
+        "row": "trait2.b2",
+        "column": "trait1.b1",
+        "estimate": -0.011087736948032398,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "individual_curve",
+        "row": "trait1.b2",
+        "column": "trait1.b2",
+        "estimate": 0.013888533075880142,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "individual_curve",
+        "row": "trait2.b0",
+        "column": "trait1.b2",
+        "estimate": -0.00385230451395644,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "individual_curve",
+        "row": "trait2.b1",
+        "column": "trait1.b2",
+        "estimate": -0.0008024266042481027,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "individual_curve",
+        "row": "trait2.b2",
+        "column": "trait1.b2",
+        "estimate": 0.008462176522727162,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "individual_curve",
+        "row": "trait2.b0",
+        "column": "trait2.b0",
+        "estimate": 0.24105746745003595,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "individual_curve",
+        "row": "trait2.b1",
+        "column": "trait2.b0",
+        "estimate": 0.0518243217647325,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "individual_curve",
+        "row": "trait2.b2",
+        "column": "trait2.b0",
+        "estimate": 0.032820103231306214,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "individual_curve",
+        "row": "trait2.b1",
+        "column": "trait2.b1",
+        "estimate": 0.10623830443890997,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      }
+    ],
+    "total": 48,
+    "correlations": [
+      {
+        "block": "genetic_curve",
+        "traits": [
+          "trait1.b0",
+          "trait1.b1",
+          "trait1.b2",
+          "trait2.b0",
+          "trait2.b1",
+          "trait2.b2"
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.25301615118703047,
+            0.024045681119315102,
+            0.18497384867077143,
+            0.10366770350124763,
+            0.045160665771144325
+          ],
+          [
+            0.25301615118703047,
+            0.9999999999999999,
+            0.12878884616590244,
+            0.0387988017125213,
+            0.14809902704323347,
+            0.14005785506403098
+          ],
+          [
+            0.024045681119315102,
+            0.12878884616590244,
+            1.0,
+            -0.16133500771590414,
+            -0.0378562077382903,
+            -0.021733570257881245
+          ],
+          [
+            0.18497384867077143,
+            0.0387988017125213,
+            -0.16133500771590414,
+            1.0,
+            0.05186600013924211,
+            0.03242548536900629
+          ],
+          [
+            0.10366770350124763,
+            0.14809902704323347,
+            -0.0378562077382903,
+            0.05186600013924211,
+            1.0000000000000002,
+            0.12074486316248277
+          ],
+          [
+            0.045160665771144325,
+            0.14005785506403098,
+            -0.021733570257881245,
+            0.03242548536900629,
+            0.12074486316248277,
+            1.0
+          ]
+        ],
+        "covariance": [
+          [
+            0.9160351144619889,
+            0.1594550174641324,
+            0.006490219112597258,
+            0.15242691001580955,
+            0.05316650745797966,
+            0.01208028811075741
+          ],
+          [
+            0.1594550174641324,
+            0.4335785282901139,
+            0.023915438619753024,
+            0.021996189281124026,
+            0.05225461858939079,
+            0.025775212231309273
+          ],
+          [
+            0.006490219112597258,
+            0.023915438619753024,
+            0.07953026495868688,
+            -0.03917329299387356,
+            -0.005720604378182014,
+            -0.0017130032445759457
+          ],
+          [
+            0.15242691001580955,
+            0.021996189281124026,
+            -0.03917329299387356,
+            0.7412940324409891,
+            0.023928562107149415,
+            0.007802659103826675
+          ],
+          [
+            0.05316650745797966,
+            0.05225461858939079,
+            -0.005720604378182014,
+            0.023928562107149415,
+            0.2871290847702345,
+            0.01808290299105229
+          ],
+          [
+            0.01208028811075741,
+            0.025775212231309273,
+            -0.0017130032445759457,
+            0.007802659103826675,
+            0.01808290299105229,
+            0.07811272541476517
+          ]
+        ]
+      },
+      {
+        "block": "individual_curve",
+        "traits": [
+          "trait1.b0",
+          "trait1.b1",
+          "trait1.b2",
+          "trait2.b0",
+          "trait2.b1",
+          "trait2.b2"
+        ],
+        "matrix": [
+          [
+            0.9999999999999999,
+            -0.3616498846081294,
+            0.1398052714619626,
+            0.25524196714385144,
+            -0.10676972979153221,
+            -0.35388131125353706
+          ],
+          [
+            -0.3616498846081294,
+            1.0,
+            0.019192260351223064,
+            -0.010080964954502353,
+            0.29976331280464474,
+            -0.27528498111250393
+          ],
+          [
+            0.1398052714619626,
+            0.019192260351223064,
+            1.0,
+            -0.06657821174887125,
+            -0.02088990981562551,
+            0.4247335922636314
+          ],
+          [
+            0.25524196714385144,
+            -0.010080964954502353,
+            -0.06657821174887125,
+            1.0000000000000002,
+            0.3238416972450039,
+            0.39540519130669344
+          ],
+          [
+            -0.10676972979153221,
+            0.29976331280464474,
+            -0.02088990981562551,
+            0.3238416972450039,
+            0.9999999999999999,
+            -0.10357232601979845
+          ],
+          [
+            -0.35388131125353706,
+            -0.27528498111250393,
+            0.4247335922636314,
+            0.39540519130669344,
+            -0.10357232601979845,
+            1.0
+          ]
+        ],
+        "covariance": [
+          [
+            0.39142945397423196,
+            -0.05390613526923411,
+            0.010308096767173175,
+            0.07840416407386619,
+            -0.021772858994628073,
+            -0.03743015795792134
+          ],
+          [
+            -0.05390613526923411,
+            0.0567605022640482,
+            0.0005388618403596287,
+            -0.0011791946893993342,
+            0.023277812193032984,
+            -0.011087736948032398
+          ],
+          [
+            0.010308096767173175,
+            0.0005388618403596287,
+            0.013888533075880142,
+            -0.00385230451395644,
+            -0.0008024266042481027,
+            0.008462176522727162
+          ],
+          [
+            0.07840416407386619,
+            -0.0011791946893993342,
+            -0.00385230451395644,
+            0.24105746745003595,
+            0.0518243217647325,
+            0.032820103231306214
+          ],
+          [
+            -0.021772858994628073,
+            0.023277812193032984,
+            -0.0008024266042481027,
+            0.0518243217647325,
+            0.10623830443890997,
+            -0.005707180079741892
+          ],
+          [
+            -0.03743015795792134,
+            -0.011087736948032398,
+            0.008462176522727162,
+            0.032820103231306214,
+            -0.005707180079741892,
+            0.028580811926780227
+          ]
+        ]
+      },
+      {
+        "block": "site_visit",
+        "traits": [
+          "trait1",
+          "trait2"
+        ],
+        "matrix": [
+          [
+            1.0000000000000002,
+            -0.026816321536511475
+          ],
+          [
+            -0.026816321536511475,
+            1.0000000000000002
+          ]
+        ],
+        "covariance": [
+          [
+            0.07474910774224938,
+            -0.0016875037453724121
+          ],
+          [
+            -0.0016875037453724121,
+            0.052976720404426594
+          ]
+        ]
+      },
+      {
+        "block": "residual",
+        "traits": [
+          "trait1",
+          "trait2"
+        ],
+        "matrix": [
+          [
+            0.9999999999999999,
+            0.13584113077616308
+          ],
+          [
+            0.13584113077616308,
+            1.0
+          ]
+        ],
+        "covariance": [
+          [
+            0.748960088911105,
+            0.08534676849144476
+          ],
+          [
+            0.08534676849144476,
+            0.5270513285098797
+          ]
+        ]
+      }
+    ],
+    "correlation_inference": [],
+    "serial_function": null,
+    "factor_parameters": [],
+    "derived": {
+      "status": "Available",
+      "reason": "Variance functions use the fitted covariance on a reference basis grid. Variance is per unit relationship diagonal.",
+      "rows": [],
+      "curves": [
+        {
+          "effect": "genetic",
+          "trait": "trait1",
+          "axis": "time",
+          "grid": [
+            5.0,
+            80.0,
+            155.0,
+            230.0,
+            305.0
+          ],
+          "variance": [
+            1.0753834337682133,
+            0.8672116205316633,
+            0.9160351144619889,
+            1.1980793747698046,
+            1.808865258103755
+          ],
+          "range": "Reference grid",
+          "heritability": [
+            0.4321374270399119,
+            0.4021694512345226,
+            0.42982657231776084,
+            0.5034668702495053,
+            0.6012446270907272
+          ],
+          "correlations": [
+            [
+              1.0,
+              0.9357942273671304,
+              0.7688238153020657,
+              0.575726431509702,
+              0.4122478108172054
+            ],
+            [
+              0.9357942273671304,
+              1.0,
+              0.9401328271204643,
+              0.8004022408694412,
+              0.6395306364088393
+            ],
+            [
+              0.7688238153020657,
+              0.9401328271204643,
+              1.0,
+              0.9520594171261134,
+              0.8405435197394413
+            ],
+            [
+              0.575726431509702,
+              0.8004022408694412,
+              0.9520594171261134,
+              1.0,
+              0.963189166538513
+            ],
+            [
+              0.4122478108172054,
+              0.6395306364088393,
+              0.8405435197394413,
+              0.963189166538513,
+              1.0
+            ]
+          ]
+        },
+        {
+          "effect": "genetic",
+          "trait": "trait2",
+          "axis": "time",
+          "grid": [
+            5.0,
+            80.0,
+            155.0,
+            230.0,
+            305.0
+          ],
+          "variance": [
+            1.0381182306372387,
+            0.7934103906689715,
+            0.7412940324409891,
+            0.8503089663787964,
+            1.2061640910300455
+          ],
+          "range": "Reference grid",
+          "heritability": [
+            0.5276522524127438,
+            0.49315241681567507,
+            0.47446475666416477,
+            0.48133931047539813,
+            0.5199110409095643
+          ],
+          "correlations": [
+            [
+              1.0,
+              0.9527645819472438,
+              0.8266469125352821,
+              0.6594422946170164,
+              0.48962232503470565
+            ],
+            [
+              0.9527645819472438,
+              1.0,
+              0.9535418294715753,
+              0.8258123655863702,
+              0.6485573378698087
+            ],
+            [
+              0.8266469125352821,
+              0.9535418294715753,
+              1.0,
+              0.9512255634311836,
+              0.8175140636194403
+            ],
+            [
+              0.6594422946170164,
+              0.8258123655863702,
+              0.9512255634311836,
+              1.0,
+              0.9514873228568609
+            ],
+            [
+              0.48962232503470565,
+              0.6485573378698087,
+              0.8175140636194403,
+              0.9514873228568609,
+              1.0
+            ]
+          ]
+        }
+      ],
+      "saved": []
+    },
+    "joint_covariance": null
+  },
+  "fixed": {
+    "rows": [],
+    "total": 0,
+    "contrasts": [],
+    "contrast_total": 0
+  },
+  "predictions": [
+    {
+      "effect": "genetic_curves",
+      "trait": "trait1",
+      "channel": null,
+      "file": "genetic_curves.csv",
+      "n": 30000,
+      "mean": 0.16514364541540666,
+      "sd": 0.8859563058796005,
+      "minimum": -4.013918048608301,
+      "maximum": 4.1244748336921155,
+      "sample_n": 2048,
+      "p05": -1.3151569229249715,
+      "median": 0.1133241474498988,
+      "p95": 1.6524074021908186,
+      "histogram": [
+        5,
+        7,
+        21,
+        41,
+        61,
+        146,
+        248,
+        314,
+        395,
+        292,
+        237,
+        127,
+        76,
+        41,
+        21,
+        9,
+        6,
+        1
+      ],
+      "histogram_left": -2.9089796882527077,
+      "histogram_right": 3.5785691253263003
+    },
+    {
+      "effect": "genetic_curves",
+      "trait": "trait2",
+      "channel": null,
+      "file": "genetic_curves.csv",
+      "n": 30000,
+      "mean": 0.10935264606358183,
+      "sd": 0.7777380180857868,
+      "minimum": -3.2206451649716428,
+      "maximum": 3.518688877125677,
+      "sample_n": 2048,
+      "p05": -1.1868398887905058,
+      "median": 0.09906786391325198,
+      "p95": 1.405439492925054,
+      "histogram": [
+        2,
+        6,
+        9,
+        15,
+        48,
+        94,
+        145,
+        230,
+        310,
+        353,
+        292,
+        206,
+        173,
+        90,
+        41,
+        23,
+        7,
+        4
+      ],
+      "histogram_left": -2.841865600005252,
+      "histogram_right": 2.7846600472296177
+    }
+  ],
+  "uncertainty": {
+    "status": "Not calculated",
+    "raw_status": null,
+    "counts": {},
+    "by_trait": {},
+    "mcse": {},
+    "selected": [],
+    "contrasts": [],
+    "request": {},
+    "reliability_distributions": {},
+    "conditional_covariance": null,
+    "completed_probes": null,
+    "confidence_level": 0.95
+  },
+  "population": null,
+  "diagnostics": {
+    "restricted_log_likelihood": null,
+    "updates": null,
+    "residual_checks": {
+      "Original common residual norm": 3.6062139754244823e-10,
+      "Original common residual threshold": 4.301134584202674e-06,
+      "Prediction true residual norm": 3.6062139754244823e-10,
+      "Prediction residual threshold": 4.301134584202674e-06
+    },
+    "termination": null,
+    "covariance_spectra": [
+      {
+        "block": "genetic_curve",
+        "dimension": 6,
+        "smallest": 0.07269893785439985,
+        "largest": 1.0482884357765367
+      },
+      {
+        "block": "individual_curve",
+        "dimension": 6,
+        "smallest": 6.261248561424855e-18,
+        "largest": 0.4328233617025671
+      },
+      {
+        "block": "site_visit",
+        "dimension": 2,
+        "smallest": 0.05284670413127114,
+        "largest": 0.07487912401540484
+      },
+      {
+        "block": "residual",
+        "dimension": 2,
+        "smallest": 0.4980237620972437,
+        "largest": 0.7779876553237409
+      }
+    ],
+    "statistical_inference": {}
+  },
+  "repro": {
+    "greml_version": "0.92.0",
+    "gsolve_version": "0.28.0",
+    "solver": "sparse_direct",
+    "backend": "pardiso",
+    "route": "compiled_mme",
+    "threads": {
+      "factor": 4,
+      "relationship": 4
+    },
+    "result_recipe_sha256": "8077560f3f722d1e94cce1a2182bad199c2689464a14f794b16461c375c2c69f",
+    "elapsed_seconds": 38.77017939998768,
+    "sampled_peak_mib": 1034.31640625,
+    "phases": {
+      "Model compilation": 6.225278,
+      "Output": 0.0084752,
+      "Pedigree preparation": 0.0574985,
+      "Prediction": 5.1520637,
+      "Relationship preparation": 0.0024373,
+      "Total": 19.6653497
+    }
+  }
+}

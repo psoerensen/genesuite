@@ -1,0 +1,472 @@
+{
+  "schema": "gsuite.analysis-report/v1",
+  "title": "Direct and maternal genomic effects",
+  "name": "direct maternal single step",
+  "example": true,
+  "status": {
+    "computation": "Completed",
+    "numerical": true,
+    "reml_converged": null,
+    "method": "Ordinary RHE",
+    "prediction": "BLUP",
+    "covariance_origin": "Inherited estimate",
+    "uncertainty": "Not calculated",
+    "bounded_prediction": false
+  },
+  "model": {
+    "name": "direct_maternal_single_step",
+    "traits": [
+      "weight"
+    ],
+    "route": "ss_snp",
+    "task": "solve",
+    "method": null,
+    "layout": "wide",
+    "counts": {
+      "Input phenotype rows": 11550,
+      "Admitted record units": 11550,
+      "Observed trait values": 11550,
+      "Omitted phenotype rows": 0,
+      "Fixed coefficients": 23,
+      "Pedigree individuals": 10000
+    },
+    "relationships": [
+      {
+        "name": "A",
+        "type": "pedigree",
+        "scale": null,
+        "levels": 10000
+      },
+      {
+        "name": "H",
+        "type": "single_step",
+        "scale": null,
+        "levels": 10000
+      }
+    ],
+    "effects": [
+      {
+        "name": "genetic",
+        "group": "individual",
+        "relationship": "H",
+        "covariance": "genetic"
+      },
+      {
+        "name": "maternal_environment",
+        "group": "mother",
+        "relationship": "identity",
+        "covariance": "maternal_environment"
+      }
+    ],
+    "fixed": "factor(cohort)",
+    "factor_analytic": false,
+    "residual": "independent",
+    "weighted": false,
+    "measurement_error": false,
+    "summary_reuse": null,
+    "marker_scaling": null,
+    "ancestry": {},
+    "predictions": [
+      "direct_genetic_values",
+      "maternal_genetic_values",
+      "genetic_record_contributions",
+      "random_record_contributions"
+    ],
+    "uncertainty": {},
+    "covariance_source": "ordinary"
+  },
+  "options": {
+    "sections": [
+      "data",
+      "model",
+      "variance",
+      "fixed",
+      "predictions",
+      "uncertainty",
+      "population",
+      "diagnostics",
+      "repro"
+    ],
+    "technical": false,
+    "trait_units": {},
+    "maximum_rows": 40,
+    "confidence_level": 0.95
+  },
+  "data": {
+    "counts": {
+      "Input phenotype rows": 11550,
+      "Admitted record units": 11550,
+      "Observed trait values": 11550,
+      "Omitted phenotype rows": 0,
+      "Fixed coefficients": 23,
+      "Pedigree individuals": 10000,
+      "Genotyped individuals": 2500,
+      "Traits in fitted model": 1
+    },
+    "phenotypes": {},
+    "missing_patterns": [],
+    "other_pattern_occasions": null,
+    "fixed_levels": []
+  },
+  "variance": {
+    "rows": [
+      {
+        "block": "genetic",
+        "row": "direct",
+        "column": "direct",
+        "estimate": 0.9724581621057502,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "genetic",
+        "row": "maternal",
+        "column": "direct",
+        "estimate": -0.12903816888523256,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "genetic",
+        "row": "maternal",
+        "column": "maternal",
+        "estimate": 0.540708918735835,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "maternal_environment",
+        "row": "weight",
+        "column": "weight",
+        "estimate": 0.15633153759056007,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      },
+      {
+        "block": "residual",
+        "row": "weight",
+        "column": "weight",
+        "estimate": 0.8460481934470511,
+        "status": "Inherited estimate",
+        "estimator": "ordinary",
+        "constraint": null,
+        "statistical_se": null,
+        "ci_lower": null,
+        "ci_upper": null,
+        "confidence_level": null
+      }
+    ],
+    "total": 5,
+    "correlations": [
+      {
+        "block": "genetic",
+        "traits": [
+          "direct",
+          "maternal"
+        ],
+        "matrix": [
+          [
+            1.0,
+            -0.17795121684982795
+          ],
+          [
+            -0.17795121684982795,
+            1.0000000000000002
+          ]
+        ],
+        "covariance": [
+          [
+            0.9724581621057502,
+            -0.12903816888523256
+          ],
+          [
+            -0.12903816888523256,
+            0.540708918735835
+          ]
+        ]
+      }
+    ],
+    "correlation_inference": [],
+    "serial_function": null,
+    "factor_parameters": [],
+    "derived": {
+      "status": "Not available",
+      "reason": "The fitted variance denominator or genetic relationship scale was not verified.",
+      "rows": [],
+      "curves": [],
+      "saved": []
+    },
+    "joint_covariance": null
+  },
+  "fixed": {
+    "rows": [],
+    "total": 0,
+    "contrasts": [],
+    "contrast_total": 0
+  },
+  "predictions": [
+    {
+      "effect": "direct_genetic_values",
+      "trait": "weight",
+      "channel": null,
+      "file": "direct_genetic_values.csv",
+      "n": 10000,
+      "mean": 0.0023253726286714144,
+      "sd": 0.7354198848828942,
+      "minimum": -3.234292904706533,
+      "maximum": 3.4535598491349404,
+      "sample_n": 2048,
+      "p05": -1.1954162240777206,
+      "median": -4.278276561009806e-14,
+      "p95": 1.2956406121047366,
+      "histogram": [
+        2,
+        5,
+        16,
+        23,
+        44,
+        126,
+        176,
+        286,
+        422,
+        309,
+        242,
+        168,
+        113,
+        73,
+        20,
+        17,
+        4,
+        2
+      ],
+      "histogram_left": -2.760646998221035,
+      "histogram_right": 2.785091775494361
+    },
+    {
+      "effect": "maternal_genetic_values",
+      "trait": "weight",
+      "channel": null,
+      "file": "maternal_genetic_values.csv",
+      "n": 10000,
+      "mean": -0.006777700541061532,
+      "sd": 0.4236875542324538,
+      "minimum": -1.7828040031336263,
+      "maximum": 2.0442750856349328,
+      "sample_n": 2048,
+      "p05": -0.7291797963983945,
+      "median": 1.596480975845119e-14,
+      "p95": 0.6847407580434152,
+      "histogram": [
+        2,
+        2,
+        9,
+        15,
+        45,
+        81,
+        166,
+        220,
+        319,
+        442,
+        295,
+        221,
+        106,
+        74,
+        22,
+        20,
+        5,
+        4
+      ],
+      "histogram_left": -1.7108857626403273,
+      "histogram_right": 1.5624637037239164
+    },
+    {
+      "effect": "genetic_record_contributions",
+      "trait": "weight",
+      "channel": null,
+      "file": "genetic_record_contributions.csv",
+      "n": 11550,
+      "mean": -0.013657193014321644,
+      "sd": 1.0362988045068142,
+      "minimum": -3.8660235980918327,
+      "maximum": 4.154408946942028,
+      "sample_n": 2048,
+      "p05": -1.7716784744043328,
+      "median": 0.031106491258643204,
+      "p95": 1.584076296246689,
+      "histogram": [
+        1,
+        6,
+        23,
+        17,
+        81,
+        108,
+        174,
+        243,
+        270,
+        277,
+        312,
+        232,
+        144,
+        90,
+        37,
+        20,
+        7,
+        6
+      ],
+      "histogram_left": -3.617255401044379,
+      "histogram_right": 3.385205247056235
+    },
+    {
+      "effect": "random_record_contributions",
+      "trait": "weight",
+      "channel": null,
+      "file": "random_record_contributions.csv",
+      "n": 11550,
+      "mean": -0.014070648038729374,
+      "sd": 1.133925838741203,
+      "minimum": -3.887417853812849,
+      "maximum": 4.417802980531645,
+      "sample_n": 2048,
+      "p05": -1.9264021672075817,
+      "median": 0.025481157664877768,
+      "p95": 1.7953296153113625,
+      "histogram": [
+        4,
+        7,
+        21,
+        33,
+        87,
+        127,
+        196,
+        261,
+        298,
+        313,
+        280,
+        197,
+        121,
+        61,
+        21,
+        14,
+        3,
+        4
+      ],
+      "histogram_left": -3.887417853812849,
+      "histogram_right": 3.96892109881799
+    }
+  ],
+  "uncertainty": {
+    "status": "Not calculated",
+    "raw_status": null,
+    "counts": {},
+    "by_trait": {},
+    "mcse": {},
+    "selected": [],
+    "contrasts": [],
+    "request": {},
+    "reliability_distributions": {},
+    "conditional_covariance": null,
+    "completed_probes": null,
+    "confidence_level": 0.95
+  },
+  "population": null,
+  "diagnostics": {
+    "restricted_log_likelihood": null,
+    "updates": null,
+    "residual_checks": {
+      "Original common residual norm": 9.776312240096744e-10,
+      "Original common residual threshold": 1.5596077175327407e-08,
+      "Prediction true residual norm": 1.2244504481609868e-09,
+      "Prediction residual threshold": 1.562501717741501e-08
+    },
+    "termination": null,
+    "covariance_spectra": [
+      {
+        "block": "genetic",
+        "dimension": 2,
+        "smallest": 0.5050826431721399,
+        "largest": 1.0080844376694453
+      },
+      {
+        "block": "maternal_environment",
+        "dimension": 1,
+        "smallest": 0.15633153759056007,
+        "largest": 0.15633153759056007
+      },
+      {
+        "block": "residual",
+        "dimension": 1,
+        "smallest": 0.8460481934470511,
+        "largest": 0.8460481934470511
+      }
+    ],
+    "statistical_inference": {}
+  },
+  "repro": {
+    "greml_version": "0.92.0",
+    "gsolve_version": "0.28.0",
+    "solver": "pcg",
+    "backend": null,
+    "route": "ss_snp",
+    "threads": {
+      "marker_products": 4,
+      "marker_setup": 4,
+      "decode": 4,
+      "pedigree": 4,
+      "preconditioner": 4,
+      "vectors": 4
+    },
+    "result_recipe_sha256": "01454045243722cefb6b27705ee5e4b506c7b50ff656c0534078cf7948aa411c",
+    "elapsed_seconds": 8.103499900025781,
+    "sampled_peak_mib": 128.2109375,
+    "phases": {
+      "Bed marker preparation": 0.1247534,
+      "Data apply total": 0.16628300000000001,
+      "Fixed rank and prior certification": 0.0232239,
+      "Marker columns total": 0.013365400000000001,
+      "Marker forward total": 0.6909538999999995,
+      "Marker transpose total": 0.6114576999999999,
+      "Model apply total": 2.2331853999999987,
+      "Output": 0.0409684,
+      "Pcg dot total": 0.026435199999999996,
+      "Pcg update total": 0.017378900000000003,
+      "Pcg vector worker setup": 0.0002487,
+      "Pedigree backend solve total": 0.5792094000000003,
+      "Pedigree factor": 0.1274267,
+      "Pedigree map total": 0.7229353000000003,
+      "Pedigree numerical factorization": 0.0036104,
+      "Pedigree sweep total": 0.12899499999999992,
+      "Pedigree symbolic analysis": 0.1204396,
+      "Preconditioner apply total": 0.39818119999999974,
+      "Preconditioner backend solve total": 0.24722529999999981,
+      "Preconditioner factor": 0.3770965,
+      "Prediction": 2.3330156,
+      "Prior apply total": 0.0473025,
+      "Reconstruction and original residual": 0.0213368,
+      "Reconstruction total": 0.0079602,
+      "Right hand side transform": 0.0058587,
+      "Total": 3.2339874,
+      "Training data preparation": 0.0201283,
+      "Verify preparation": 0.0138732
+    }
+  }
+}

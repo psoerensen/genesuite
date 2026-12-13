@@ -1,0 +1,65 @@
+# Stochastic uncertainty, conditional on supplied covariances.
+schema: gsuite.model/v1-draft
+name: stochastic_genetic_uncertainty
+traits: [trait1, trait2]
+inputs:
+  observations:
+    type: table
+    file: data/phenotypes.csv
+    id: record_id
+    columns: {individual: sample_id, cohort: cohort, time: age_years}
+    responses: {trait1: y1, trait2: y2}
+  pedigree:
+    type: pedigree
+    file: data/pedigree.csv
+    columns: {individual: sample_id, parent1: parent_1, parent2: parent_2}
+  genotypes: {type: plink, prefix: data/genotypes, id: IID}
+relationships:
+  A: {type: pedigree, input: pedigree}
+  H:
+    type: single_step
+    pedigree: A
+    genotypes: genotypes
+    genomic: {adjustment: none, scale: 0.95, polygenic_weight: 0.0, independent_ridge: 0.05}
+covariances:
+  genetic:
+    - [1.0, 0.2]
+    - [0.2, 0.7]
+  individual_environment:
+    - [0.4, 0.1]
+    - [0.1, 0.6]
+  residual:
+    - [2.0, 0.3]
+    - [0.3, 1.5]
+model:
+  data: observations
+  fixed: factor(cohort) + time
+  random:
+    genetic: {group: individual, relationship: H, covariance: genetic}
+    individual_environment: {group: individual, covariance: individual_environment}
+  residual: residual
+analysis: {task: solve}
+execution:
+  formulation: ss_snp
+  solver: pcg
+  sparse_backend: pardiso
+  preconditioner: qnn_reuse
+  pedigree_factorization: ancestral_sweeps
+  convergence: {relative_tolerance: 1.0e-11, absolute_tolerance: 1.0e-13, maximum_iterations: 4000}
+  threads: {default: 4, marker_products: 4, marker_setup: 4, vectors: 2}
+output:
+  directory: results/multitrait-single-step-stochastic-uncertainty
+  predictions:
+    genetic_values: {effects: [genetic], levels: individuals}
+  uncertainty:
+    method: stochastic
+    effect: genetic
+    individuals: genotyped
+    traits: [trait1, trait2]
+    probes: 8
+    deflation_rank: 8
+    seed: 4401
+    maximum_solves: 16  # Posterior PCG queries: sketch rank plus residual probes.
+    maximum_reliability_mcse: 0.02
+    prior: {method: exact, maximum_individuals: 0}  # Genotyped Hii is exact without unit queries.
+  tables: [fixed_effects, random_effects, diagnostics]

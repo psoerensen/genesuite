@@ -1,14 +1,15 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GeneSuite</title><link rel="stylesheet" href="website/homepage.css"></head><body><div class="wrap" id="home">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GeneSuite</title><link rel="stylesheet" href="website/homepage.css"><link rel="stylesheet" href="assets/product-home.css"></head><body><div class="wrap" id="home">
   <header>
     <a class="brand" href="#home" aria-label="GeneSuite home">
       <svg viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 1C4 15 22 19 22 33M22 1C22 15 4 19 4 33M6 7H20M8 12H18M8 22H18M6 27H20"/></svg>
       GeneSuite
     </a>
     <nav aria-label="Main navigation">
-      <a href="standalone.html">Standalone application</a>
-      <a href="r-rstudio.html">R &amp; RStudio</a>
-      <a href="documentation.html">Documentation</a>
-      <a class="nav-contact" href="documentation.html#installation-and-support">Support</a>
+      <a href="documentation.html">Capabilities</a>
+      <a href="examples.html">Examples</a>
+      <a href="performance.html">Performance</a>
+      <a href="validation.html">Validation</a>
+      <a class="nav-contact" href="documentation.html#installation-and-support">Get access</a>
     </nav>
   </header>
 </div>
@@ -26,73 +27,103 @@
       </svg>
       <div class="hero-copy">
         <h1 id="hero-title">Genetic evaluation<br>and <em>genomic analysis</em></h1>
-        <p class="intro">Fit mixed models, estimate variance components and predict breeding values with pedigree, genomic or single-step data.</p>
+        <p class="intro">GeneSuite brings genomic data preparation, statistical modelling and breeding value prediction into one workflow for research and breeding. Review the evidence behind each result and share it in an interactive report.</p>
+        <div class="links product-actions">
+          <a class="button product-cta" href="examples.html">Explore example reports</a>
+          <a class="button" href="performance.html">See benchmark results</a>
+        </div>
       </div>
-      <p class="path-label">GeneSuite interfaces</p>
-      <div id="software-availability" class="entrances">
-        <article class="entrance primary">
-          <span class="tag">Licence required</span>
-          <h2>Standalone application</h2>
-          <p>Specify the data and model in YAML and run an analysis on a supported workstation or compute cluster.</p>
-          <a class="button" href="standalone.html">Application guide</a>
-        </article>
-        <article class="entrance">
-          <span class="tag">Saved results and development interfaces</span>
-          <h2>R &amp; RStudio</h2>
-          <p>Inspect and report saved analyses in RStudio or fit mixed models with the development R interfaces.</p>
-          <a class="button" href="r-rstudio.html">R &amp; RStudio guide</a>
-        </article>
-      </div>
+    </section>
+    <section class="product-results" aria-labelledby="benchmark-title">
+      <h2 id="benchmark-title">Selected results on simulated data</h2>
+      <ul class="product-metrics">
+        <li><a href="performance.html#single-step-prediction"><strong>2 million animals</strong><span>Complete four-trait single-step fit in 60.4 min, with 25.04 GiB peak native RAM.</span></a></li>
+        <li><a href="performance.html#rhe"><strong>2 min 31 s</strong><span>Genomic RHE and BLUP for 100,000 animals and four traits, including preparation and prediction.</span></a></li>
+        <li><a href="examples.html#multivariate-reml"><strong>30 covariance SEs</strong><span>Statistical standard errors from a converged five-trait pedigree AI-REML fit.</span></a></li>
+      </ul>
     </section>
   </div>
 
-  <section class="overview" id="platform">
+  <section class="overview" id="platform" aria-labelledby="evidence-title">
     <div class="wrap">
       <div class="section-top">
-        <h2 id="explore-workflows">GeneSuite workflows</h2>
-        <p>Follow the model, input and results guides through each step of a genetic evaluation.</p>
+        <h2 id="evidence-title">Scientific software for breeding programmes</h2>
+        <p>Choose a model that fits your breeding question, then inspect the estimates, predictions and checks from the same analysis.</p>
       </div>
-      <div class="flow">
-        <article class="step">
-          <svg viewBox="0 0 26 26" aria-hidden="true"><ellipse cx="13" cy="6" rx="9" ry="4"/><path d="M4 6V20C4 25 22 25 22 20V6M4 13C4 18 22 18 22 13"/></svg>
-          <h3>Prepare data</h3>
-          <p><a href="documentation.html#simulation">Simulate data with known truth</a> or <a href="documentation.html#genomic-data-preparation">prepare genomic inputs</a>.</p>
-        </article>
-        <article class="step">
-          <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 22H24M5 18V10M10 18V5M15 18V13M20 18V8"/></svg>
-          <h3>Estimate covariances</h3>
-          <p><a href="documentation.html#variance-components">Fit variance components</a> using RHE or a supported REML route.</p>
-        </article>
-        <article class="step">
-          <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 5L13 13L21 5M13 14V23"/><circle cx="5" cy="4" r="3"/><circle cx="21" cy="4" r="3"/></svg>
-          <h3>Predict breeding values</h3>
-          <p><a href="documentation.html#genetic-evaluation">Run BLUP</a> and assess <a href="documentation.html#prediction-uncertainty">prediction uncertainty</a> for eligible targets.</p>
-        </article>
-        <article class="step">
-          <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3H17L21 7V23H6ZM17 3V8H21M9 12H18M9 16H18M9 20H15"/></svg>
-          <h3>Report results</h3>
-          <p><a href="documentation.html#analysis-reports">Create a scientific report</a> from saved estimates, predictions and diagnostics.</p>
-        </article>
+      <div class="product-strengths">
+        <article><h3>Scientific and numerical validation</h3><p>Compare supported methods with independent reference calculations and check predictions against known breeding values in simulation.</p><a href="validation.html">Review the validation evidence</a></article>
+        <article><h3>Flexible statistical models</h3><p>Fit pedigree, genomic and single-step models, with support for multiple traits, repeated records and random regression.</p><a href="models.html">Explore model coverage</a></article>
+        <article><h3>Performance at scale</h3><p>See complete runtime, solver time and peak memory for large pedigree and genomic evaluations.</p><a href="performance.html">Inspect the benchmarks</a></article>
+        <article><h3>Transparent, reproducible results</h3><p>Reuse a YAML recipe and share a report that records the model, covariance source, uncertainty and fit diagnostics.</p><a href="examples.html">Open a scientific report</a></article>
       </div>
+    </div>
+  </section>
+
+  <section class="details wrap" aria-labelledby="explore-workflows">
+    <div class="section-top">
+      <h2 id="explore-workflows">From genomic data to breeding values</h2>
+    </div>
+    <ol class="product-workflow">
+      <li class="step">
+        <svg viewBox="0 0 26 26" aria-hidden="true"><ellipse cx="13" cy="6" rx="9" ry="4"/><path d="M4 6V20C4 25 22 25 22 20V6M4 13C4 18 22 18 22 13"/></svg>
+        <h3>Prepare data</h3>
+        <p>Align pedigree, genotypes and phenotypes, or simulate a population with known breeding values.</p>
+      </li>
+      <li class="step">
+        <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 22H24M5 18V10M10 18V5M15 18V11M20 18V8"/></svg>
+        <h3>Estimate covariances</h3>
+        <p>Fit genetic and residual covariances with RHE or a supported REML method.</p>
+      </li>
+      <li class="step">
+        <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 5L13 13L21 5M13 14V23"/><circle cx="5" cy="6" r="3"/><circle cx="21" cy="6" r="3"/></svg>
+        <h3>Predict and assess</h3>
+        <p>Predict breeding values and assess reliability where the model and prediction target support it.</p>
+      </li>
+      <li class="step">
+        <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3H17L21 7V23H6ZM17 3V8H21M9 12H18M9 16H18M9 20H15"/></svg>
+        <h3>Share the results</h3>
+        <p>Produce interactive HTML or PDF reports from saved estimates, predictions and diagnostics.</p>
+      </li>
+    </ol>
+    <a class="product-text-link" href="documentation.html">Explore GeneSuite capabilities</a>
+  </section>
+
+  <section class="overview" aria-labelledby="report-title">
+    <div class="wrap product-report">
+      <div>
+        <h2 id="report-title">See how genetic variance changes over time</h2>
+        <p>This two-trait random regression example uses 44,040 simulated record rows. Explore genetic variance and heritability over time, compare genetic correlations between time points, and inspect the covariance estimates behind them.</p>
+        <p class="product-actions links"><a class="button product-cta" href="assets/reports/random-regression/analysis.html">Open the interactive report</a><a class="product-text-link" href="examples.html">More examples</a></p>
+      </div>
+      <figure><img src="assets/reports/random-regression/figure.svg" width="640" loading="lazy" alt="Estimated genetic variance for the first trait across five reference time points"><figcaption>Trait 1 genetic variance on the reference time grid, from GeneSuite Report.</figcaption></figure>
     </div>
   </section>
 
   <section class="details wrap" id="software" aria-labelledby="software-title">
     <div class="section-top">
-      <h2 id="software-title">Install and run GeneSuite</h2>
-      <p>GeneSuite is built using the gsuite ecosystem, whose shared libraries also support other scientific applications. <a href="https://psoerensen.github.io/gtools/gsuite/">Explore the ecosystem</a>.</p>
+      <h2 id="software-title">Start an analysis</h2>
+      <p>Use an authorised Standalone build for a first evaluation, or explore saved results with GeneSuite Report and RStudio.</p>
     </div>
-    <div class="links">
-      <a class="button" href="docs/standalone-installation.html">Installation guide</a>
-      <a class="button" href="docs/standalone.html">Run a first model</a>
+    <div id="software-availability" class="entrances">
+      <article class="entrance primary">
+        <h3>Standalone application</h3>
+        <p>Run a supplied recipe on a workstation or compute cluster. Check access and build requirements before installation.</p>
+        <a class="button" href="docs/standalone.html#run-a-model">Run a first analysis</a>
+      </article>
+      <article class="entrance">
+        <h3>R &amp; RStudio</h3>
+        <p>Inspect saved results in RStudio. The mixed-model R interface requires a compatible development installation.</p>
+        <a class="button" href="r-rstudio.html">Explore R &amp; RStudio</a>
+      </article>
     </div>
+    <p class="product-status">Fast-REML is a <a href="fast-reml.html#qualification">research capability</a>. See <a href="validation.html#release-status">build availability and qualification limits</a>.</p>
   </section>
 </main>
 
 <div class="wrap">
   <footer>
-    <span>GeneSuite</span>
-    <span><a href="documentation.html">Workflows</a> · <a href="docs/standalone-validation.html">Validation</a> · <a href="documentation.html#installation-and-support">Support</a></span>
+    <span>GeneSuite is built using the <a href="https://psoerensen.github.io/gtools/gsuite/">gsuite ecosystem</a>.</span>
+    <span><a href="docs/standalone.html">Documentation</a> Â· <a href="validation.html">Validation</a> Â· <a href="documentation.html#installation-and-support">Get access and support</a></span>
   </footer>
 </div>
 </body></html>

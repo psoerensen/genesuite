@@ -43,7 +43,7 @@ def check(site):
         if product and PACKAGE_OR_BINARY.search(name):
             raise ValueError(f'Package distribution or native binary in product site: {name}')
         actual[name] = hashlib.sha256(file.read_bytes()).hexdigest()
-        if file.suffix in {'.html', '.css', '.js', '.json', '.txt', '.xml', '.svg', '.R', '.csv', '.yml'}:
+        if file.suffix in {'.html', '.css', '.js', '.json', '.txt', '.xml', '.svg', '.R', '.csv', '.yml', '.yaml'}:
             contents = file.read_text(encoding='utf-8')
             if PRIVATE.search(contents):
                 raise ValueError(f'Private path or credential marker: {name}')
@@ -56,8 +56,10 @@ def check(site):
     if product:
         redirects = inventory['redirects']
         product_pages = set(inventory['product_pages'])
-        if set(pages) != product_pages | redirects.keys() or product_pages & redirects.keys():
-            raise ValueError('Product page and redirect allowlists differ from the site')
+        report_pages = set(inventory.get('report_pages', []))
+        if (set(pages) != product_pages | report_pages | redirects.keys()
+                or product_pages & report_pages or (product_pages | report_pages) & redirects.keys()):
+            raise ValueError('Product pages, report pages and redirects differ from the site')
         for name, target in redirects.items():
             if not target.startswith('https://psoerensen.github.io/gtools/') or pages[name].links != [target, target]:
                 raise ValueError(f'Unexpected ecosystem redirect: {name}')

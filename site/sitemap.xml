@@ -22,15 +22,27 @@
     <loc>https://psoerensen.github.io/genesuite/documentation.html</loc>
   </url>
   <url>
+    <loc>https://psoerensen.github.io/genesuite/examples.html</loc>
+  </url>
+  <url>
     <loc>https://psoerensen.github.io/genesuite/fast-reml.html</loc>
   </url>
   <url>
     <loc>https://psoerensen.github.io/genesuite/index.html</loc>
   </url>
   <url>
+    <loc>https://psoerensen.github.io/genesuite/models.html</loc>
+  </url>
+  <url>
+    <loc>https://psoerensen.github.io/genesuite/performance.html</loc>
+  </url>
+  <url>
     <loc>https://psoerensen.github.io/genesuite/r-rstudio.html</loc>
   </url>
   <url>
     <loc>https://psoerensen.github.io/genesuite/standalone.html</loc>
+  </url>
+  <url>
+    <loc>https://psoerensen.github.io/genesuite/validation.html</loc>
   </url>
 </urlset>
