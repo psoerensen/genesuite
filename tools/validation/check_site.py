@@ -8,7 +8,9 @@ import re
 import sys
 from urllib.parse import unquote, urlsplit
 
-PRIVATE = re.compile(r'(?i)(?:[A-Z]:[/\\]+Users[/\\]|/home/[^/\s]+/|-----BEGIN (?:RSA |OPENSSH )?PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{30,})')
+PRIVATE = re.compile(r'(?i)(?:[A-Z]:[/\\]+Users[/\\]|/home/[^/\s]+/|qualification-m\d+-|private-git-history|-----BEGIN (?:RSA |OPENSSH )?PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{30,})')
+PACKAGE_OR_BINARY = re.compile(r'(?i)(?:^|/)(?:r-repository|src/contrib)(?:/|$)|\.(?:zip|tar|tar\.gz|tgz|tar\.xz|exe|dll|dylib|bin|so(?:\.\d+)*)$')
+SOURCE_DOWNLOAD = re.compile(r'''quarto-(?:code-tools-source|embed-source-code)|id=["']quarto-embedded-source-code-modal|download[^>]*\.qmd''')
 
 
 class Page(HTMLParser):
@@ -29,6 +31,7 @@ class Page(HTMLParser):
 def check(site):
     site = Path(site).resolve()
     inventory = json.loads((site.parent / 'site-inventory.json').read_text(encoding='utf-8'))
+    product = inventory['schema'] == 'genesuite.public_snapshot.v2'
     actual = {}
     pages = {}
     for file in site.rglob('*'):
@@ -37,21 +40,38 @@ def check(site):
         if not file.is_file():
             continue
         name = file.relative_to(site).as_posix()
+        if product and PACKAGE_OR_BINARY.search(name):
+            raise ValueError(f'Package distribution or native binary in product site: {name}')
         actual[name] = hashlib.sha256(file.read_bytes()).hexdigest()
         if file.suffix in {'.html', '.css', '.js', '.json', '.txt', '.xml', '.svg', '.R', '.csv', '.yml'}:
-            if PRIVATE.search(file.read_text(encoding='utf-8')):
+            contents = file.read_text(encoding='utf-8')
+            if PRIVATE.search(contents):
                 raise ValueError(f'Private path or credential marker: {name}')
+            if product and file.suffix == '.html' and SOURCE_DOWNLOAD.search(contents):
+                raise ValueError(f'Embedded source download in product page: {name}')
         if file.suffix == '.html':
             pages[name] = Page(file)
     if actual != inventory['files']:
         raise ValueError('Snapshot differs from the reviewed export; regenerate and review site-inventory.json')
+    if product:
+        redirects = inventory['redirects']
+        product_pages = set(inventory['product_pages'])
+        if set(pages) != product_pages | redirects.keys() or product_pages & redirects.keys():
+            raise ValueError('Product page and redirect allowlists differ from the site')
+        for name, target in redirects.items():
+            if not target.startswith('https://psoerensen.github.io/gtools/') or pages[name].links != [target, target]:
+                raise ValueError(f'Unexpected ecosystem redirect: {name}')
+        for row in json.loads((site / 'search.json').read_text(encoding='utf-8')):
+            if urlsplit(row['href']).path not in product_pages:
+                raise ValueError(f'Product search includes an excluded page: {row["href"]}')
     count = 0
     errors = []
     for name, page in pages.items():
         for link in page.links:
             url = urlsplit(link)
             if url.scheme or url.netloc:
-                continue
+                if url.netloc != 'psoerensen.github.io' or not url.path.startswith('/genesuite/'):
+                    continue
             path = unquote(url.path)
             if path.startswith('/genesuite/'):
                 path = path.removeprefix('/genesuite/')

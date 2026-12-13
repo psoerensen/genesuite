@@ -18,6 +18,21 @@ validation and numerical qualification. Read README.md before updates. For cross
 the optional local [agent overview](../gfactory/docs/agent-overview.md)
 provides orientation. Website builds and runtime use the public sources.
 
+## Product website scope
+
+Use the explicit product allowlist. Keep general R package documentation,
+tutorials and downloads on the ecosystem site, with stable references or
+redirects from the product website. Describe the availability of GeneSuite R
+and RStudio interfaces explicitly.
+
+## Fast-REML publication boundary
+
+Use **GeneSuite Fast-REML (F-REML)** for the new implementation in public
+material. Describe models, the statistical target, stochastic approximation,
+convergence evidence, performance, qualification and release limits. Keep
+unpublished derivations and implementation details in private documentation
+and evidence until approved. Retain the existing internal names and contracts.
+
 Use the audited exporter; do not copy private `_site` output or hand-edit
 generated HTML. Keep the existing gtools website unchanged unless the user
 explicitly requests a separate change there. Never include credentials,
