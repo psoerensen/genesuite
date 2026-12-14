@@ -14,9 +14,12 @@ GeneSuite workflows. Scientific definitions and capability evidence remain in
 Use supported ecosystem interfaces and the shared Analysis Report engine for
 product features. Breeding terminology, configuration and presentation belong
 in product content. Qualify integrated operation separately from scientific
-validation and numerical qualification. Read README.md before updates. For cross-repository work,
-the optional local [agent overview](../gfactory/docs/agent-overview.md)
-provides orientation. Website builds and runtime use the public sources.
+validation and numerical qualification. Read [README.md](README.md) before
+updates. Website builds and runtime use the public sources.
+
+For cross-repository development, read the local [Gfactory agent overview](../gfactory/docs/agent-overview.md)
+and the applicable `AGENTS.md` in each affected owner repository before editing
+that repository.
 
 ## Product website scope
 
