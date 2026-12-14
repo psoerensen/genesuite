@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="842" viewBox="0 0 1440 842"
+     role="img" aria-labelledby="title description">
+  <title id="title">Phased reference and genotype inference</title>
+  <desc id="description">Build or import a phased reference, or append new animals while preserving
+    existing phase. Reuse compatible ancestry estimates across versions. The reference supports
+    chip and low-pass imputation, allele assignment to a phased mother and father,
+    and optional breed-of-origin export. Phased targets and breed-labelled haplotypes also support
+    standalone local ancestry inference.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10.5" refY="6"
+            viewBox="0 0 12 12" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L12 6L0 12Z" fill="#546d84"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #17334d; }
+      .title { font-size: 41px; font-weight: 700; }
+      .heading { font-size: 25px; font-weight: 700; }
+      .reference { font-size: 31px; font-weight: 700; fill: #fff; }
+      .body { font-size: 21px; }
+      .muted { fill: #405b72; }
+      .card { stroke-width: 2; }
+      .blue { fill: #e8f1f7; stroke: #7198b4; }
+      .green { fill: #e6f3ee; stroke: #4b8e77; }
+      .purple { fill: #f1ecf7; stroke: #9377ab; }
+      .orange { fill: #fcefe6; stroke: #bd6c39; }
+      .link, .branch { fill: none; stroke: #546d84; stroke-width: 3; }
+      .link { marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1440" height="842" fill="#fff"/>
+  <text class="title" x="720" y="58" text-anchor="middle">Phased reference and genotype inference</text>
+
+  <g class="card blue">
+    <rect x="52" y="103" width="416" height="88" rx="14"/>
+    <rect x="512" y="103" width="416" height="88" rx="14"/>
+    <rect x="972" y="103" width="416" height="88" rx="14"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="heading" x="260" y="139">Dense reference genotypes</text>
+    <text class="body muted" x="260" y="167">Phase an initial panel</text>
+    <text class="heading" x="720" y="139">Existing phased panel</text>
+    <text class="body muted" x="720" y="167">Import aligned haplotypes</text>
+    <text class="heading" x="1180" y="139">New reference animals</text>
+    <text class="body muted" x="1180" y="167">Phase and append to the current panel</text>
+  </g>
+
+  <path class="link" d="M260 191V211H470V231"/>
+  <path class="link" d="M720 191V231"/>
+  <path class="link" d="M1180 191V211H970V231"/>
+  <rect class="card blue" x="340" y="231" width="760" height="148" rx="16"/>
+  <path d="M356 231H1084a16 16 0 0 1 16 16v41H340v-41a16 16 0 0 1 16-16Z" fill="#315f7e"/>
+  <g text-anchor="middle">
+    <text class="reference" x="720" y="270">Versioned phased reference</text>
+    <text class="body" x="720" y="317">Packed haplotypes, sample identities and marker map</text>
+    <text class="body muted" x="720" y="343">Keep existing phase when adding new animals</text>
+    <text class="body muted" x="720" y="367">Reuse compatible ancestry estimates across versions</text>
+  </g>
+
+  <path class="branch" d="M720 379V404H490"/>
+  <path class="link" d="M490 404V430"/>
+  <path class="link" d="M720 404H1180V430"/>
+  <rect class="card green" x="52" y="430" width="876" height="111" rx="14"/>
+  <rect class="card purple" x="972" y="430" width="416" height="111" rx="14"/>
+  <g text-anchor="middle">
+    <text class="heading" x="490" y="465">Genotype imputation</text>
+    <text class="body" x="490" y="495">SNP chip genotypes or low-pass sequence evidence</text>
+    <text class="body muted" x="490" y="522">Reference-based or pedigree-aware inference</text>
+    <text class="heading" x="1180" y="465">Standalone local ancestry</text>
+    <text class="body" x="1180" y="495">Phased target genotypes</text>
+    <text class="body muted" x="1180" y="522">Breed-labelled reference haplotypes</text>
+  </g>
+
+  <path class="link" d="M260 541V585"/>
+  <path class="link" d="M720 541V585"/>
+  <path class="link" d="M1180 541V585"/>
+  <rect class="card blue" x="52" y="585" width="416" height="94" rx="14"/>
+  <rect class="card green" x="512" y="585" width="416" height="94" rx="14"/>
+  <rect class="card purple" x="972" y="585" width="416" height="94" rx="14"/>
+  <g text-anchor="middle">
+    <text class="heading" x="260" y="624">Imputed genotype dosages</text>
+    <text class="body muted" x="260" y="651">Missing calls and untyped markers</text>
+    <text class="heading" x="720" y="616">Parent and breed of origin</text>
+    <text class="body" x="720" y="643">Chip data with mother and father phased</text>
+    <text class="body muted" x="720" y="667">Breed estimates use linked ancestry</text>
+    <text class="heading" x="1180" y="624">Local ancestry estimates</text>
+    <text class="body muted" x="1180" y="651">Ancestry along each phased copy</text>
+  </g>
+
+  <path class="link" d="M720 679V715"/>
+  <rect class="card orange" x="512" y="715" width="416" height="103" rx="14"/>
+  <g text-anchor="middle">
+    <text class="heading" x="720" y="750">Optional breed-of-origin export</text>
+    <text class="body" x="720" y="777">Alleles and breed labels for both parents</text>
+    <text class="body muted" x="720" y="802">Aligned markers and training frequencies</text>
+  </g>
+</svg>

@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Genomic reconstruction and crossbred prediction</title><link rel="stylesheet" href="website/documentation.css"></head><body class="docs-layout" data-gsuite-layout="1"><header class="dp-header"><div class="dp-header-inner"><a class="dp-brand" href="index.html"><svg viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 1C4 15 22 19 22 33M22 1C22 15 4 19 4 33M6 7H20M8 12H18M8 22H18M6 27H20"/></svg>GeneSuite</a><nav class="dp-topnav" aria-label="Main navigation"><a href="documentation.html" aria-current="page">Capabilities</a><a href="examples.html">Examples</a><a href="performance.html">Performance</a><a href="validation.html">Validation</a><a href="standalone.html">Standalone</a><a href="r-rstudio.html">R &amp; RStudio</a><a href="documentation.html#installation-and-support">Get access</a></nav><div class="dp-search"><label class="dp-sr" for="dp-search">Search documentation</label><input id="dp-search" type="search" placeholder="Search documentation…" autocomplete="off" data-search-index="search.json" data-site-root="./"><div class="dp-search-results" aria-live="polite" hidden></div></div></div></header><div id="quarto-content" class="dp-layout"><aside class="dp-side"><details class="dp-browse" open><summary>Browse documentation</summary><a class="dp-side-home" href="documentation.html">Documentation overview</a><details class="dp-group"><summary>GeneSuite workflows</summary><a href="standalone.html">Standalone application</a><a href="docs/genotype-preparation.html">Standalone inputs</a><a href="documentation.html#simulation">Simulation</a><a href="documentation.html#genomic-data-preparation">Genomic workflows</a><a href="documentation.html#variance-components">Variance component estimation</a><a href="documentation.html#genetic-evaluation">Genetic evaluation and prediction</a><a href="documentation.html#prediction-uncertainty">Prediction uncertainty</a><a href="documentation.html#analysis-reports">Scientific analysis reports</a><a href="documentation.html#installation-and-support">Installation and support</a></details><details class="dp-group"><summary>R &amp; RStudio</summary><a href="r-rstudio.html">Use Standalone results in R</a><a href="r-rstudio.html#mixed-models">Saved tables and plots</a><a href="r-rstudio.html#saved-results">Saved results and reports</a></details><details class="dp-group" open><summary>Standalone guides</summary><a href="examples.html">Scientific examples</a><a href="performance.html">Performance</a><a href="models.html">Models and estimators</a><a href="docs/standalone.html">First analysis</a><a href="docs/standalone-models.html">Model and YAML reference</a><a href="docs/breeding-models.html">Breeding models</a><a href="docs/standalone-results.html">Results and diagnostics</a><a href="validation.html">Validation and availability</a><a href="docs/standalone-validation.html">Standalone reference checks</a></details><div class="dp-side-footer"><a href="https://psoerensen.github.io/gtools/help.html">Help and requests</a></div></details></aside><main class="content dp-main dp-hub"><div class="dp-crumbs"><a href="documentation.html">Documentation</a> / Standalone guides</div><h1>Genomic reconstruction and crossbred prediction</h1>
+<p class="dp-lead">Build and update a phased reference, use genotype and pedigree evidence to reconstruct offspring genomes, and carry breed of origin into genetic evaluation.</p>
+<figure>
+  <img src="assets/reconstruction-workflow.svg" width="1000" style="max-width:100%;height:auto" alt="A phased reference supports incremental updates, chip or low-pass imputation, ancestry inference, and parental allele and breed-of-origin outputs.">
+  <figcaption>One phased reference can support repeated imputation batches and downstream ancestry-aware analyses.</figcaption>
+</figure>
+
+<h2 id="run-reconstruction">From genotype files to breed-of-origin predictions</h2>
+<ol>
+  <li><strong>Phase and update a reference.</strong> Supply a dense PLINK BED/BIM/FAM panel and an aligned genetic map. Append new animals on the same marker grid while preserving the ordered haplotypes of existing animals.</li>
+  <li><strong>Review parentage.</strong> Compare observed genotypes for offspring and eligible parents. Review proposed corrections and unresolved links before updating a pedigree.</li>
+  <li><strong>Impute offspring genotypes.</strong> Run <code>gsuite impute batch.yml</code> using aligned offspring genotypes and the phased reference. Retain the imputed dosages and coverage information.</li>
+  <li><strong>Infer ancestry and allele origin.</strong> Use labelled haplotypes and, where available, verified parentage and breed-registry information. Optional export retains paternal and maternal alleles, breed labels and compatible marker frequencies.</li>
+  <li><strong>Predict breeding values.</strong> Use phenotypes, pedigree and ancestry-aligned marker inputs in a breed-of-origin model. Compare shared, correlated or independent breed-specific SNP effects on the same prediction targets.</li>
+</ol>
+<p><a href="docs/standalone.html#update-a-phased-reference">Reference phasing and updates</a> · <a href="docs/standalone.html#verify-and-recover-parentage">Parentage review</a> · <a href="docs/standalone.html#offspring-chip-imputation">Imputation YAML and outputs</a> · <a href="models.html#model-boa-cor-fixed">Breed-of-origin prediction YAML</a>.</p>
+
+<h2 id="swim">Imputation with empirically derived founder haplotypes</h2>
+<p>The SWIM-based simulation used 2,000 reference animals and 500 offspring. Both chip masks were scored on the same 9,600 hidden SNPs on three pig autosomes. Higher dosage r² means closer agreement with the simulated diploid genotypes.</p>
+<div role="region" aria-label="SWIM dosage agreement by chip density" tabindex="0" style="overflow-x:auto">
+<table>
+<thead><tr><th scope="col">Workflow</th><th scope="col">Dosage r², 20% chip</th><th scope="col">Dosage r², 10% chip</th></tr></thead>
+<tbody>
+<tr><th scope="row">GeneSuite</th><td>0.99713</td><td>0.99403</td></tr>
+<tr><th scope="row">AlphaPeel</th><td>0.99362</td><td>0.98713</td></tr>
+<tr><th scope="row">Beagle</th><td>0.94558</td><td>0.82744</td></tr>
+</tbody>
+</table>
+</div>
+<p>GeneSuite reused a phased reference and both recorded parents. AlphaPeel used the recorded pedigree in joint inference. Beagle phased the same dense reference genotypes and performed population imputation without pedigree links. Adding registry and pedigree information to the GeneSuite ancestry analysis raised maternal breed accuracy from <strong>86.32%</strong> with population evidence to <strong>99.74%</strong>.</p>
+
+<h2 id="mating-schemes">Terminal crosses, rotations and composite populations</h2>
+<p>Simulations with synthetic founders used the same three-autosome map, 2,000 reference animals and 500 held-out offspring per mating scheme and replicate. Results span two replicates per scheme. Both recorded parents were available for the imputation comparison.</p>
+<div role="region" aria-label="Dosage agreement by breeding scheme" tabindex="0" style="overflow-x:auto">
+<table>
+<thead><tr><th scope="col">Mating scheme</th><th scope="col">Dosage r², 20% chip</th><th scope="col">Dosage r², 10% chip</th></tr></thead>
+<tbody>
+<tr><th scope="row">Three-way terminal cross</th><td>0.99864–0.99869</td><td>0.99709–0.99710</td></tr>
+<tr><th scope="row">Two-breed rotation, generation 12</th><td>0.99861–0.99865</td><td>0.99698–0.99712</td></tr>
+<tr><th scope="row">Three-breed rotation, generation 12</th><td>0.99858–0.99863</td><td>0.99705–0.99707</td></tr>
+<tr><th scope="row">Closed three-breed composite</th><td>0.99869–0.99871</td><td>0.99713–0.99715</td></tr>
+</tbody>
+</table>
+</div>
+<p>In the generation-12 three-breed rotation, recovery of maternal ancestry breakpoints was 40.4% within 0.1 cM and 76.7% within 0.5 cM with a 10% chip and estimated parental phase and ancestry. Breakpoint recall measures localization of a breed change. Dosage agreement, parental allele accuracy and breed assignment accuracy measure different outputs.</p>
+<p>With the true parents in the candidate pool, genotype-based parentage recovered all 2,000 masked links across the two generation-12 replicates. When 400 links had no true parent available, 395 remained unresolved and five received incorrect proposals. Review of proposed links matters when the candidate pool is incomplete.</p>
+
+<h2 id="breed-of-origin-prediction">Breed-of-origin prediction in 100,000 animals</h2>
+<p>Three models used the same 60,000 training records, 50,000 markers and 10,000 hold-outs, including 1,000 genotyped candidates. They used known local ancestry, supplied covariance parameters, pedigree, local ancestry proportions and fixed breed fractions.</p>
+<div role="region" aria-label="Held-out breeding value correlation by SNP-effect model" tabindex="0" style="overflow-x:auto">
+<table>
+<thead><tr><th scope="col">SNP-effect model</th><th scope="col">Genotyped candidate correlation</th><th scope="col">Ungenotyped candidate correlation</th></tr></thead>
+<tbody>
+<tr><th scope="row">Shared marker effects</th><td>0.5657</td><td>0.5302</td></tr>
+<tr><th scope="row">Partially shared marker effects</th><td>0.6200</td><td>0.5329</td></tr>
+<tr><th scope="row">Independent breed-of-origin effects</th><td>0.6209</td><td>0.5329</td></tr>
+</tbody>
+</table>
+</div>
+<p>Breed-dependent marker effects improved correlation with true breeding values most for genotyped candidates in this simulation. The shared-effect fit had the highest mean true breeding value among its top-decile genotyped candidates. The comparison uses known ancestry. The imputation and breakpoint results above measure the quality of reconstructed inputs under separate designs.</p>
+<p><a href="models.html#model-boa-cor-reml">Breed-of-origin model configurations</a> · <a href="docs/breeding-models.html">Breeding models</a> · <a href="examples.html">Scientific Analysis Reports</a>.</p>
+<div class="dp-page-footer"><a href="docs/standalone.html">Standalone documentation</a><a href="validation.html">Validation and availability</a><a href="https://psoerensen.github.io/gtools/gsuite/">gsuite ecosystem</a></div></main><aside class="dp-toc" aria-label="On this page"><strong>On this page</strong><a href="#run-reconstruction">From genotype files to breed-of-origin predictions</a><a href="#swim">Imputation with empirically derived founder haplotypes</a><a href="#mating-schemes">Terminal crosses, rotations and composite populations</a><a href="#breed-of-origin-prediction">Breed-of-origin prediction in 100,000 animals</a></aside></div><script src="website/documentation.js" defer></script></body></html>

@@ -1,32 +1,1388 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Models and estimators</title><link rel="stylesheet" href="website/documentation.css"></head><body class="docs-layout" data-gsuite-layout="1"><header class="dp-header"><div class="dp-header-inner"><a class="dp-brand" href="index.html"><svg viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 1C4 15 22 19 22 33M22 1C22 15 4 19 4 33M6 7H20M8 12H18M8 22H18M6 27H20"/></svg>GeneSuite</a><nav class="dp-topnav" aria-label="Main navigation"><a href="documentation.html" aria-current="page">Capabilities</a><a href="examples.html">Examples</a><a href="performance.html">Performance</a><a href="validation.html">Validation</a><a href="standalone.html">Standalone</a><a href="r-rstudio.html">R &amp; RStudio</a><a href="documentation.html#installation-and-support">Get access</a></nav><div class="dp-search"><label class="dp-sr" for="dp-search">Search documentation</label><input id="dp-search" type="search" placeholder="Search documentation…" autocomplete="off" data-search-index="search.json" data-site-root="./"><div class="dp-search-results" aria-live="polite" hidden></div></div></div></header><div id="quarto-content" class="dp-layout"><aside class="dp-side"><details class="dp-browse" open><summary>Browse documentation</summary><a class="dp-side-home" href="documentation.html">Documentation overview</a><details class="dp-group"><summary>GeneSuite workflows</summary><a href="standalone.html">Standalone application</a><a href="docs/genotype-preparation.html">Standalone inputs</a><a href="documentation.html#simulation">Simulation</a><a href="documentation.html#genomic-data-preparation">Genomic workflows</a><a href="documentation.html#variance-components">Variance component estimation</a><a href="documentation.html#genetic-evaluation">Genetic evaluation and prediction</a><a href="documentation.html#prediction-uncertainty">Prediction uncertainty</a><a href="documentation.html#analysis-reports">Scientific analysis reports</a><a href="documentation.html#installation-and-support">Installation and support</a></details><details class="dp-group"><summary>R &amp; RStudio</summary><a href="r-rstudio.html">GeneSuite interfaces in R</a><a href="r-rstudio.html#mixed-models">Mixed models and inference</a><a href="r-rstudio.html#saved-results">Saved results and reports</a></details><details class="dp-group" open><summary>Standalone guides</summary><a href="examples.html">Scientific examples</a><a href="performance.html">Performance</a><a href="models.html" aria-current="page">Models and estimators</a><a href="docs/standalone.html">First analysis</a><a href="docs/standalone-models.html">Model and YAML reference</a><a href="docs/breeding-models.html">Breeding models</a><a href="docs/standalone-results.html">Results and diagnostics</a><a href="validation.html">Validation and availability</a><a href="docs/standalone-validation.html">Standalone reference checks</a></details><div class="dp-side-footer"><a href="https://psoerensen.github.io/gtools/help.html">Help and requests</a></div></details></aside><main class="content dp-main dp-hub"><div class="dp-crumbs"><a href="documentation.html">Documentation</a> / Standalone guides</div><h1>Models and estimators</h1>
-<p class="dp-lead">Use the same data and model definition to compare compatible estimators or to predict from supplied covariance parameters.</p>
-<p>The table summarizes model families represented in the Standalone capability registry and retained scientific examples. Availability depends on the recipe, statistical assumptions, installed build and numerical backend. <code>gsuite capabilities</code> describes the build's model contracts. <code>gsuite validate model.yml</code> checks the specific recipe before a fit.</p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Models and estimators</title><link rel="stylesheet" href="assets/model-catalogue.css"><link rel="stylesheet" href="website/documentation.css"></head><body class="docs-layout" data-gsuite-layout="1"><header class="dp-header"><div class="dp-header-inner"><a class="dp-brand" href="index.html"><svg viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 1C4 15 22 19 22 33M22 1C22 15 4 19 4 33M6 7H20M8 12H18M8 22H18M6 27H20"/></svg>GeneSuite</a><nav class="dp-topnav" aria-label="Main navigation"><a href="documentation.html" aria-current="page">Capabilities</a><a href="examples.html">Examples</a><a href="performance.html">Performance</a><a href="validation.html">Validation</a><a href="standalone.html">Standalone</a><a href="r-rstudio.html">R &amp; RStudio</a><a href="documentation.html#installation-and-support">Get access</a></nav><div class="dp-search"><label class="dp-sr" for="dp-search">Search documentation</label><input id="dp-search" type="search" placeholder="Search documentation…" autocomplete="off" data-search-index="search.json" data-site-root="./"><div class="dp-search-results" aria-live="polite" hidden></div></div></div></header><div id="quarto-content" class="dp-layout"><aside class="dp-side"><details class="dp-browse" open><summary>Browse documentation</summary><a class="dp-side-home" href="documentation.html">Documentation overview</a><details class="dp-group"><summary>GeneSuite workflows</summary><a href="standalone.html">Standalone application</a><a href="docs/genotype-preparation.html">Standalone inputs</a><a href="documentation.html#simulation">Simulation</a><a href="documentation.html#genomic-data-preparation">Genomic workflows</a><a href="documentation.html#variance-components">Variance component estimation</a><a href="documentation.html#genetic-evaluation">Genetic evaluation and prediction</a><a href="documentation.html#prediction-uncertainty">Prediction uncertainty</a><a href="documentation.html#analysis-reports">Scientific analysis reports</a><a href="documentation.html#installation-and-support">Installation and support</a></details><details class="dp-group"><summary>R &amp; RStudio</summary><a href="r-rstudio.html">Use Standalone results in R</a><a href="r-rstudio.html#mixed-models">Saved tables and plots</a><a href="r-rstudio.html#saved-results">Saved results and reports</a></details><details class="dp-group" open><summary>Standalone guides</summary><a href="examples.html">Scientific examples</a><a href="performance.html">Performance</a><a href="models.html" aria-current="page">Models and estimators</a><a href="docs/standalone.html">First analysis</a><a href="docs/standalone-models.html">Model and YAML reference</a><a href="docs/breeding-models.html">Breeding models</a><a href="docs/standalone-results.html">Results and diagnostics</a><a href="validation.html">Validation and availability</a><a href="docs/standalone-validation.html">Standalone reference checks</a></details><div class="dp-side-footer"><a href="https://psoerensen.github.io/gtools/help.html">Help and requests</a></div></details></aside><main class="content dp-main dp-hub"><div class="dp-crumbs"><a href="documentation.html">Documentation</a> / Standalone guides</div><h1>Models and estimators</h1>
+<p class="dp-lead">Choose a genetic model, then compare the estimation, prediction and uncertainty options available for that model.</p>
+<p>Combine fixed covariates and factors with pedigree, genomic or single-step random effects. Model multiple traits, missing or repeated records, maternal effects, longitudinal random regression, and structured genetic or residual covariance.</p>
 
-<h2 id="availability">Availability by model family</h2>
-<div role="region" aria-label="Model availability table" tabindex="0" style="overflow-x:auto">
-<table>
-  <thead><tr><th scope="col">Model</th><th scope="col">RHE</th><th scope="col">AI-REML</th><th scope="col">Fast-REML in Standalone</th><th scope="col">BLUP</th><th scope="col">Statistical uncertainty</th><th scope="col">Prediction uncertainty</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">Pedigree and crossed effects</th><td>Supported recipes</td><td>Compiled exact</td><td>Unavailable</td><td>Supported</td><td>Eligible exact compiled fits</td><td>Selected targets on eligible routes</td></tr>
-    <tr><th scope="row">Genomic relationships and single step</th><td>Supported recipes</td><td>Compiled or packed, by model</td><td>Unavailable</td><td>Supported</td><td>Eligible exact compiled fits</td><td>Selected targets and qualified reliability</td></tr>
-    <tr><th scope="row">Repeated records, additional effects and missing traits</th><td>Recipe-dependent</td><td>Recipe-dependent</td><td>Unavailable</td><td>Supported</td><td>Eligible exact compiled fits</td><td>Depends on the prediction target</td></tr>
-    <tr><th scope="row">Direct–maternal effects</th><td>Ordinary RHE example</td><td>Compiled model dependent</td><td>Unavailable</td><td>Supported</td><td>Subject to exact-fit inference checks</td><td>Check the joint-effect target and route</td></tr>
-    <tr><th scope="row">Longitudinal and random regression</th><td>Supported recipes</td><td>Compiled model dependent</td><td>Unavailable</td><td>Supported</td><td>Depends on residual model and fit</td><td>Depends on the curve or contrast target</td></tr>
-    <tr><th scope="row">Factor analysis and environment interactions</th><td>Supported moment-fitting recipes</td><td>Compiled exact</td><td>Unavailable</td><td>Supported</td><td>Requires supported information and inference checks</td><td>Check the prediction target and route</td></tr>
-    <tr><th scope="row">Genetic groups, metafounders and ancestry</th><td>Specialized recipes</td><td>Specialized recipes</td><td>Unavailable</td><td>Supported with restrictions</td><td>Requires a qualified route and estimable parameters</td><td>Selected supported targets</td></tr>
-    <tr><th scope="row">Marker-summary inference</th><td>Separate summary recipe</td><td>Separate summary REML recipe</td><td>Unavailable</td><td>SNPBLUP under the declared summary model</td><td>Depends on the inference route</td><td>Selected supported targets</td></tr>
-  </tbody>
-</table>
+<h2 id="estimate">Choose an analysis method</h2>
+<dl>
+  <dt>Randomized Haseman–Elston regression (RHE)</dt>
+  <dd>Estimate covariance components using moments. Eligible models can add one weighted update from ordinary RHE estimates. <a href="examples.html#weighted-rhe">Run a weighted RHE example</a>.</dd>
+  <dt>AI-REML</dt>
+  <dd>Estimate covariance components by restricted maximum likelihood for pedigree, genomic and single-step models. Fit multiple traits, random effects and structured residuals with the specified fixed effects. Eligible exact fits report statistical standard errors for covariance parameters and genetic correlations. <a href="examples.html#exact-ai-reml">Run an exact AI-REML example</a>.</dd>
+  <dt>Fast-REML (F-REML)</dt>
+  <dd>Estimate covariance components at scale. Evaluation covers pedigree, genomic and single-step fits, and extends to scores and prediction for structured mixed models. <a href="fast-reml.html#availability">Supported interfaces and scope</a>.</dd>
+  <dt>BLUP</dt>
+  <dd>Predict breeding values and other random effects using supplied or fitted covariances. Request PEV, prediction error covariance, reliability or accuracy for eligible effects, trajectories and selection indices.</dd>
+</dl>
+<p>Use <code>gsuite capabilities</code> to list YAML model families and <code>gsuite validate model.yml</code> to check the model and inputs. Use <code>--exe</code> with <code>validate</code> to check the selected native driver. <a href="docs/standalone-models.html">YAML and estimator reference</a> · <a href="examples.html#run-an-example">Runnable examples</a>.</p>
+<p>Run <a href="examples.html#plink-prediction">pedigree-free SNP-BLUP</a> from PLINK and phenotypes, or try <a href="fast-reml.html#plink-example">single-step Fast-REML</a> with a pedigree blend. Eligible genomic and single-step models support selected prediction uncertainty.</p>
+
+<h2 id="availability">Catalogue of 79 model configurations</h2>
+<p>RHE estimates and BLUP predictions passed for <strong>78 configurations</strong>. Of those, <strong>75 passed all requested outputs</strong> and three had limited reliability precision. Open a row for the model structure, method coverage, uncertainty and YAML. The catalogue recipes show retained study specifications and may require separate input data.</p>
+<p>Each row distinguishes method availability for the linked YAML from evidence on related models. For packed Fast-REML, the PLINK relationship must use sample centering and an unadjusted pedigree blend. Run <code>gsuite validate</code> on your estimation recipe.</p>
+
+<div class="model-catalogue">
+  <form class="model-filters" aria-label="Filter the model catalogue" hidden>
+    <div><label for="model-query">Search models</label><input id="model-query" type="search" placeholder="e.g. maternal or AR(1)"></div>
+    <div><label for="model-family">Model family</label><select id="model-family"><option value="">All model families</option></select></div>
+    <div><label for="model-relationship">Relationship</label><select id="model-relationship"><option value="">All relationships</option></select></div>
+    <div><label for="model-method">Method evidence</label><select id="model-method">
+      <option value="">All methods</option><option value="rhe">Ordinary RHE</option><option value="weighted-rhe">Once-weighted RHE</option><option value="ai">AI-REML</option>
+      <option value="fast-reml">Fast-REML</option><option value="blup">BLUP</option>
+    </select></div>
+    <button type="reset">Clear filters</button>
+  </form>
+  <p id="model-results" role="status">79 models</p>
+  <div id="model-entries">
+<!-- BEGIN generated model entries -->
+  <details id="model-ancestry-cor-fixed" data-family="Ancestry and breed of origin" data-relationship="Pedigree and phased ancestry" data-methods="ai rhe blup" data-search="Ancestry and breed of origin Pedigree and phased ancestry ancestry-cor-fixed">
+    <summary><strong>Correlated ancestry effects with fixed total covariance</strong><span>1 trait · Pedigree and phased ancestry</span></summary>
+    <p>Uses local ancestry or ancestry-labelled marker effects alongside pedigree.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree and phased ancestry</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Permanent environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with one residual variance</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Ordinary ancestry estimator only</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Scope unverified</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>See inference available for the ancestry-specific route</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Selected targets on eligible routes</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/192-ancestry-cor-fixed/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/192-ancestry-cor-fixed/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-ancestry-partial-lap" data-family="Ancestry and breed of origin" data-relationship="Pedigree and phased ancestry" data-methods="ai rhe blup" data-search="Ancestry and breed of origin Pedigree and phased ancestry ancestry-partial-lap">
+    <summary><strong>Partial local ancestry proportions</strong><span>2 traits · Pedigree and phased ancestry</span></summary>
+    <p>Uses local ancestry or ancestry-labelled marker effects alongside pedigree.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree and phased ancestry</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Permanent environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Ordinary ancestry estimator only</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Scope unverified</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>See inference available for the ancestry-specific route</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Requested in the recipe. Check target and precision.</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/120-ancestry-partial-lap/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/120-ancestry-partial-lap/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-boa-cor-fixed" data-family="Ancestry and breed of origin" data-relationship="Pedigree and phased ancestry" data-methods="ai rhe blup" data-search="Ancestry and breed of origin Pedigree and phased ancestry boa-cor-fixed">
+    <summary><strong>Correlated breed-of-origin effects with fixed total covariance</strong><span>1 trait · Pedigree and phased ancestry</span></summary>
+    <p>Uses local ancestry or ancestry-labelled marker effects alongside pedigree.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree and phased ancestry</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Permanent environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with one residual variance</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Ordinary ancestry estimator only</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Scope unverified</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>See inference available for the ancestry-specific route</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Requested in the recipe. Check target and precision.</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/192-boa-cor-fixed/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/192-boa-cor-fixed/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-boa-cor-longitudinal" data-family="Ancestry and breed of origin" data-relationship="Pedigree and phased ancestry" data-methods="ai rhe blup" data-search="Ancestry and breed of origin Pedigree and phased ancestry boa-cor-longitudinal">
+    <summary><strong>Longitudinal breed-of-origin effects</strong><span>1 trait · Pedigree and phased ancestry</span></summary>
+    <p>Uses local ancestry or ancestry-labelled marker effects alongside pedigree.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree and phased ancestry</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Permanent environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with one residual variance</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Ordinary ancestry estimator only</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Scope unverified</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>See inference available for the ancestry-specific route</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Requested in the recipe. Check target and precision.</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/192-boa-cor-longitudinal/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/192-boa-cor-longitudinal/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-boa-cor-reml" data-family="Ancestry and breed of origin" data-relationship="Pedigree and phased ancestry" data-methods="ai rhe blup" data-search="Ancestry and breed of origin Pedigree and phased ancestry boa-cor-reml">
+    <summary><strong>Correlated breed-of-origin effects with REML</strong><span>1 trait · Pedigree and phased ancestry</span></summary>
+    <p>Uses local ancestry or ancestry-labelled marker effects alongside pedigree.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree and phased ancestry</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Permanent environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with one residual variance</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Ordinary ancestry estimator only</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Scope unverified</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>See inference available for the ancestry-specific route</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Requested in the recipe. Check target and precision.</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/192-boa-cor-reml/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/192-boa-cor-reml/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-boa-cor-stochastic-reml" data-family="Ancestry and breed of origin" data-relationship="Pedigree and phased ancestry" data-methods="ai rhe blup" data-search="Ancestry and breed of origin Pedigree and phased ancestry boa-cor-stochastic-reml">
+    <summary><strong>Correlated breed-of-origin effects with stochastic REML</strong><span>1 trait · Pedigree and phased ancestry</span></summary>
+    <p>Uses local ancestry or ancestry-labelled marker effects alongside pedigree.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree and phased ancestry</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Permanent environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with one residual variance</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Ordinary ancestry estimator only</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Scope unverified</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>See inference available for the ancestry-specific route</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Requested in the recipe. Check target and precision.</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/192-boa-cor-stochastic-reml/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/192-boa-cor-stochastic-reml/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-boa-partial-lbp-reml" data-family="Ancestry and breed of origin" data-relationship="Pedigree and phased ancestry" data-methods="ai rhe blup" data-search="Ancestry and breed of origin Pedigree and phased ancestry boa-partial-lbp-reml">
+    <summary><strong>Partial breed proportions with REML</strong><span>2 traits · Pedigree and phased ancestry</span></summary>
+    <p>Uses local ancestry or ancestry-labelled marker effects alongside pedigree.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree and phased ancestry</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Permanent environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Ordinary ancestry estimator only</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Scope unverified</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>See inference available for the ancestry-specific route</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Requested in the recipe. Check target and precision.</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/120-boa-partial-lbp-reml/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/120-boa-partial-lbp-reml/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-boa-partial-lbp-stochastic-reml" data-family="Ancestry and breed of origin" data-relationship="Pedigree and phased ancestry" data-methods="ai rhe blup" data-search="Ancestry and breed of origin Pedigree and phased ancestry boa-partial-lbp-stochastic-reml">
+    <summary><strong>Partial breed proportions with stochastic REML</strong><span>2 traits · Pedigree and phased ancestry</span></summary>
+    <p>Uses local ancestry or ancestry-labelled marker effects alongside pedigree.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree and phased ancestry</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Permanent environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Ordinary ancestry estimator only</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Scope unverified</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>See inference available for the ancestry-specific route</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Requested in the recipe. Check target and precision.</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/120-boa-partial-lbp-reml/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/120-boa-partial-lbp-reml/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-boa-partial-lbp" data-family="Ancestry and breed of origin" data-relationship="Pedigree and phased ancestry" data-methods="ai rhe blup" data-search="Ancestry and breed of origin Pedigree and phased ancestry boa-partial-lbp">
+    <summary><strong>Local breed proportions with partial assignments</strong><span>2 traits · Pedigree and phased ancestry</span></summary>
+    <p>Uses local ancestry or ancestry-labelled marker effects alongside pedigree.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree and phased ancestry</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Permanent environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Ordinary ancestry estimator only</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Scope unverified</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>See inference available for the ancestry-specific route</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Requested in the recipe. Check target and precision.</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/120-boa-partial-lbp/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/120-boa-partial-lbp/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-boa-partial-uncor" data-family="Ancestry and breed of origin" data-relationship="Pedigree and phased ancestry" data-methods="ai rhe blup" data-search="Ancestry and breed of origin Pedigree and phased ancestry boa-partial-uncor">
+    <summary><strong>Partial ancestry with independent breed effects</strong><span>1 trait · Pedigree and phased ancestry</span></summary>
+    <p>Uses local ancestry or ancestry-labelled marker effects alongside pedigree.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree and phased ancestry</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Permanent environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with one residual variance</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Ordinary ancestry estimator only</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Scope unverified</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>See inference available for the ancestry-specific route</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Requested in the recipe. Check target and precision.</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/192-boa-partial-uncor/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/192-boa-partial-uncor/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-boa-uncor-fixed" data-family="Ancestry and breed of origin" data-relationship="Pedigree and phased ancestry" data-methods="ai rhe blup" data-search="Ancestry and breed of origin Pedigree and phased ancestry boa-uncor-fixed">
+    <summary><strong>Independent breed-of-origin effects with fixed total covariance</strong><span>1 trait · Pedigree and phased ancestry</span></summary>
+    <p>Uses local ancestry or ancestry-labelled marker effects alongside pedigree.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree and phased ancestry</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Permanent environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with one residual variance</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Ordinary ancestry estimator only</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Scope unverified</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>See inference available for the ancestry-specific route</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Requested in the recipe. Check target and precision.</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/192-boa-uncor-fixed/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/192-boa-uncor-fixed/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-direct-maternal-single-step" data-family="Direct and maternal effects" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Direct and maternal effects Single-step SNP-BLUP direct-maternal-single-step">
+    <summary><strong>Direct and maternal genetic effects in single-step SNP-BLUP</strong><span>1 trait · Single-step SNP-BLUP</span></summary>
+    <p>Models direct and maternal genetic effects jointly, with different record incidence.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Maternal environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with one residual variance</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Sparse weighted route. Bounded packed fixture passed</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses an independent ridge or missing pedigree blend. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-direct-maternal-single-step/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-direct-maternal-single-step/model-vc.yml">Estimation YAML</a> · <a href="assets/reports/direct-maternal/analysis.html">Related Analysis Report</a></p>
+  </details>
+  <details id="model-factor-analytic-reml" data-family="Factor-analytic models" data-relationship="Independent groups" data-methods="ai rhe blup fast-reml" data-search="Factor-analytic models Independent groups factor-analytic-reml">
+    <summary><strong>Factor-analytic model with group effects</strong><span>3 traits · Independent groups</span></summary>
+    <p>Uses shared factors and specific variances to represent trait covariance.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Independent groups</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Ordinary moments followed by factor fitting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-factor-analytic-reml/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-factor-analytic-reml/model-vc.yml">Estimation YAML</a> · <a href="assets/reports/factor-analytic-rhe/analysis.html">Related Analysis Report</a></p>
+  </details>
+  <details id="model-hybrid-gca-sca" data-family="Genotype by environment and hybrid models" data-relationship="Supplied relationship" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Genotype by environment and hybrid models Supplied relationship hybrid-gca-sca">
+    <summary><strong>Hybrid general and specific combining ability</strong><span>1 trait · Supplied relationship</span></summary>
+    <p>Models genetic performance across environments or partitions hybrid combining ability.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Supplied relationship</dd></div>
+      <div><dt>Random effects</dt><dd>Gca1, Gca2, Sca</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with one residual variance</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Compatible weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Exact selected targets evaluated</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/576-hybrid-gca-sca/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/576-hybrid-gca-sca/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-longitudinal-ar1" data-family="Longitudinal and random regression" data-relationship="Pedigree" data-methods="ai rhe blup fast-reml" data-search="Longitudinal and random regression Pedigree longitudinal-ar1">
+    <summary><strong>Repeated records with AR(1) residuals</strong><span>1 trait · Pedigree</span></summary>
+    <p>Models changes across time using the specified trajectory or serial covariance.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Individual environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>AR(1) within groups</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Profiled ordinary estimator only</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone with named covariance start. Supply the residual covariance and correlation starts in the estimation recipe.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Selected prediction uncertainty available through a compatible route</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-longitudinal-ar1/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-longitudinal-ar1/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-longitudinal-exponential" data-family="Longitudinal and random regression" data-relationship="Pedigree" data-methods="ai rhe blup fast-reml" data-search="Longitudinal and random regression Pedigree longitudinal-exponential">
+    <summary><strong>Repeated records with exponential residual correlation</strong><span>1 trait · Pedigree</span></summary>
+    <p>Models changes across time using the specified trajectory or serial covariance.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Individual environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Exponential correlation within groups</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Profiled ordinary estimator only</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone with named covariance start. Supply the residual covariance and correlation starts in the estimation recipe.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Selected prediction uncertainty available through a compatible route</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-longitudinal-exponential/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-longitudinal-exponential/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multienvironment-factor-analytic" data-family="Genotype by environment and hybrid models" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe blup" data-search="Genotype by environment and hybrid models Single-step SNP-BLUP multienvironment-factor-analytic">
+    <summary><strong>Genotype-by-environment interaction with factor-analytic covariance</strong><span>5 traits · Single-step SNP-BLUP</span></summary>
+    <p>Models genetic performance across environments or partitions hybrid combining ability.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Ordinary moments followed by factor fitting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses an independent ridge or missing pedigree blend. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multienvironment-factor-analytic/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multienvironment-factor-analytic/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-combined-base" data-family="Genetic groups and metafounders" data-relationship="Pedigree" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Genetic groups and metafounders Pedigree multitrait-combined-base">
+    <summary><strong>Multitrait combined base</strong><span>2 traits · Pedigree</span></summary>
+    <p>Models differences among ancestral groups or their relationships to the genetic base.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Ancestral means</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Sparse weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Exact fit with specified covariance blocks fixed.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-combined-base/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-combined-base/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-dominance" data-family="Additive and dominance" data-relationship="Additive and dominance genomic" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Additive and dominance Additive and dominance genomic multitrait-dominance">
+    <summary><strong>Multitrait dominance</strong><span>2 traits · Additive and dominance genomic</span></summary>
+    <p>Partitions additive and dominance genetic variation.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Additive and dominance genomic</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Dominance</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Compatible weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Requested in the recipe. Check target and precision.</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/1024-multitrait-dominance/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/1024-multitrait-dominance/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-estimated-gamma" data-family="Genetic groups and metafounders" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Genetic groups and metafounders Single-step SNP-BLUP multitrait-estimated-gamma">
+    <summary><strong>Multitrait single-step with estimated metafounder relationships</strong><span>2 traits · Single-step SNP-BLUP</span></summary>
+    <p>Models differences among ancestral groups or their relationships to the genetic base.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Individual environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Sparse weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses metafounders. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-estimated-gamma/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-estimated-gamma/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-external-covariance" data-family="Supplied relationship models" data-relationship="Supplied relationship" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Supplied relationship models Supplied relationship multitrait-external-covariance">
+    <summary><strong>Multitrait external covariance</strong><span>2 traits · Supplied relationship</span></summary>
+    <p>Uses a supplied relationship kernel for the specified random effect.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Supplied relationship</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Separate residual covariance by group</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Sparse weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/1024-multitrait-external-covariance/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/1024-multitrait-external-covariance/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-factor-analytic" data-family="Factor-analytic models" data-relationship="Pedigree" data-methods="ai rhe blup fast-reml" data-search="Factor-analytic models Pedigree multitrait-factor-analytic">
+    <summary><strong>Multitrait factor-analytic</strong><span>3 traits · Pedigree</span></summary>
+    <p>Uses shared factors and specific variances to represent trait covariance.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Ordinary moments followed by factor fitting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-factor-analytic/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-factor-analytic/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-fixed-genetic-groups" data-family="Genetic groups and metafounders" data-relationship="Pedigree" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Genetic groups and metafounders Pedigree multitrait-fixed-genetic-groups">
+    <summary><strong>Multitrait fixed genetic groups</strong><span>2 traits · Pedigree</span></summary>
+    <p>Models differences among ancestral groups or their relationships to the genetic base.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Ancestral means</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Sparse weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-fixed-genetic-groups/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-fixed-genetic-groups/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-genetic-groups" data-family="Genetic groups and metafounders" data-relationship="Pedigree" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Genetic groups and metafounders Pedigree multitrait-genetic-groups">
+    <summary><strong>Multitrait genetic groups</strong><span>2 traits · Pedigree</span></summary>
+    <p>Models differences among ancestral groups or their relationships to the genetic base.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Ancestral means</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Sparse weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Exact fit with specified covariance blocks fixed.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-genetic-groups/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-genetic-groups/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-longitudinal-exponential" data-family="Longitudinal and random regression" data-relationship="Pedigree" data-methods="ai rhe blup fast-reml" data-search="Longitudinal and random regression Pedigree multitrait-longitudinal-exponential">
+    <summary><strong>Multitrait longitudinal exponential</strong><span>2 traits · Pedigree</span></summary>
+    <p>Models changes across time using the specified trajectory or serial covariance.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Exponential correlation within groups, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Profiled ordinary estimator only</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Selected prediction uncertainty available through a compatible route</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-longitudinal-exponential/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-longitudinal-exponential/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-metafounders" data-family="Genetic groups and metafounders" data-relationship="Pedigree" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Genetic groups and metafounders Pedigree multitrait-metafounders">
+    <summary><strong>Multitrait metafounders</strong><span>2 traits · Pedigree</span></summary>
+    <p>Models differences among ancestral groups or their relationships to the genetic base.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Sparse weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-metafounders/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-metafounders/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-nested-regression" data-family="Longitudinal and random regression" data-relationship="Pedigree" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Longitudinal and random regression Pedigree multitrait-nested-regression">
+    <summary><strong>Multitrait regression with nested random effects</strong><span>2 traits · Pedigree</span></summary>
+    <p>Models changes across time using the specified trajectory or serial covariance.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Local environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Sparse weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Exact covariance export has a 40-coordinate limit</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-nested-regression/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-nested-regression/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-nonseparable-residual" data-family="Structured observations and residuals" data-relationship="Pedigree" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Structured observations and residuals Pedigree multitrait-nonseparable-residual">
+    <summary><strong>Multitrait nonseparable residual</strong><span>2 traits · Pedigree</span></summary>
+    <p>Accounts for the specified observation weights, incidence or covariance across records.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Supplied trait-by-occasion covariance blocks</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Sparse weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-nonseparable-residual/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-nonseparable-residual/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-observation-precision" data-family="Structured observations and residuals" data-relationship="Pedigree" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Structured observations and residuals Pedigree multitrait-observation-precision">
+    <summary><strong>Multitrait observation precision</strong><span>2 traits · Pedigree</span></summary>
+    <p>Accounts for the specified observation weights, incidence or covariance across records.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record with record precision weights and measurement error</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Sparse weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-observation-precision/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-observation-precision/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-packed-combined-base" data-family="Genetic groups and metafounders" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Genetic groups and metafounders Single-step SNP-BLUP multitrait-packed-combined-base">
+    <summary><strong>Combined genetic base in multitrait single-step SNP-BLUP</strong><span>2 traits · Single-step SNP-BLUP</span></summary>
+    <p>Models differences among ancestral groups or their relationships to the genetic base.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Individual environment, Ancestral means</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Sparse weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Exact fit with specified covariance blocks fixed.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses metafounders. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-packed-combined-base/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-packed-combined-base/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-packed-fixed-groups" data-family="Genetic groups and metafounders" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Genetic groups and metafounders Single-step SNP-BLUP multitrait-packed-fixed-groups">
+    <summary><strong>Fixed genetic group effects in multitrait single-step SNP-BLUP</strong><span>2 traits · Single-step SNP-BLUP</span></summary>
+    <p>Models differences among ancestral groups or their relationships to the genetic base.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Individual environment, Ancestral means</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Sparse weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses an independent ridge or missing pedigree blend. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-packed-fixed-groups/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-packed-fixed-groups/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-packed-genetic-groups" data-family="Genetic groups and metafounders" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Genetic groups and metafounders Single-step SNP-BLUP multitrait-packed-genetic-groups">
+    <summary><strong>Random genetic group effects in multitrait single-step SNP-BLUP</strong><span>2 traits · Single-step SNP-BLUP</span></summary>
+    <p>Models differences among ancestral groups or their relationships to the genetic base.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Individual environment, Ancestral means</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Sparse weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Exact fit with specified covariance blocks fixed.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses an independent ridge or missing pedigree blend. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-packed-genetic-groups/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-packed-genetic-groups/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-packed-metafounders" data-family="Genetic groups and metafounders" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Genetic groups and metafounders Single-step SNP-BLUP multitrait-packed-metafounders">
+    <summary><strong>Metafounders in multitrait single-step SNP-BLUP</strong><span>2 traits · Single-step SNP-BLUP</span></summary>
+    <p>Models differences among ancestral groups or their relationships to the genetic base.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Individual environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Sparse weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses metafounders. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-packed-metafounders/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-packed-metafounders/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-packed-reml-slq" data-family="Single-step SNP-BLUP" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Single-step SNP-BLUP Single-step SNP-BLUP multitrait-packed-reml-slq">
+    <summary><strong>Multitrait single-step REML with a stochastic likelihood</strong><span>2 traits · Single-step SNP-BLUP</span></summary>
+    <p>Combines marker and pedigree information in a single genetic evaluation.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Retained weighted fit passed</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses an independent ridge or missing pedigree blend. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-packed-reml-slq/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-packed-reml-slq/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-packed-reml" data-family="Single-step SNP-BLUP" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Single-step SNP-BLUP Single-step SNP-BLUP multitrait-packed-reml">
+    <summary><strong>Multitrait single-step REML with exact traces</strong><span>2 traits · Single-step SNP-BLUP</span></summary>
+    <p>Combines marker and pedigree information in a single genetic evaluation.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Retained weighted fit passed</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses an independent ridge or missing pedigree blend. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-packed-reml/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-packed-reml/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-pedigree" data-family="Pedigree animal models" data-relationship="Pedigree" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Pedigree animal models Pedigree multitrait-pedigree">
+    <summary><strong>Multitrait pedigree</strong><span>2 traits · Pedigree</span></summary>
+    <p>Models additive genetic effects using pedigree relationships.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Retained weighted fit passed</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Selected prediction uncertainty available through a compatible route</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-pedigree/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-pedigree/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-phantom-groups" data-family="Genetic groups and metafounders" data-relationship="Pedigree" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Genetic groups and metafounders Pedigree multitrait-phantom-groups">
+    <summary><strong>Multitrait phantom groups</strong><span>2 traits · Pedigree</span></summary>
+    <p>Models differences among ancestral groups or their relationships to the genetic base.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Ancestral means</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Sparse weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-phantom-groups/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-phantom-groups/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-random-regression" data-family="Longitudinal and random regression" data-relationship="Pedigree" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Longitudinal and random regression Pedigree multitrait-random-regression">
+    <summary><strong>Multitrait random regression</strong><span>2 traits · Pedigree</span></summary>
+    <p>Models changes across time using the specified trajectory or serial covariance.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Individual environment, Site visit</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Sparse weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Selected coefficient and trajectory PEV evaluated. Stochastic trajectory precision limited.</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-random-regression/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-random-regression/model-vc.yml">Estimation YAML</a> · <a href="assets/reports/random-regression/analysis.html">Related Analysis Report</a></p>
+  </details>
+  <details id="model-multitrait-single-step-ar1" data-family="Structured observations and residuals" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe blup" data-search="Structured observations and residuals Single-step SNP-BLUP multitrait-single-step-ar1">
+    <summary><strong>Multitrait single-step with AR(1) residuals</strong><span>2 traits · Single-step SNP-BLUP</span></summary>
+    <p>Accounts for the specified observation weights, incidence or covariance across records.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>AR(1) within groups, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Profiled ordinary estimator only</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses an independent ridge or missing pedigree blend. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-single-step-ar1/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-single-step-ar1/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-single-step-information-uncertainty" data-family="Prediction uncertainty and contrasts" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Prediction uncertainty and contrasts Single-step SNP-BLUP multitrait-single-step-information-uncertainty">
+    <summary><strong>Single-step reliability with covariance information</strong><span>2 traits · Single-step SNP-BLUP</span></summary>
+    <p>Evaluates the prediction targets or contrasts requested by the recipe.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Individual environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Compatible weighted route. Recipe untested with weighting; run prediction and uncertainty separately</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses an independent ridge or missing pedigree blend. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Reliability precision partial</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-single-step-information-uncertainty/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-single-step-information-uncertainty/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-single-step-long" data-family="Longitudinal and random regression" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Longitudinal and random regression Single-step SNP-BLUP multitrait-single-step-long">
+    <summary><strong>Multitrait single-step with repeated records</strong><span>5 traits · Single-step SNP-BLUP</span></summary>
+    <p>Models changes across time using the specified trajectory or serial covariance.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Site, Family, Individual environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Compatible weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses pedigree-moment adjustment. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Exact covariance export has a 40-coordinate limit</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-multiple-effects-5trait/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-multiple-effects-5trait/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-single-step-pilot-uncertainty" data-family="Prediction uncertainty and contrasts" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Prediction uncertainty and contrasts Single-step SNP-BLUP multitrait-single-step-pilot-uncertainty">
+    <summary><strong>Single-step reliability with probe allocation</strong><span>2 traits · Single-step SNP-BLUP</span></summary>
+    <p>Evaluates the prediction targets or contrasts requested by the recipe.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Individual environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Compatible weighted route. Recipe untested with weighting; run prediction and uncertainty separately</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses an independent ridge or missing pedigree blend. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Reliability precision partial</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-single-step-pilot-uncertainty/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-single-step-pilot-uncertainty/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-single-step-stochastic-uncertainty" data-family="Prediction uncertainty and contrasts" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Prediction uncertainty and contrasts Single-step SNP-BLUP multitrait-single-step-stochastic-uncertainty">
+    <summary><strong>Single-step reliability from stochastic prediction error</strong><span>2 traits · Single-step SNP-BLUP</span></summary>
+    <p>Evaluates the prediction targets or contrasts requested by the recipe.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Individual environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Compatible weighted route. Recipe untested with weighting; run prediction and uncertainty separately</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses an independent ridge or missing pedigree blend. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Reliability precision partial</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-single-step-stochastic-uncertainty/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-single-step-stochastic-uncertainty/model-vc.yml">Estimation YAML</a> · <a href="assets/reports/stochastic-uncertainty/analysis.html">Related Analysis Report</a></p>
+  </details>
+  <details id="model-multitrait-single-step-uncertainty" data-family="Prediction uncertainty and contrasts" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Prediction uncertainty and contrasts Single-step SNP-BLUP multitrait-single-step-uncertainty">
+    <summary><strong>Single-step reliability for selected targets</strong><span>2 traits · Single-step SNP-BLUP</span></summary>
+    <p>Evaluates the prediction targets or contrasts requested by the recipe.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Individual environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Compatible weighted route. Recipe untested with weighting; run prediction and uncertainty separately</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses an independent ridge or missing pedigree blend. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Exact selected targets evaluated</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-single-step-uncertainty/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-single-step-uncertainty/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-single-step" data-family="Single-step SNP-BLUP" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Single-step SNP-BLUP Single-step SNP-BLUP multitrait-single-step">
+    <summary><strong>Multitrait single-step</strong><span>5 traits · Single-step SNP-BLUP</span></summary>
+    <p>Combines marker and pedigree information in a single genetic evaluation.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Site, Family, Individual environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Compatible weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses pedigree-moment adjustment. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Exact covariance export has a 40-coordinate limit</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-multiple-effects-5trait/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-multiple-effects-5trait/model-vc.yml">Estimation YAML</a> · <a href="assets/reports/single-step/analysis.html">Related Analysis Report</a></p>
+  </details>
+  <details id="model-multitrait-sparse-relationship" data-family="Supplied relationship models" data-relationship="Supplied relationship" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Supplied relationship models Supplied relationship multitrait-sparse-relationship">
+    <summary><strong>Multitrait sparse relationship</strong><span>2 traits · Supplied relationship</span></summary>
+    <p>Uses a supplied relationship kernel for the specified random effect.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Supplied relationship</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Retained weighted fit passed</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-sparse-relationship/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-sparse-relationship/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-ssgblup-apy-plink" data-family="APY single-step GBLUP" data-relationship="Single-step GBLUP (APY)" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="APY single-step GBLUP Single-step GBLUP (APY) multitrait-ssgblup-apy-plink">
+    <summary><strong>Multitrait APY ssGBLUP from PLINK genotypes</strong><span>2 traits · Single-step GBLUP (APY)</span></summary>
+    <p>Uses a core and noncore genomic relationship representation with a pedigree.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step GBLUP (APY)</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Individual environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Compatible weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-ssgblup-apy-plink/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-ssgblup-apy-plink/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-ssgblup-apy" data-family="APY single-step GBLUP" data-relationship="Single-step GBLUP (APY)" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="APY single-step GBLUP Single-step GBLUP (APY) multitrait-ssgblup-apy">
+    <summary><strong>Multitrait ssGBLUP with supplied APY blocks</strong><span>2 traits · Single-step GBLUP (APY)</span></summary>
+    <p>Uses a core and noncore genomic relationship representation with a pedigree.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step GBLUP (APY)</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Individual environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Compatible weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-ssgblup-apy/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-ssgblup-apy/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-ssgblup-genetic-groups" data-family="Genetic groups and metafounders" data-relationship="Single-step GBLUP" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Genetic groups and metafounders Single-step GBLUP multitrait-ssgblup-genetic-groups">
+    <summary><strong>Multitrait ssGBLUP genetic groups</strong><span>2 traits · Single-step GBLUP</span></summary>
+    <p>Models differences among ancestral groups or their relationships to the genetic base.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step GBLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Individual environment, Ancestral means</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Sparse weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-ssgblup-genetic-groups/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-ssgblup-genetic-groups/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-ssgblup-metafounders" data-family="Genetic groups and metafounders" data-relationship="Single-step GBLUP" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Genetic groups and metafounders Single-step GBLUP multitrait-ssgblup-metafounders">
+    <summary><strong>Multitrait ssGBLUP metafounders</strong><span>2 traits · Single-step GBLUP</span></summary>
+    <p>Models differences among ancestral groups or their relationships to the genetic base.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step GBLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Individual environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Sparse weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-ssgblup-metafounders/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multitrait-ssgblup-metafounders/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-ssgblup" data-family="Single-step GBLUP" data-relationship="Single-step GBLUP" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Single-step GBLUP Single-step GBLUP multitrait-ssgblup">
+    <summary><strong>Multitrait ssGBLUP</strong><span>2 traits · Single-step GBLUP</span></summary>
+    <p>Combines pedigree and genomic relationships in an animal model.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step GBLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Individual environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Compatible weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-ssgblup/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-ssgblup/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multitrait-weighted-incidence" data-family="Structured observations and residuals" data-relationship="Pedigree" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Structured observations and residuals Pedigree multitrait-weighted-incidence">
+    <summary><strong>Multitrait weighted incidence</strong><span>2 traits · Pedigree</span></summary>
+    <p>Accounts for the specified observation weights, incidence or covariance across records.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Sparse weighted route. Matched family fixture passed</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-weighted-incidence/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-multitrait-weighted-incidence/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-multivariate-serial-reml" data-family="Structured observations and residuals" data-relationship="Independent groups" data-methods="ai rhe blup fast-reml" data-search="Structured observations and residuals Independent groups multivariate-serial-reml">
+    <summary><strong>Multivariate model with separable serial residuals</strong><span>2 traits · Independent groups</span></summary>
+    <p>Accounts for the specified observation weights, incidence or covariance across records.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Independent groups</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>AR(1) within groups, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Profiled ordinary estimator only</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multivariate-serial-reml/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-multivariate-serial-reml/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-packed-additional-covariance-reml" data-family="Repeatability and multiple effects" data-relationship="Single-step SNP-BLUP" data-methods="ai" data-search="Repeatability and multiple effects Single-step SNP-BLUP packed-additional-covariance-reml">
+    <summary><strong>Single-step genetic and individual environmental effects</strong><span>2 traits · Single-step SNP-BLUP</span></summary>
+    <p>Separates genetic effects from persistent individual environmental effects. The original four-founder design confounds the two individual-level covariance components.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Individual environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Replacement design</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Original split design unidentifiable. Weighted fit on separate design unverified</dd></div>
+      <div><dt>AI-REML</dt><dd>Replacement design. Joint AI-REML was evaluated on a separate connected 180-animal design.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses an independent ridge or missing pedigree blend. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Replacement design</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Separate variance components are unidentifiable on the original design</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="assets/tutorial/packed-additional-covariance-reml.yml">YAML example</a> · <a href="#catalogue-evidence">Identifiability and the separate model design</a></p>
+  </details>
+  <details id="model-prediction-contrasts" data-family="Prediction uncertainty and contrasts" data-relationship="Pedigree" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Prediction uncertainty and contrasts Pedigree prediction-contrasts">
+    <summary><strong>Prediction contrasts</strong><span>2 traits · Pedigree</span></summary>
+    <p>Evaluates the prediction targets or contrasts requested by the recipe.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Compatible weighted route. Recipe untested with weighting; run prediction and uncertainty separately</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Exact selected targets evaluated</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-prediction-contrasts/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/10k-prediction-contrasts/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-reml-random-intercept" data-family="Random-intercept models" data-relationship="Independent groups" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Random-intercept models Independent groups reml-random-intercept">
+    <summary><strong>Random-intercept REML</strong><span>1 trait · Independent groups</span></summary>
+    <p>Fits an independent group-level random intercept.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Independent groups</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with one residual variance</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Retained weighted fit passed</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-reml-random-intercept/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-reml-random-intercept/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-single-step-ar1" data-family="Structured observations and residuals" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe blup" data-search="Structured observations and residuals Single-step SNP-BLUP single-step-ar1">
+    <summary><strong>Single-step with AR(1) residuals</strong><span>1 trait · Single-step SNP-BLUP</span></summary>
+    <p>Accounts for the specified observation weights, incidence or covariance across records.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Individual environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>AR(1) within groups</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Profiled ordinary estimator only</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses an independent ridge or missing pedigree blend. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-single-step-ar1/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-single-step-ar1/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-single-step-exponential" data-family="Structured observations and residuals" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe blup" data-search="Structured observations and residuals Single-step SNP-BLUP single-step-exponential">
+    <summary><strong>Single-step with exponential residual correlation</strong><span>1 trait · Single-step SNP-BLUP</span></summary>
+    <p>Accounts for the specified observation weights, incidence or covariance across records.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Individual environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Exponential correlation within groups</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Profiled ordinary estimator only</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses an independent ridge or missing pedigree blend. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-single-step-exponential/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-single-step-exponential/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-spatial-field-trial" data-family="Spatial field trials" data-relationship="Pedigree" data-methods="ai rhe blup fast-reml" data-search="Spatial field trials Pedigree spatial-field-trial">
+    <summary><strong>Field trial with separable spatial residuals</strong><span>1 trait · Pedigree</span></summary>
+    <p>Estimates genetic effects while modelling correlation along field rows and columns.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Separable row and column AR(1) within fields</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Profiled ordinary estimator only</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-field24-spatial-field-trial/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-field24-spatial-field-trial/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-smoke" data-family="Single-step SNP-BLUP" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Single-step SNP-BLUP Single-step SNP-BLUP smoke">
+    <summary><strong>Single-step additive model with a small marker panel</strong><span>2 traits · Single-step SNP-BLUP</span></summary>
+    <p>Combines marker and pedigree information in a single genetic evaluation.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Retained weighted fit passed</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses pedigree-moment adjustment. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-smoke/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-smoke/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-single_trait" data-family="Single-step SNP-BLUP" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Single-step SNP-BLUP Single-step SNP-BLUP single_trait">
+    <summary><strong>Single-trait additive single-step model</strong><span>1 trait · Single-step SNP-BLUP</span></summary>
+    <p>Combines marker and pedigree information in a single genetic evaluation.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with one residual variance</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Retained weighted fit passed</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses pedigree-moment adjustment. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-single_trait/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-single_trait/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-five_trait" data-family="Single-step SNP-BLUP" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Single-step SNP-BLUP Single-step SNP-BLUP five_trait">
+    <summary><strong>Five-trait additive single-step model</strong><span>5 traits · Single-step SNP-BLUP</span></summary>
+    <p>Combines marker and pedigree information in a single genetic evaluation.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Compatible weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses pedigree-moment adjustment. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-five_trait/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/2048-five_trait/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-large-pedigree-1trait" data-family="Pedigree animal models" data-relationship="Pedigree" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Pedigree animal models Pedigree large-pedigree-1trait">
+    <summary><strong>Single-trait pedigree in a larger example</strong><span>1 trait · Pedigree</span></summary>
+    <p>Models additive genetic effects using pedigree relationships.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with one residual variance</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Retained weighted fit passed</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Selected prediction uncertainty available through a compatible route</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-pedigree-1trait/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-pedigree-1trait/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-large-single-step-1trait" data-family="Single-step SNP-BLUP" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Single-step SNP-BLUP Single-step SNP-BLUP large-single-step-1trait">
+    <summary><strong>Single-trait single-step SNP-BLUP in a larger example</strong><span>1 trait · Single-step SNP-BLUP</span></summary>
+    <p>Combines marker and pedigree information in a single genetic evaluation.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with one residual variance</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Retained weighted fit passed</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses pedigree-moment adjustment. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-single-step-1trait/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-single-step-1trait/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-large-pedigree-2trait" data-family="Pedigree animal models" data-relationship="Pedigree" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Pedigree animal models Pedigree large-pedigree-2trait">
+    <summary><strong>Two-trait pedigree in a larger example</strong><span>2 traits · Pedigree</span></summary>
+    <p>Models additive genetic effects using pedigree relationships.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Retained weighted fit passed</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Selected prediction uncertainty available through a compatible route</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-pedigree-2trait/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-pedigree-2trait/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-large-single-step-2trait" data-family="Single-step SNP-BLUP" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Single-step SNP-BLUP Single-step SNP-BLUP large-single-step-2trait">
+    <summary><strong>Two-trait single-step SNP-BLUP in a larger example</strong><span>2 traits · Single-step SNP-BLUP</span></summary>
+    <p>Combines marker and pedigree information in a single genetic evaluation.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Retained weighted fit passed</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses pedigree-moment adjustment. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-single-step-2trait/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-single-step-2trait/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-large-pedigree-5trait" data-family="Pedigree animal models" data-relationship="Pedigree" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Pedigree animal models Pedigree large-pedigree-5trait">
+    <summary><strong>Five-trait pedigree in a larger example</strong><span>5 traits · Pedigree</span></summary>
+    <p>Models additive genetic effects using pedigree relationships.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Compatible weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Selected prediction uncertainty available through a compatible route</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-pedigree-5trait/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-pedigree-5trait/model-vc.yml">Estimation YAML</a> · <a href="assets/reports/multivariate-reml/analysis.html">Related Analysis Report</a></p>
+  </details>
+  <details id="model-large-single-step-5trait" data-family="Single-step SNP-BLUP" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Single-step SNP-BLUP Single-step SNP-BLUP large-single-step-5trait">
+    <summary><strong>Five-trait single-step SNP-BLUP in a larger example</strong><span>5 traits · Single-step SNP-BLUP</span></summary>
+    <p>Combines marker and pedigree information in a single genetic evaluation.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Compatible weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses pedigree-moment adjustment. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-single-step-5trait/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-single-step-5trait/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-large-repeatability-1trait" data-family="Repeatability and multiple effects" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Repeatability and multiple effects Single-step SNP-BLUP large-repeatability-1trait">
+    <summary><strong>Single-trait repeatability in a larger example</strong><span>1 trait · Single-step SNP-BLUP</span></summary>
+    <p>Separates genetic effects from persistent individual environmental effects.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Permanent environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with one residual variance</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Retained weighted fit passed</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses pedigree-moment adjustment. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-repeatability-1trait/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-repeatability-1trait/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-large-repeatability-2trait" data-family="Repeatability and multiple effects" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Repeatability and multiple effects Single-step SNP-BLUP large-repeatability-2trait">
+    <summary><strong>Two-trait repeatability in a larger example</strong><span>2 traits · Single-step SNP-BLUP</span></summary>
+    <p>Separates genetic effects from persistent individual environmental effects.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Permanent environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Retained weighted fit passed</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses pedigree-moment adjustment. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-repeatability-2trait/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-repeatability-2trait/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-large-repeatability-5trait" data-family="Repeatability and multiple effects" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Repeatability and multiple effects Single-step SNP-BLUP large-repeatability-5trait">
+    <summary><strong>Five-trait repeatability in a larger example</strong><span>5 traits · Single-step SNP-BLUP</span></summary>
+    <p>Separates genetic effects from persistent individual environmental effects.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic, Permanent environment</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Compatible weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses pedigree-moment adjustment. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-repeatability-5trait/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-repeatability-5trait/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-large-factor-analytic-5trait" data-family="Factor-analytic models" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe blup" data-search="Factor-analytic models Single-step SNP-BLUP large-factor-analytic-5trait">
+    <summary><strong>Five-trait factor-analytic in a larger example</strong><span>5 traits · Single-step SNP-BLUP</span></summary>
+    <p>Uses shared factors and specific variances to represent trait covariance.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Ordinary moments followed by factor fitting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses pedigree-moment adjustment. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-factor-analytic-5trait/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-factor-analytic-5trait/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-large-apy-1trait" data-family="APY single-step GBLUP" data-relationship="Single-step GBLUP (APY)" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="APY single-step GBLUP Single-step GBLUP (APY) large-apy-1trait">
+    <summary><strong>Single-trait APY ssGBLUP with a reduced core</strong><span>1 trait · Single-step GBLUP (APY)</span></summary>
+    <p>Uses a core and noncore genomic relationship representation with a pedigree.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step GBLUP (APY)</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with one residual variance</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Compatible weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-apy-1trait/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-apy-1trait/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-large-random-intercept-reml" data-family="Random-intercept models" data-relationship="Independent groups" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Random-intercept models Independent groups large-random-intercept-reml">
+    <summary><strong>Random-intercept REML in a larger example</strong><span>1 trait · Independent groups</span></summary>
+    <p>Fits an independent group-level random intercept.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Independent groups</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with one residual variance</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Retained weighted fit passed</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-random-intercept-reml/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-random-intercept-reml/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-large-ssgblup-fullcore-1trait" data-family="APY single-step GBLUP" data-relationship="Single-step GBLUP (APY)" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="APY single-step GBLUP Single-step GBLUP (APY) large-ssgblup-fullcore-1trait">
+    <summary><strong>Single-trait ssGBLUP with a full genomic core</strong><span>1 trait · Single-step GBLUP (APY)</span></summary>
+    <p>Uses a core and noncore genomic relationship representation with a pedigree.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step GBLUP (APY)</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with one residual variance</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Compatible weighted route. Recipe untested with weighting</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-ssgblup-fullcore-1trait/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-ssgblup-fullcore-1trait/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-large-matching-ss-snp-1trait" data-family="Single-step SNP-BLUP" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Single-step SNP-BLUP Single-step SNP-BLUP large-matching-ss-snp-1trait">
+    <summary><strong>Single-trait SNP-BLUP with matched ssGBLUP covariance</strong><span>1 trait · Single-step SNP-BLUP</span></summary>
+    <p>Combines marker and pedigree information in a single genetic evaluation.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with one residual variance</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Retained weighted fit passed</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses an independent ridge or missing pedigree blend. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-matching-ss-snp-1trait/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-matching-ss-snp-1trait/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-large-pedigree-reml" data-family="Pedigree animal models" data-relationship="Pedigree" data-methods="ai rhe weighted-rhe blup fast-reml" data-search="Pedigree animal models Pedigree large-pedigree-reml">
+    <summary><strong>Pedigree covariance estimation in a larger example</strong><span>1 trait · Pedigree</span></summary>
+    <p>Models additive genetic effects using pedigree relationships.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Pedigree</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with one residual variance</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Retained weighted fit passed</dd></div>
+      <div><dt>AI-REML</dt><dd>Evaluated. Scope depends on the fitted blocks and relationship specification.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Standalone fit route. Numerical and statistical qualification varies by model and data.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Selected prediction uncertainty available through a compatible route</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-pedigree-reml/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-pedigree-reml/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-large-packed-reml-1trait" data-family="Single-step SNP-BLUP" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Single-step SNP-BLUP Single-step SNP-BLUP large-packed-reml-1trait">
+    <summary><strong>Single-trait REML with a packed single-step model</strong><span>1 trait · Single-step SNP-BLUP</span></summary>
+    <p>Combines marker and pedigree information in a single genetic evaluation.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with one residual variance</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Retained weighted fit passed</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses pedigree-moment adjustment. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-packed-reml-1trait/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-packed-reml-1trait/model-vc.yml">Estimation YAML</a></p>
+  </details>
+  <details id="model-large-packed-reml-2trait" data-family="Single-step SNP-BLUP" data-relationship="Single-step SNP-BLUP" data-methods="ai rhe weighted-rhe blup" data-search="Single-step SNP-BLUP Single-step SNP-BLUP large-packed-reml-2trait">
+    <summary><strong>Two-trait REML with a packed single-step model</strong><span>2 traits · Single-step SNP-BLUP</span></summary>
+    <p>Combines marker and pedigree information in a single genetic evaluation.</p>
+    <dl>
+      <div><dt>Relationship</dt><dd>Single-step SNP-BLUP</dd></div>
+      <div><dt>Random effects</dt><dd>Genetic</dd></div>
+      <div><dt>Residual covariance</dt><dd>Independent across records, with trait covariance within a record</dd></div>
+      <div><dt>Ordinary RHE</dt><dd>Passed</dd></div>
+      <div><dt>Once-weighted RHE</dt><dd>Retained weighted fit passed</dd></div>
+      <div><dt>AI-REML</dt><dd>Compatible route. Check the estimator and free covariance blocks for this recipe.</dd></div>
+      <div><dt>Fast-REML</dt><dd>Outside packed Fast-REML. This YAML uses pedigree-moment adjustment. See the pedigree-blended PLINK example.</dd></div>
+      <div><dt>BLUP</dt><dd>Passed</dd></div>
+      <div><dt>Statistical uncertainty</dt><dd>Available on eligible converged compiled exact fits</dd></div>
+      <div><dt>Prediction uncertainty</dt><dd>Check selected-target eligibility</dd></div>
+    </dl>
+    <p class="model-links"><a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-packed-reml-2trait/model-blup.yml">Prediction YAML</a> · <a href="https://psoerensen.github.io/gtools/gsuite/website/assets/model-yaml/v19/large-packed-reml-2trait/model-vc.yml">Estimation YAML</a></p>
+  </details>
+<!-- END generated model entries -->
+  </div>
 </div>
-<p>Fast-REML (F-REML) remains a research capability for selected pedigree, genomic and single-step models. Research validation and benchmark results are available in <a href="performance.html">the benchmark showcase</a>. <a href="fast-reml.html">Fast-REML status</a>.</p>
+<script src="assets/model-catalogue.js" defer></script>
 
-<h2 id="estimate">Choose a covariance estimator</h2>
-<p>Set the analysis task for the estimator your build and model support. The optional <code>rhe</code> block configures moment estimation. Compiled AI-REML uses <code>task: reml</code> and accepts covariance block selection, constraints and optimizer controls.</p>
-<pre><code>analysis:
-  task: rhe</code></pre>
-<pre><code>analysis:
-  task: reml</code></pre>
-<p>For a packed REML model, follow its documented optimizer, trace and precision settings. Use <code>task: solve</code> for supplied-covariance prediction, including compatible saved covariance estimates. Run <code>gsuite validate model.yml</code> to check a recipe against the installed build.</p>
-<p>Statistical standard errors describe estimation uncertainty under their stated model assumptions. Conditional prediction error variances and reliabilities hold the covariance parameters fixed. Monte Carlo error is reported separately for stochastic results.</p>
-<p><a href="examples.html">Explore fitted models and sample recipes</a> · <a href="docs/genotype-preparation.html">Standalone inputs</a> · <a href="docs/standalone-models.html">Model specification reference</a> · <a href="documentation.html#installation-and-support">Get access and support</a></p>
-<div class="dp-page-footer"><a href="docs/standalone.html">Standalone documentation</a><a href="validation.html">Validation and availability</a><a href="https://psoerensen.github.io/gtools/gsuite/">gsuite ecosystem</a></div></main><aside class="dp-toc" aria-label="On this page"><strong>On this page</strong><a href="#availability">Availability by model family</a><a href="#estimate">Choose a covariance estimator</a></aside></div><script src="website/documentation.js" defer></script></body></html>
+<h2 id="catalogue-evidence">How to interpret the outcomes</h2>
+<p>Statistical standard errors describe uncertainty in estimated parameters. Prediction error variances and reliabilities condition on the covariance parameters and refer to a particular prediction target. Monte Carlo error measures the precision of stochastic calculations.</p>
+<p>Three single-step examples passed breeding value checks but reached their reliability precision targets only for some animals. In the original four-founder model, the design confounded additive genetic and permanent environmental covariance. A separate, connected 180-animal design identified both and passed joint RHE, exact-trace AI-REML and BLUP. The original catalogue count stays at 79. <a href="#model-packed-additional-covariance-reml">Additional-effect configuration</a> · <a href="examples.html#uncertainty">Reliability Analysis Report</a> · <a href="validation.html">Scientific validation</a>.</p>
+<div class="dp-page-footer"><a href="docs/standalone.html">Standalone documentation</a><a href="validation.html">Validation and availability</a><a href="https://psoerensen.github.io/gtools/gsuite/">gsuite ecosystem</a></div></main><aside class="dp-toc" aria-label="On this page"><strong>On this page</strong><a href="#estimate">Choose an analysis method</a><a href="#availability">Catalogue of 79 model configurations</a><a href="#catalogue-evidence">How to interpret the outcomes</a></aside></div><script src="website/documentation.js" defer></script></body></html>

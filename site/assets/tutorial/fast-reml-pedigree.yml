@@ -1,0 +1,59 @@
+analysis:
+  estimate:
+  - genetic
+  - residual
+  method: f_reml
+  optimizer:
+    maximum_iterations: 100
+    maximum_step: 1.0
+    score_tolerance: 1.0e-07
+  task: estimate
+covariances:
+  genetic:
+  - - 2.0
+  residual:
+  - - 2.0
+execution:
+  solver: pcg
+  sparse_backend: cholmod
+  threads: 1
+inputs:
+  observations:
+    columns:
+      individual: sample_id
+    file: data/fast_reml_phenotypes.csv
+    id: record_id
+    responses:
+      trait1: response
+    type: table
+  pedigree:
+    columns:
+      individual: sample_id
+      parent1: parent_1
+      parent2: parent_2
+    file: data/fast_reml_pedigree.csv
+    type: pedigree
+model:
+  data: observations
+  fixed: '1'
+  random:
+    genetic:
+      covariance: genetic
+      group: individual
+      relationship: A
+  residual: residual
+name: reml_random_intercept
+output:
+  directory: results/fast-reml-pedigree
+  predictions:
+    genetic_values:
+      effects:
+      - genetic
+      levels: all
+relationships:
+  A:
+    input: pedigree
+    type: pedigree
+schema: gsuite.model/v1-draft
+traits:
+- trait1

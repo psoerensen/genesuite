@@ -1,0 +1,31 @@
+schema: gsuite.model/v1-draft
+name: ai_reml_serial
+traits: [trait1, trait2]
+inputs:
+  observations:
+    type: table
+    file: data/reml_serial.csv
+    id: record_id
+    columns: {individual: sample_id, unit: sample_id, time: day}
+    responses: {trait1: v0, trait2: v1}
+covariances:
+  genetic: [[0.6, 0.1], [0.1, 0.4]]
+  residual: [[1.0, 0.3], [0.3, 0.8]]
+model:
+  data: observations
+  fixed: "1"
+  random:
+    genetic: {group: individual, covariance: genetic}
+  residual: {type: ar1, group: unit, position: time, covariance: residual, correlation: 0.25}
+analysis:
+  task: estimate
+  method: ai_reml
+  estimate: [residual]
+  optimizer: {maximum_iterations: 100, score_tolerance: 1.0e-07}
+execution: {threads: 1}
+output:
+  directory: results/ai-reml-serial
+  predictions:
+    genetic_values: {effects: [genetic], levels: all}
+  statistical_inference:
+    covariance: true

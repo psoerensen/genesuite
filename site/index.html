@@ -27,7 +27,7 @@
       </svg>
       <div class="hero-copy">
         <h1 id="hero-title">Genetic evaluation<br>and <em>genomic analysis</em></h1>
-        <p class="intro">GeneSuite brings genomic data preparation, statistical modelling and breeding value prediction into one workflow for research and breeding. Review the evidence behind each result and share it in an interactive report.</p>
+        <p class="intro">Estimate genetic covariances, predict breeding values at scale and share the results in interactive Analysis Reports.</p>
         <div class="links product-actions">
           <a class="button product-cta" href="examples.html">Explore example reports</a>
           <a class="button" href="performance.html">See benchmark results</a>
@@ -37,9 +37,9 @@
     <section class="product-results" aria-labelledby="benchmark-title">
       <h2 id="benchmark-title">Selected results on simulated data</h2>
       <ul class="product-metrics">
-        <li><a href="performance.html#single-step-prediction"><strong>2 million animals</strong><span>Complete four-trait single-step fit in 60.4 min, with 25.04 GiB peak native RAM.</span></a></li>
-        <li><a href="performance.html#rhe"><strong>2 min 31 s</strong><span>Genomic RHE and BLUP for 100,000 animals and four traits, including preparation and prediction.</span></a></li>
-        <li><a href="examples.html#multivariate-reml"><strong>30 covariance SEs</strong><span>Statistical standard errors from a converged five-trait pedigree AI-REML fit.</span></a></li>
+        <li><a href="performance.html#single-step-prediction"><strong>2 million animals</strong><span>Four-trait single-step evaluation in 11 min 24 s on one NVIDIA H200. 200,000 genotyped animals, 50,000 fitted SNPs and 4.08 GiB sampled peak host RAM.</span></a></li>
+        <li><a href="models.html#availability"><strong>79 model configurations</strong><span>Explore covariance estimation, prediction and uncertainty for pedigree, genomic and single-step analyses.</span></a></li>
+        <li><a href="performance.html#cpu-gpu"><strong>5.2× faster with H200</strong><span>Matched Fast-REML fitting and independent assessment for 100,000 genotyped animals and four traits.</span></a></li>
       </ul>
     </section>
   </div>
@@ -48,13 +48,12 @@
     <div class="wrap">
       <div class="section-top">
         <h2 id="evidence-title">Scientific software for breeding programmes</h2>
-        <p>Choose a model that fits your breeding question, then inspect the estimates, predictions and checks from the same analysis.</p>
       </div>
       <div class="product-strengths">
-        <article><h3>Scientific and numerical validation</h3><p>Compare supported methods with independent reference calculations and check predictions against known breeding values in simulation.</p><a href="validation.html">Review the validation evidence</a></article>
-        <article><h3>Flexible statistical models</h3><p>Fit pedigree, genomic and single-step models, with support for multiple traits, repeated records and random regression.</p><a href="models.html">Explore model coverage</a></article>
-        <article><h3>Performance at scale</h3><p>See complete runtime, solver time and peak memory for large pedigree and genomic evaluations.</p><a href="performance.html">Inspect the benchmarks</a></article>
-        <article><h3>Transparent, reproducible results</h3><p>Reuse a YAML recipe and share a report that records the model, covariance source, uncertainty and fit diagnostics.</p><a href="examples.html">Open a scientific report</a></article>
+        <article><h3>GPU-accelerated genetic evaluation</h3><p>Predict breeding values from pedigree, genotypes and phenotypes, and check agreement with CPU results.</p><a href="performance.html#single-step-prediction">Compare runtime and memory</a></article>
+        <article><h3>Flexible statistical models</h3><p>Fit multiple traits, repeated records, random regression and maternal effects. Reuse YAML recipes and inspect the estimates and uncertainty.</p><a href="models.html">Search the model catalogue</a></article>
+        <article><h3>Variance component estimation</h3><p>Estimate genetic and residual covariances with Fast-REML, RHE, weighted RHE or AI-REML. Review statistical inference for eligible fits.</p><a href="models.html#estimate">Compare estimation methods</a></article>
+        <article><h3>Successive genetic evaluations</h3><p>Start a new evaluation from compatible solutions as animals and records are added. Check numerical agreement and report breeding value reliability.</p><a href="performance.html#successive-evaluations">See a matched warm-start evaluation</a></article>
       </div>
     </div>
   </section>
@@ -112,11 +111,11 @@
       </article>
       <article class="entrance">
         <h3>R &amp; RStudio</h3>
-        <p>Inspect saved results in RStudio. The mixed-model R interface requires a compatible development installation.</p>
+        <p>Summarize saved estimates, plot breeding values and view scientific reports in RStudio.</p>
         <a class="button" href="r-rstudio.html">Explore R &amp; RStudio</a>
       </article>
     </div>
-    <p class="product-status">Fast-REML is a <a href="fast-reml.html#qualification">research capability</a>. See <a href="validation.html#release-status">build availability and qualification limits</a>.</p>
+    <p class="product-status">Check <a href="validation.html#release-status">build availability</a> and the <a href="fast-reml.html#availability">Fast-REML interfaces</a> for your model.</p>
   </section>
 </main>
 

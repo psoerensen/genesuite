@@ -5,9 +5,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Recorded acceptance, computational-route comparisons and limits of GenomeDK standalone validation.">
+<meta name="description" content="Statistical references, checked platforms and the limits of Standalone qualification.">
 
-<title>GenomeDK standalone validation – GeneSuite</title>
+<title>Standalone validation – GeneSuite</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -76,16 +76,16 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="https://psoerensen.github.io/gtools/gsuite/website/styles.css">
-<link rel="stylesheet" href="../website/documentation.css"></head><body class="docs-layout" data-gsuite-layout="1"><header class="dp-header"><div class="dp-header-inner"><a class="dp-brand" href="../index.html"><svg viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 1C4 15 22 19 22 33M22 1C22 15 4 19 4 33M6 7H20M8 12H18M8 22H18M6 27H20"/></svg>GeneSuite</a><nav class="dp-topnav" aria-label="Main navigation"><a href="../documentation.html" aria-current="page">Capabilities</a><a href="../examples.html">Examples</a><a href="../performance.html">Performance</a><a href="../validation.html">Validation</a><a href="../standalone.html">Standalone</a><a href="../r-rstudio.html">R &amp; RStudio</a><a href="../documentation.html#installation-and-support">Get access</a></nav><div class="dp-search"><label class="dp-sr" for="dp-search">Search documentation</label><input id="dp-search" type="search" placeholder="Search documentation…" autocomplete="off" data-search-index="../search.json" data-site-root="../"><div class="dp-search-results" aria-live="polite" hidden></div></div></div></header><div id="quarto-content" class="dp-layout"><aside class="dp-side"><details class="dp-browse" open><summary>Browse documentation</summary><a class="dp-side-home" href="../documentation.html">Documentation overview</a><details class="dp-group"><summary>GeneSuite workflows</summary><a href="../standalone.html">Standalone application</a><a href="genotype-preparation.html">Standalone inputs</a><a href="../documentation.html#simulation">Simulation</a><a href="../documentation.html#genomic-data-preparation">Genomic workflows</a><a href="../documentation.html#variance-components">Variance component estimation</a><a href="../documentation.html#genetic-evaluation">Genetic evaluation and prediction</a><a href="../documentation.html#prediction-uncertainty">Prediction uncertainty</a><a href="../documentation.html#analysis-reports">Scientific analysis reports</a><a href="../documentation.html#installation-and-support">Installation and support</a></details><details class="dp-group"><summary>R &amp; RStudio</summary><a href="../r-rstudio.html">GeneSuite interfaces in R</a><a href="../r-rstudio.html#mixed-models">Mixed models and inference</a><a href="../r-rstudio.html#saved-results">Saved results and reports</a></details><details class="dp-group" open><summary>Standalone guides</summary><a href="../examples.html">Scientific examples</a><a href="../performance.html">Performance</a><a href="../models.html">Models and estimators</a><a href="standalone.html">First analysis</a><a href="standalone-models.html">Model and YAML reference</a><a href="breeding-models.html">Breeding models</a><a href="standalone-results.html">Results and diagnostics</a><a href="../validation.html">Validation and availability</a><a href="standalone-validation.html" aria-current="page">Standalone reference checks</a></details><div class="dp-side-footer"><a href="https://psoerensen.github.io/gtools/help.html">Help and requests</a></div></details></aside><main class="content dp-main" id="quarto-document-content"><div class="dp-crumbs"><a href="../documentation.html">Documentation</a> / Standalone guides</div>
+<link rel="stylesheet" href="../website/documentation.css"></head><body class="docs-layout" data-gsuite-layout="1"><header class="dp-header"><div class="dp-header-inner"><a class="dp-brand" href="../index.html"><svg viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 1C4 15 22 19 22 33M22 1C22 15 4 19 4 33M6 7H20M8 12H18M8 22H18M6 27H20"/></svg>GeneSuite</a><nav class="dp-topnav" aria-label="Main navigation"><a href="../documentation.html" aria-current="page">Capabilities</a><a href="../examples.html">Examples</a><a href="../performance.html">Performance</a><a href="../validation.html">Validation</a><a href="../standalone.html">Standalone</a><a href="../r-rstudio.html">R &amp; RStudio</a><a href="../documentation.html#installation-and-support">Get access</a></nav><div class="dp-search"><label class="dp-sr" for="dp-search">Search documentation</label><input id="dp-search" type="search" placeholder="Search documentation…" autocomplete="off" data-search-index="../search.json" data-site-root="../"><div class="dp-search-results" aria-live="polite" hidden></div></div></div></header><div id="quarto-content" class="dp-layout"><aside class="dp-side"><details class="dp-browse" open><summary>Browse documentation</summary><a class="dp-side-home" href="../documentation.html">Documentation overview</a><details class="dp-group"><summary>GeneSuite workflows</summary><a href="../standalone.html">Standalone application</a><a href="genotype-preparation.html">Standalone inputs</a><a href="../documentation.html#simulation">Simulation</a><a href="../documentation.html#genomic-data-preparation">Genomic workflows</a><a href="../documentation.html#variance-components">Variance component estimation</a><a href="../documentation.html#genetic-evaluation">Genetic evaluation and prediction</a><a href="../documentation.html#prediction-uncertainty">Prediction uncertainty</a><a href="../documentation.html#analysis-reports">Scientific analysis reports</a><a href="../documentation.html#installation-and-support">Installation and support</a></details><details class="dp-group"><summary>R &amp; RStudio</summary><a href="../r-rstudio.html">Use Standalone results in R</a><a href="../r-rstudio.html#mixed-models">Saved tables and plots</a><a href="../r-rstudio.html#saved-results">Saved results and reports</a></details><details class="dp-group" open><summary>Standalone guides</summary><a href="../examples.html">Scientific examples</a><a href="../performance.html">Performance</a><a href="../models.html">Models and estimators</a><a href="standalone.html">First analysis</a><a href="standalone-models.html">Model and YAML reference</a><a href="breeding-models.html">Breeding models</a><a href="standalone-results.html">Results and diagnostics</a><a href="../validation.html">Validation and availability</a><a href="standalone-validation.html" aria-current="page">Standalone reference checks</a></details><div class="dp-side-footer"><a href="https://psoerensen.github.io/gtools/help.html">Help and requests</a></div></details></aside><main class="content dp-main" id="quarto-document-content"><div class="dp-crumbs"><a href="../documentation.html">Documentation</a> / Standalone guides</div>
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="https://psoerensen.github.io/gtools/gsuite/qualifications.html">Software validation</a></li><li class="breadcrumb-item"><a href="standalone-validation.html">Standalone GenomeDK installation</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">GenomeDK standalone validation</h1>
+<h1 class="title">Standalone validation</h1>
 </div>
 
 <div>
   <div class="description">
-    Recorded acceptance, computational-route comparisons and limits of GenomeDK standalone validation.
+    Statistical references, checked platforms and the limits of Standalone qualification.
   </div>
 </div>
 
@@ -102,87 +102,9 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="accepted-model-and-spatial-reml-validation" class="level2">
-<h2 class="anchored" data-anchor-id="accepted-model-and-spatial-reml-validation">Accepted model and spatial REML validation</h2>
-<p>On 25 October 2026, the operator supplied the completed GenomeDK validation receipts and summaries for source bundle <code>gsuite-yaml-genomedk-20261025-v32</code>. All 33 campaign commands exited with code zero. The task receipt and all five delegated validation receipts were accepted.</p>
-<p>The campaign passed 98 small reference tests without failures, errors or skipped reference tests, plus 41 selected model examples and the separate truth-evaluation check. Dedicated references covered observation precision and known measurement-error covariance, spatial residuals, selected prediction contrasts, additional packed REML covariance blocks, dominance and GCA/SCA. It also accepted 14 fixture-model checks, six ordinary sparse-backend comparisons and six many-herd-year coarse-correction models. The fixture family includes two small, 256-record REML checks; these are not 50K REML estimates.</p>
-<section id="spatial-reml-convergence" class="level3">
-<h3 class="anchored" data-anchor-id="spatial-reml-convergence">Spatial REML convergence</h3>
-<p>The original CHOLMOD spatial fit converged in 14 iterations. Restarting from the previously stalled Linux parameters converged in one iteration. An independent reconstruction from the archived inputs and fitted parameters confirmed free transformed score norms of <code>9.47e-7</code> and <code>7.74e-7</code>, respectively, below the unchanged <code>1e-6</code> convergence tolerance. The original-equation residual for the first fit was <code>7.00e-14</code>, below its <code>4.73e-8</code> acceptance threshold.</p>
-<p>PARDISO fits with and without a constant 1,000-unit phenotype shift both converged in 14 iterations and passed the same independent score check. Across these four REML fits, the largest absolute coefficient difference from the dense reference was <code>4.49e-11</code>, and the largest restricted-likelihood difference was <code>1.14e-13</code>. The fit’s likelihood was approximately <code>-281.111804216762</code>. Prediction and original-equation residual gates passed. Each validation case now retains its own diagnostics, so subsequent test setup cannot erase a failed fit.</p>
-</section>
-<section id="backend-and-fixed-effect-checks" class="level3">
-<h3 class="anchored" data-anchor-id="backend-and-fixed-effect-checks">Backend and fixed-effect checks</h3>
-<p>The ordinary backend comparison retained eight marker-product threads:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 22%">
-<col style="width: 22%">
-<col style="width: 22%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Pedigree route</th>
-<th>Sparse backend / threads</th>
-<th style="text-align: right;">Native evaluation, s</th>
-<th style="text-align: right;">Total fit, s</th>
-<th style="text-align: right;">Native peak RSS, MiB</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Ancestral sweeps</td>
-<td>CHOLMOD / 1</td>
-<td style="text-align: right;">21.18</td>
-<td style="text-align: right;">26.90</td>
-<td style="text-align: right;">372.7</td>
-</tr>
-<tr class="even">
-<td>Ancestral sweeps</td>
-<td>PARDISO / 1</td>
-<td style="text-align: right;">22.33</td>
-<td style="text-align: right;">28.13</td>
-<td style="text-align: right;">319.8</td>
-</tr>
-<tr class="odd">
-<td>Ancestral sweeps</td>
-<td>PARDISO / 8</td>
-<td style="text-align: right;">22.89</td>
-<td style="text-align: right;">28.64</td>
-<td style="text-align: right;">323.4</td>
-</tr>
-<tr class="even">
-<td>Full Qnn</td>
-<td>CHOLMOD / 1</td>
-<td style="text-align: right;">33.31</td>
-<td style="text-align: right;">39.11</td>
-<td style="text-align: right;">2016.9</td>
-</tr>
-<tr class="odd">
-<td>Full Qnn</td>
-<td>PARDISO / 1</td>
-<td style="text-align: right;">40.49</td>
-<td style="text-align: right;">46.33</td>
-<td style="text-align: right;">480.1</td>
-</tr>
-<tr class="even">
-<td>Full Qnn</td>
-<td>PARDISO / 8</td>
-<td style="text-align: right;">29.65</td>
-<td style="text-align: right;">35.28</td>
-<td style="text-align: right;">519.0</td>
-</tr>
-</tbody>
-</table>
-<p>All ordinary backend/factorization comparisons passed; their largest reported coefficient or prediction difference was <code>5.08e-10</code>. All six coarse models retained 6,000 fixed coefficients and converged in 171 PCG iterations. Their largest comparison difference was <code>1.10e-9</code>, within the unchanged absolute and relative <code>1e-7</code> gates. The 14-model fixture family’s comparisons also passed, including equivalent wide/long inputs, weighted incidence, pedigree-base models, sparse/dense relationships and the small analytic REML reference.</p>
-<p>These are single observations per configuration. Native peak RSS excludes the Python frontend; native evaluation time excludes frontend preparation, whereas total fit includes it. Small timing differences do not establish a general backend ranking. The evidence qualifies these source/model/backend combinations on the supplied fixtures; it does not establish industrial throughput, variance-component recovery, broader PEV precision or live DMU agreement. It does not requalify the historical shared binary installations below or a new binary installer. The existing build, validation and distribution commands are unchanged.</p>
-</section>
-</section>
-<section id="accepted-shared-v25-installation" class="level2">
-<h2 class="anchored" data-anchor-id="accepted-shared-v25-installation">Accepted shared v25 installation</h2>
-<p>On 18 October 2026, the operator reported successful production of the v25 <code>gsuite</code> binary archive and validation of an independent fresh installation. The shared project installation subsequently completed successfully, including project-group permission checks and a model run with an empty home and no inherited Conda or library environment. That run also accepted the supplied truth comparison for six individuals.</p>
+<p><a href="standalone.html">Quick start</a> · <a href="standalone-installation.html">Installation</a></p>
+<section id="reference-comparisons" class="level2">
+<h2 class="anchored" data-anchor-id="reference-comparisons">Reference comparisons</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -190,212 +112,57 @@ ul.task-list li input[type="checkbox"] {
 </colgroup>
 <thead>
 <tr class="header">
-<th>Item</th>
-<th>Recorded value</th>
+<th>Area</th>
+<th>Representative checks</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Source bundle</td>
-<td><code>gsuite-yaml-genomedk-20261018-v25</code></td>
+<td>Model and data preparation</td>
+<td>Tiny independent references cover wide and long records, missing traits, weighted incidence, known observation error, pedigree bases, and supplied sparse or dense relationships.</td>
 </tr>
 <tr class="even">
-<td>Binary archive</td>
-<td><code>gsuite-genomedk-20261018-184901-828bc5bb.tar.gz</code></td>
+<td>Covariance estimation</td>
+<td>Exact pedigree, multivariate and spatial REML comparisons check likelihood, covariance estimates, score and prediction against independent references. RHE and weighted RHE evidence is specific to the tested model and design.</td>
 </tr>
 <tr class="odd">
-<td>Archive SHA-256</td>
-<td><code>e04e54b4151fe7e410d42eab45699481f1eccd4f311eb1b0b47ac21bbd3aa889</code></td>
+<td>Prediction</td>
+<td>Pedigree and single-step comparisons check labelled effects, predictions and equation residuals. Matched CHOLMOD and PARDISO runs include an example with 6,000 fixed effects.</td>
 </tr>
 <tr class="even">
-<td>Standalone command</td>
-<td><code>gsuite</code></td>
+<td>Inference and uncertainty</td>
+<td>Selected PEV and prediction error covariances are checked against dense or retained-factor references. Statistical SEs require an eligible regular exact fit. Stochastic reliability additionally requires adequate precision for the requested targets.</td>
 </tr>
 <tr class="odd">
-<td>Native model driver</td>
-<td><code>gsuite_model_driver</code></td>
-</tr>
-<tr class="even">
-<td>Shared prefix relative to the project root</td>
-<td><code>software/gsuite-v25</code></td>
-</tr>
-<tr class="odd">
-<td>Shared-install report directory relative to the project root</td>
-<td><code>results/gsuite-v25-shared-install-20261018-194014-e5a92909/</code></td>
-</tr>
-<tr class="even">
-<td>Shared-install scope</td>
-<td>Installer checks, project-group permissions and a clean-environment model/truth smoke test</td>
+<td>Packed PLINK CPU development candidate</td>
+<td>Small genomic-only and pedigree-blended single-step references check fitted genetic and residual covariances and scores, breeding values, selected PEV and PEC, reliability and prediction admission.</td>
 </tr>
 </tbody>
 </table>
-<p>This acceptance is based on the operator-supplied terminal output. It supports using the shared command without access to the maintainer’s personal Conda environment. A separate collaborator account has not yet been tested. The detailed receipts remain on GenomeDK; no per-case timings or numerical values are inferred from the final success messages.</p>
-<p>The report directory retains <code>task.json</code>, collected installer receipts and the clean-environment smoke results. The shared prefix retains <code>installation.json</code> and <code>shared-installation.json</code>. These records remain the evidence for the original installed v25 binary; later source fixes do not alter that history.</p>
+<p>The searchable model catalogue identifies the evaluated methods and outputs. The <a href="standalone-models.html">model guide</a> explains how to check the model against the installed build and request inference or uncertainty.</p>
 </section>
-<section id="source-bundle-checks-recorded-after-the-shared-installation" class="level2">
-<h2 class="anchored" data-anchor-id="source-bundle-checks-recorded-after-the-shared-installation">Source-bundle checks recorded after the shared installation</h2>
-<p>The subsequently exported <code>gsuite-yaml-genomedk-20261018-v26</code> source bundle incorporated the OpenMP affinity correction behind the existing build, validation and distribution commands. It retains the same native sources and audited 20-model fixture as v25. The source archive and its entry points were checked locally. At the time of this record, its Linux build, fixture campaign and new binary installation had not yet been reported from GenomeDK.</p>
-<p>The <a href="standalone-installation.html#build-validate-and-distribute">standalone guide</a> documents the three commands. The build reuses compatible native cache entries. Validation collects exact references, truth scoring and all 20 fixture models. Binary production validates both the producer installation and a fresh installation from the delivered archive. Normal validation and both new installer checks require OpenMP warning #182 to be absent from their command and nested native logs. No separate repair helper is part of this workflow.</p>
-<p>The shared installation remains available to collaborators while another release undergoes its own validation. Neither the historical acceptance below nor the shared v25 success qualifies a different archive or another host.</p>
+<section id="spatial-reml-convergence" class="level2">
+<h2 class="anchored" data-anchor-id="spatial-reml-convergence">Spatial REML convergence</h2>
+<p>A small spatial reference was verified on Linux with CHOLMOD and PARDISO. The largest coefficient difference from the dense reference was <code>4.49e-11</code>, and the largest restricted-likelihood difference was <code>1.14e-13</code>. Independent scores passed the existing convergence tolerance, including with a constant phenotype shift.</p>
 </section>
 <section id="scalable-fixed-effect-and-coarse-correction-checks" class="level2">
 <h2 class="anchored" data-anchor-id="scalable-fixed-effect-and-coarse-correction-checks">Scalable fixed-effect and coarse-correction checks</h2>
-<p>The source bundle prepared on 24 October 2026 adds sparse fixed-design certification and a sparse fixed-effect correction with a bounded global aggregate space. A local two-trait reference with 2,200 fixed coefficients, correlated residuals and missing observations agreed with independent fixed-effect absorption and a small random-effect Schur solve: maximum coefficient difference was <code>1.88e-10</code>. Both prediction and original-equation residual gates passed. Focused native and backend/thread tests also passed; these small checks do not establish industrial performance.</p>
-<p>The new <code>coarse-plan.json</code> campaign retains the existing 50K fixture and adds 1,500 illustrative herd-year levels (6,000 fixed coefficients). It compares full and ancestral factors, CHOLMOD at one sparse thread, and PARDISO at one/eight sparse threads, with Qnn reuse and eight marker threads throughout. Its checker requires the new correction to be active with all fixed coefficients retained, residual acceptance and coefficient/prediction agreement.</p>
-<p>On 24 October 2026, the operator reported an accepted GenomeDK coarse campaign and supplied its timing summary and numerical-agreement receipt. This run used the CHOLMOD compensated residual verification and retained-factor refinement repair, with solver tolerances unchanged. Exact references, the truth-evaluation check and all six coarse models completed successfully.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 21%">
-<col style="width: 21%">
-<col style="width: 28%">
-<col style="width: 28%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Pedigree factorization</th>
-<th>Sparse backend / threads</th>
-<th style="text-align: right;">Total fit, s</th>
-<th style="text-align: right;">Native peak RSS, MiB</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Ancestral sweeps</td>
-<td>CHOLMOD / 1</td>
-<td style="text-align: right;">38.39</td>
-<td style="text-align: right;">381.0</td>
-</tr>
-<tr class="even">
-<td>Ancestral sweeps</td>
-<td>PARDISO / 1</td>
-<td style="text-align: right;">40.36</td>
-<td style="text-align: right;">332.8</td>
-</tr>
-<tr class="odd">
-<td>Ancestral sweeps</td>
-<td>PARDISO / 8</td>
-<td style="text-align: right;">40.44</td>
-<td style="text-align: right;">344.2</td>
-</tr>
-<tr class="even">
-<td>Full Qnn</td>
-<td>CHOLMOD / 1</td>
-<td style="text-align: right;">42.70</td>
-<td style="text-align: right;">1,988.6</td>
-</tr>
-<tr class="odd">
-<td>Full Qnn</td>
-<td>PARDISO / 1</td>
-<td style="text-align: right;">52.73</td>
-<td style="text-align: right;">489.5</td>
-</tr>
-<tr class="even">
-<td>Full Qnn</td>
-<td>PARDISO / 8</td>
-<td style="text-align: right;">42.67</td>
-<td style="text-align: right;">530.2</td>
-</tr>
-</tbody>
-</table>
-<p>All models retained 6,000 fixed coefficients and converged in 171 PCG iterations. The five reported backend/factorization comparisons passed the unchanged absolute and relative <code>1e-7</code> coefficient/prediction gates. Their largest genetic-value difference was <code>9.15e-10</code>; the largest fixed-effect difference was <code>3.15e-11</code>. The campaign also required prediction and original-equation residual acceptance.</p>
-<p>Ancestral reduction lowered CHOLMOD peak RSS by 81% relative to full Qnn. Eight sparse threads brought no overall timing benefit for ancestral PARDISO on this fixture, while reducing full-Qnn PARDISO total fit time by 19%. CHOLMOD ancestral was the fastest observed fit; PARDISO ancestral used the least native memory. There was one observation per configuration, so the small ancestral timing differences do not establish a repeatable backend ranking. Native peak RSS excludes the Python frontend; total fit includes its preparation. These supplied-covariance, illustrative herd-year checks qualify the repaired route on this fixture, not full NAV model coverage, industrial throughput, REML recovery or PEV precision. They do not requalify the historical binaries recorded above or below.</p>
+<p>The retained 50K single-step fixture compared sparse backends, pedigree routes and a wider fixed design. All six coarse-correction comparisons with 6,000 fixed coefficients passed the coefficient and prediction agreement checks. The largest difference was <code>1.10e-9</code>. Timings apply to this fixture and its allocation.</p>
 </section>
-<section id="historical-v18-installation" class="level2">
-<h2 class="anchored" data-anchor-id="historical-v18-installation">Historical v18 installation</h2>
-<p>The following historical record applies to the archive and <code>greml</code> command named below. The current standalone command is <code>gsuite</code>. Renaming the frontend does not requalify or modify that archive; a new Linux bundle must run its installer checks under the new command name. No legacy command alias is provided.</p>
-<p>On 18 October 2026, the operator reported successful binary production and fresh-runtime installer validation on GenomeDK. The producer completed with <code>accepted: true</code>, exit code zero, and <code>native_sources_included: false</code>. An independent <code>sha256sum -c</code> invocation in the supplied terminal output reported <code>OK</code> for the resulting archive.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Item</th>
-<th>Recorded value</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Binary archive</td>
-<td><code>greml-genomedk-20261018-104107.tar.gz</code></td>
-</tr>
-<tr class="even">
-<td>Archive SHA-256</td>
-<td><code>b69e70295d51610c1a23d149b93d9f6eab02de518d61a6a64baad3351bd971a5</code></td>
-</tr>
-<tr class="odd">
-<td>Tools kit</td>
-<td><code>greml-binary-tools-20261018-v3.tar.gz</code></td>
-</tr>
-<tr class="even">
-<td>Tools-kit SHA-256</td>
-<td><code>95c253639625600cf2e6523362b692f80852c999dfc532bc6046bc229ae79012</code></td>
-</tr>
-<tr class="odd">
-<td>Native source bundle</td>
-<td><code>single-step-yaml-genomedk-20261017-v18</code></td>
-</tr>
-<tr class="even">
-<td>YAML frontend revision</td>
-<td><code>6ac66ac9daacaefed1f6b09ce80000663af4103d</code></td>
-</tr>
-<tr class="odd">
-<td>gsolve revision</td>
-<td><code>79c57755b2dd7ba5acc21c371924b703b05c8a2d</code></td>
-</tr>
-<tr class="even">
-<td>greml revision</td>
-<td><code>84c9b0cd3f2142b9c60222520d5741260e18265e</code></td>
-</tr>
-<tr class="odd">
-<td>gbits revision</td>
-<td><code>5778df80a26123afe594818cf8913a1aec14dfb2</code></td>
-</tr>
-<tr class="even">
-<td>gmat revision</td>
-<td><code>5042ffc505b5a77fdf92677f197217d64ca3cb8d</code></td>
-</tr>
-<tr class="odd">
-<td>Producer fixes retained in gsuite</td>
-<td><code>4cfae42e7fb6d0bc8b29b4a4eec4aef119cf2e55</code></td>
-</tr>
-</tbody>
-</table>
-<p>The matched v18 source manifest identifies the numerical/frontend revisions. The later producer fixes normalize checksum line endings and separate the external-data production recipe from the tiny example catalog. They leave numerical equations, YAML syntax and the v18 native installation unchanged.</p>
-<section id="historical-installer-checks" class="level3">
-<h3 class="anchored" data-anchor-id="historical-installer-checks">Historical installer checks</h3>
-<p>The v18 producer admitted its archive only after its installer created a fresh minimal Conda runtime and completed:</p>
-<ul>
-<li>Host, payload-integrity, private-library resolution and BLAS/linking checks.</li>
-<li>The configured campaign of 59 small reference checks and 38 model examples.</li>
-<li>An installed <code>greml run</code> test on the small CSV/PLINK example.</li>
-<li>A small CHOLMOD/PARDISO coefficient-agreement comparison.</li>
-<li>Result collection and final payload verification.</li>
-</ul>
-<p>The public acceptance record is based on the operator-supplied terminal output. Detailed per-case counts, residuals, backend differences, package URLs and resource reports remain in the installation receipts on GenomeDK; those files have not been supplied for this documentation update. No per-case numerical values or timings are inferred from the final acceptance message.</p>
-<p>Keep the following files with the installation:</p>
-<pre class="text"><code>installation.json
-runtime-explicit.txt
-blas-abi.json
-native-linking.json
-validation/exact/validation.json
-validation/exact/summary.csv
-validation/runner/execution.json
-validation/backends/agreement.json</code></pre>
-</section>
+<section id="operational-qualification" class="level2">
+<h2 class="anchored" data-anchor-id="operational-qualification">Operational qualification</h2>
+<p>Linux x86-64 binary installation and the small CSV/PLINK workflow have been checked on GenomeDK. A private relocated candidate also verified the native input helper and its packaged dependencies. Each delivered archive is checked on the recipient host for runtime dependencies, supported CPU features and numerical smoke tests. Windows developer checks cover selected numerical references and are separate from binary delivery.</p>
+<p>Large H200 single-step prediction results apply to the measured study configurations. Use the site-qualified driver and provider for CUDA. Qualification of the explicit CUDA selector and device budget against an installed H200 provider remains a deployment check.</p>
 </section>
 <section id="scope-and-evidence" class="level2">
 <h2 class="anchored" data-anchor-id="scope-and-evidence">Scope and evidence</h2>
-<p>This establishes a successful GenomeDK binary installation with a fresh runtime and the configured small model checks. It does not establish universal Linux portability, industrial throughput, statistical calibration, or PEV precision. The installer checks architecture and the recorded glibc requirement on each recipient host. Numerical validation continues to run on installation.</p>
-<p>In v18, the production recipe for the external 1M dataset was retained under <code>recipes/</code>. It was not an installation test, and the dataset was not included. The 42 tiny YAML files were retained in <code>models/</code>; the model-only end-to-end campaign ran 38 and excluded four uncertainty examples. No numerical reference was skipped to address the missing external dataset.</p>
-<p>Binary artifacts remain private validation artifacts under the existing distribution policy. This documentation publishes instructions and aggregate acceptance/provenance only; it does not publish binaries, private paths, source archives, input records or detailed HPC logs. Website publication is separate from software release approval.</p>
-<p>See the <a href="standalone.html">standalone user guide</a> for installation and model use, and the <a href="https://psoerensen.github.io/gtools/gsuite/docs/status.html#qualification-limits">general qualification limits</a>.</p>
+<p>Install checks establish that the package runs selected models with its declared runtime. Scientific calibration, run time at scale, and PEV precision are assessed separately on the relevant workloads. Convergence of a covariance fit and residual acceptance of its predictions are distinct. A compatible route in the catalogue can still require model-specific checks, including rank, covariance constraints and statistical precision.</p>
+<p>Keep the installer acceptance receipt, dependency inventory and site validation outputs with the delivered release. Access is governed by the <a href="https://psoerensen.github.io/gtools/gsuite/docs/distribution-policy.html">distribution policy</a>.</p>
 
 
 </section>
 
-<div class="dp-page-footer"><a href="standalone.html">Standalone documentation</a><a href="../validation.html">Validation and availability</a><a href="https://psoerensen.github.io/gtools/gsuite/">gsuite ecosystem</a></div></main><aside class="dp-toc" aria-label="On this page"><strong>On this page</strong><a href="#accepted-model-and-spatial-reml-validation">Accepted model and spatial REML validation</a><a href="#accepted-shared-v25-installation">Accepted shared v25 installation</a><a href="#source-bundle-checks-recorded-after-the-shared-installation">Source-bundle checks recorded after the shared installation</a><a href="#scalable-fixed-effect-and-coarse-correction-checks">Scalable fixed-effect and coarse-correction checks</a><a href="#historical-v18-installation">Historical v18 installation</a><a href="#scope-and-evidence">Scope and evidence</a></aside></div><script id="quarto-html-after-body" type="application/javascript">
+<div class="dp-page-footer"><a href="standalone.html">Standalone documentation</a><a href="../validation.html">Validation and availability</a><a href="https://psoerensen.github.io/gtools/gsuite/">gsuite ecosystem</a></div></main><aside class="dp-toc" aria-label="On this page"><strong>On this page</strong><a href="#reference-comparisons">Reference comparisons</a><a href="#spatial-reml-convergence">Spatial REML convergence</a><a href="#scalable-fixed-effect-and-coarse-correction-checks">Scalable fixed-effect and coarse-correction checks</a><a href="#operational-qualification">Operational qualification</a><a href="#scope-and-evidence">Scope and evidence</a></aside></div><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
     const anchorJS = new window.AnchorJS();

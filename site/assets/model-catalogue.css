@@ -1,0 +1,65 @@
+.model-catalogue .model-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: end;
+  gap: .75rem;
+  margin: 1.25rem 0 .75rem;
+}
+
+.model-catalogue [hidden] {
+  display: none;
+}
+
+.model-filters > div {
+  min-width: 0;
+}
+
+.model-filters label,
+.model-filters input,
+.model-filters select {
+  display: block;
+  width: 100%;
+}
+
+.model-filters input,
+.model-filters select,
+.model-filters button {
+  min-height: 2.5rem;
+  padding: .35rem .5rem;
+  max-width: 100%;
+}
+
+.model-catalogue details {
+  border-top: 1px solid #d5dfd9;
+  padding: .65rem 0;
+}
+
+.model-catalogue details:last-child {
+  border-bottom: 1px solid #d5dfd9;
+}
+
+.model-catalogue summary {
+  cursor: pointer;
+  padding: .3rem .1rem;
+}
+
+.model-catalogue summary span {
+  display: block;
+  padding-left: 1.25rem;
+  font-size: .9em;
+}
+
+.model-catalogue details > p,
+.model-catalogue dl {
+  margin: .75rem 0 .75rem 1.25rem;
+}
+
+.model-catalogue dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .65rem 1rem;
+}
+
+.model-catalogue dd {
+  margin: .15rem 0 0;
+}
